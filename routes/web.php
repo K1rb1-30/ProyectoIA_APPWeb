@@ -7,6 +7,8 @@ use App\Http\Controllers\Admin\EstadisticaController;
 use App\Http\Controllers\Admin\IntegracionController;
 use App\Http\Controllers\Admin\MesaController;
 use App\Http\Controllers\Admin\CambiarRestauranteController;
+use App\Http\Controllers\Admin\ConfiguracionAsistidaController;
+use App\Http\Controllers\Admin\SolicitudConfiguracionController;
 use App\Http\Controllers\Admin\PanelController;
 use App\Http\Controllers\Admin\PersonalController;
 use App\Http\Controllers\Admin\PlatoController;
@@ -225,6 +227,20 @@ Route::middleware(['auth', 'rol:admin', 'suscripcion'])->group(function () {
         Route::get('/integraciones', [IntegracionController::class, 'index'])->name('admin.integraciones');
         Route::put('/integraciones/stripe', [IntegracionController::class, 'guardarStripe'])->name('admin.integraciones.stripe.guardar');
         Route::delete('/integraciones/stripe', [IntegracionController::class, 'quitarStripe'])->name('admin.integraciones.stripe.quitar');
+
+        // Configuración asistida (rama 29): pago único con la cuenta de la
+        // plataforma. Sin id en la URL: siempre la del restaurante del admin.
+        Route::get('/configuracion-asistida', [ConfiguracionAsistidaController::class, 'show'])->name('admin.configuracion-asistida');
+        Route::post('/configuracion-asistida', [ConfiguracionAsistidaController::class, 'contratar'])
+            ->middleware('throttle:10,1')
+            ->name('admin.configuracion-asistida.contratar');
+        Route::get('/configuracion-asistida/pagada', [ConfiguracionAsistidaController::class, 'exito'])->name('admin.configuracion-asistida.exito');
+        Route::get('/configuracion-asistida/cancelada', [ConfiguracionAsistidaController::class, 'cancelada'])->name('admin.configuracion-asistida.cancelada');
+        // Solo el equipo (puede_cambiar_restaurante): las de todos los restaurantes.
+        Route::get('/configuraciones-asistidas', [SolicitudConfiguracionController::class, 'index'])->name('admin.configuraciones-asistidas');
+        Route::patch('/configuraciones-asistidas/{solicitud}', [SolicitudConfiguracionController::class, 'actualizar'])
+            ->whereNumber('solicitud')
+            ->name('admin.configuraciones-asistidas.actualizar');
 
         // Mesas y QR (rama 4)
         Route::get('/mesas', [MesaController::class, 'index'])->name('admin.mesas');

@@ -35,6 +35,10 @@
         // Integraciones (rama 26): Stripe del restaurante.
         'conectada' => ['texto' => 'Conectada', 'color' => 'text-tertiary', 'punto' => 'bg-estado-listo'],
         'sin_configurar' => ['texto' => 'Sin configurar', 'color' => 'text-secondary', 'punto' => 'border-2 border-outline'],
+        // Configuración asistida (rama 29): los mismos colores que un pedido.
+        'solicitada' => ['texto' => 'Solicitada', 'color' => 'text-amber-800', 'punto' => 'bg-estado-pendiente'],
+        'en_curso' => ['texto' => 'En curso', 'color' => 'text-blue-700', 'punto' => 'bg-estado-preparando'],
+        'entregada' => ['texto' => 'Entregada', 'color' => 'text-tertiary', 'punto' => 'bg-estado-listo'],
     ];
 
     // Si llega un estado que no conocemos, se muestra en gris con su nombre.

@@ -111,7 +111,10 @@ class SuscripcionController extends Controller
             ? 'Prueba gratuita en marcha hasta el '.$finEn->format('d/m/Y').'. ¡Bienvenido a MesaYa! Empieza por la carta y las mesas.'
             : 'Suscripción activada. ¡Bienvenido a MesaYa! Empieza por la carta y las mesas.';
 
-        return redirect()->route('panel')->with('estado', $bienvenida);
+        // Rama 29: se dio de alta desde «Te lo dejamos listo» de la portada.
+        $destino = $request->session()->pull('quiere_configuracion_asistida') ? 'admin.configuracion-asistida' : 'panel';
+
+        return redirect()->route($destino)->with('estado', $bienvenida);
     }
 
     /**

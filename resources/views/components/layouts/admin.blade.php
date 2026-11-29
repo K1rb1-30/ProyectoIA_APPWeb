@@ -34,6 +34,10 @@
         ['texto' => 'Suscripción', 'ruta' => 'admin.suscripcion'],
     ];
     $usuario = Auth::user();
+    // Rama 29: las cuentas del equipo ven las configuraciones asistidas de todos.
+    if ($usuario?->puedeCambiarDeRestaurante()) {
+        $menu[] = ['texto' => 'Config. asistidas', 'ruta' => 'admin.configuraciones-asistidas'];
+    }
 @endphp
 
 <x-layouts.base :titulo="$titulo">
