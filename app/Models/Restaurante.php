@@ -20,8 +20,10 @@ class Restaurante extends Model
     /** @use HasFactory<RestauranteFactory> */
     use HasFactory;
 
-    // Estados de la suscripción. Solo ACTIVA deja usar la aplicación.
+    // Estados de la suscripción. PRUEBA y ACTIVA dejan usar la aplicación.
     public const SUSCRIPCION_PENDIENTE = 'pendiente';   // se ha dado de alta y aún no ha pagado
+
+    public const SUSCRIPCION_PRUEBA = 'prueba';         // prueba gratuita (rama 27); en Stripe, "trialing"
 
     public const SUSCRIPCION_ACTIVA = 'activa';         // pagada
 
@@ -41,6 +43,7 @@ class Restaurante extends Model
     {
         return [
             'suscripcion_fin_en' => 'datetime',
+            'prueba_empezada_en' => 'datetime',
             // "encrypted": Laravel cifra la clave con APP_KEY (AES-256) al
             // guardar y la descifra al leer $restaurante->stripe_cobros_clave_secreta.
             // En la base de datos solo hay texto ilegible. Si cambia APP_KEY,
@@ -67,27 +70,70 @@ class Restaurante extends Model
     }
 
     /**
-     * True si el restaurante puede usar la aplicación (rama 24).
+     * True si el restaurante puede usar la aplicación (rama 24): con la
+     * suscripción pagada o durante la prueba gratuita (rama 27).
      */
     public function tieneSuscripcionActiva(): bool
     {
-        return $this->suscripcion_estado === self::SUSCRIPCION_ACTIVA;
+        return in_array($this->suscripcion_estado, [self::SUSCRIPCION_ACTIVA, self::SUSCRIPCION_PRUEBA], true);
     }
 
     /**
-     * Marca la suscripción como pagada con los datos que ha confirmado Stripe.
-     * Solo se llama después de consultar la sesión en Stripe (nunca con datos
-     * que lleguen en la URL).
+     * True si está en la prueba gratuita (rama 27).
      */
-    public function activarSuscripcion(string $clienteId, ?string $suscripcionId, ?CarbonInterface $finEn): void
+    public function estaEnPrueba(): bool
+    {
+        return $this->suscripcion_estado === self::SUSCRIPCION_PRUEBA;
+    }
+
+    /**
+     * True si aún le toca prueba gratuita al pagar la suscripción (rama 27).
+     * Solo una por restaurante: no la ha empezado nunca y nunca ha sido
+     * cliente de Stripe (un restaurante que pagó y canceló no la repite).
+     */
+    public function puedeTenerPrueba(): bool
+    {
+        return $this->prueba_empezada_en === null && $this->stripe_cliente_id === null;
+    }
+
+    /**
+     * Días que le quedan de prueba, contando hoy como día que queda si acaba
+     * más tarde (acaba mañana → 1). null si no está en prueba o no hay fecha.
+     */
+    public function diasDePruebaRestantes(): ?int
+    {
+        if (! $this->estaEnPrueba() || $this->suscripcion_fin_en === null) {
+            return null;
+        }
+
+        // startOfDay: cuenta días del calendario, no periodos de 24 horas.
+        return max(0, (int) now()->startOfDay()->diffInDays($this->suscripcion_fin_en->copy()->startOfDay(), false));
+    }
+
+    /**
+     * Marca la suscripción como en marcha con los datos que ha confirmado
+     * Stripe. Solo se llama después de consultar la sesión en Stripe (nunca
+     * con datos que lleguen en la URL).
+     *
+     * Rama 27: el estado lo decide Stripe. Si la suscripción está en prueba
+     * ("trialing"), queda en PRUEBA y se apunta que ya la ha usado; $finEn es
+     * entonces el último día de la prueba (el del primer cobro).
+     */
+    public function activarSuscripcion(string $clienteId, ?string $suscripcionId, ?CarbonInterface $finEn, string $estado = self::SUSCRIPCION_ACTIVA): void
     {
         // forceFill: estas columnas no están en Fillable (ver arriba).
         $this->forceFill([
             'stripe_cliente_id' => $clienteId,
             'stripe_suscripcion_id' => $suscripcionId,
-            'suscripcion_estado' => self::SUSCRIPCION_ACTIVA,
+            'suscripcion_estado' => $estado,
             'suscripcion_fin_en' => $finEn,
-        ])->save();
+        ]);
+
+        if ($estado === self::SUSCRIPCION_PRUEBA && $this->prueba_empezada_en === null) {
+            $this->forceFill(['prueba_empezada_en' => now()]);
+        }
+
+        $this->save();
     }
 
     /**
@@ -145,7 +191,8 @@ class Restaurante extends Model
 
     /**
      * Traduce el estado de una suscripción de Stripe al nuestro:
-     *  - active (pagada) y trialing (en prueba)  → activa
+     *  - active (pagada)                         → activa
+     *  - trialing (prueba gratuita, rama 27)     → prueba
      *  - past_due (Stripe sigue reintentando el cobro) y unpaid → impagada
      *  - canceled e incomplete_expired           → cancelada
      * Devuelve null con los estados que no nos cambian nada (por ejemplo,
@@ -154,7 +201,8 @@ class Restaurante extends Model
     public static function estadoDesdeStripe(?string $estadoStripe): ?string
     {
         return match ($estadoStripe) {
-            'active', 'trialing' => self::SUSCRIPCION_ACTIVA,
+            'active' => self::SUSCRIPCION_ACTIVA,
+            'trialing' => self::SUSCRIPCION_PRUEBA,
             'past_due', 'unpaid' => self::SUSCRIPCION_IMPAGADA,
             'canceled', 'incomplete_expired' => self::SUSCRIPCION_CANCELADA,
             default => null,
