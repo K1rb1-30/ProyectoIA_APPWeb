@@ -12,9 +12,9 @@
     "semantic_hash": ""
   },
   "app/Models/User.php": {
-    "mtime": 1795642875.805261,
-    "seen": 1795700707.1689928,
-    "ast_hash": "aa731be14feeca8d5e648513b6e995e6",
+    "mtime": 1795954495.209977,
+    "seen": 1795955346.154801,
+    "ast_hash": "d7736bd7ec37ace81b3f6a395f08b352",
     "semantic_hash": ""
   },
   "app/Providers/AppServiceProvider.php": {
@@ -30,8 +30,8 @@
     "semantic_hash": ""
   },
   "bootstrap/app.php": {
-    "mtime": 1795703695.5178554,
-    "seen": 1795704671.2597911,
+    "mtime": 1795954129.503351,
+    "seen": 1795955346.1548188,
     "ast_hash": "8e38869321e9b8cf76a1de703309966a",
     "semantic_hash": ""
   },
@@ -96,8 +96,8 @@
     "semantic_hash": ""
   },
   "config/services.php": {
-    "mtime": 1795950135.1062837,
-    "seen": 1795951478.908134,
+    "mtime": 1795954129.5053515,
+    "seen": 1795955346.154848,
     "ast_hash": "ca66dc6cb1b597b5b70217daaf181c0a",
     "semantic_hash": ""
   },
@@ -108,9 +108,9 @@
     "semantic_hash": ""
   },
   "database/factories/UserFactory.php": {
-    "mtime": 1795642875.820748,
-    "seen": 1795700707.1690478,
-    "ast_hash": "0cc737406089864fd0d778897d3f5351",
+    "mtime": 1795954505.3687139,
+    "seen": 1795955346.1548636,
+    "ast_hash": "f87d5fa4d516e6d7334151ededfedf32",
     "semantic_hash": ""
   },
   "database/migrations/0001_01_01_000000_create_users_table.php": {
@@ -132,8 +132,8 @@
     "semantic_hash": ""
   },
   "database/seeders/DatabaseSeeder.php": {
-    "mtime": 1795951177.2750154,
-    "seen": 1795951478.9082396,
+    "mtime": 1795954129.5079463,
+    "seen": 1795955346.154942,
     "ast_hash": "ffee5185a26d93d2eb28184e1f7c5aef",
     "semantic_hash": ""
   },
@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "routes/web.php": {
-    "mtime": 1795703723.314669,
-    "seen": 1795704671.260237,
-    "ast_hash": "99b9c91b54567cc790798f1eb83b54e5",
+    "mtime": 1795954517.1330082,
+    "seen": 1795955346.1552036,
+    "ast_hash": "48f148907a10d889cae6efb9d0a64e2b",
     "semantic_hash": ""
   },
   "tests/Feature/ExampleTest.php": {
@@ -228,9 +228,9 @@
     "semantic_hash": ""
   },
   "docs/registre-ia.md": {
-    "mtime": 1795952951.6655934,
-    "seen": 1795952958.180188,
-    "ast_hash": "c8436fb78037b4f3c01bc7ff5356dbd6",
+    "mtime": 1795954129.5171764,
+    "seen": 1795955346.1553664,
+    "ast_hash": "99f8e4e6bd0c9d50ebaa7694d1a5c4e2",
     "semantic_hash": ""
   },
   "public/robots.txt": {
@@ -522,8 +522,8 @@
     "semantic_hash": ""
   },
   "resources/views/components/chip-estado.blade.php": {
-    "mtime": 1795950555.1791208,
-    "seen": 1795951478.9085963,
+    "mtime": 1795954129.571674,
+    "seen": 1795955346.15511,
     "ast_hash": "5b47e390a95dd0c87c569fc6b4fe200b",
     "semantic_hash": ""
   },
@@ -534,9 +534,9 @@
     "semantic_hash": ""
   },
   "resources/views/components/layouts/admin.blade.php": {
-    "mtime": 1795703695.5178554,
-    "seen": 1795704671.2601106,
-    "ast_hash": "b876e2efe2ae4c1aa3c2c007aac69d19",
+    "mtime": 1795954647.6910527,
+    "seen": 1795955346.1551204,
+    "ast_hash": "d97abc6302e50b66ff5df36a8ab8d4af",
     "semantic_hash": ""
   },
   "resources/views/components/layouts/base.blade.php": {
@@ -594,9 +594,9 @@
     "semantic_hash": ""
   },
   "docs/plan-de-trabajo.md": {
-    "mtime": 1795951469.5521345,
-    "seen": 1795951478.908919,
-    "ast_hash": "7cdab8bfdd41475b9debe2409d063366",
+    "mtime": 1795954129.5151758,
+    "seen": 1795955346.155364,
+    "ast_hash": "c71b597731bad1b952b46a47dd6bcb84",
     "semantic_hash": ""
   },
   "app/Acciones/CrearPedido.php": {
@@ -702,9 +702,9 @@
     "semantic_hash": ""
   },
   "app/Models/Restaurante.php": {
-    "mtime": 1795952866.3613493,
-    "seen": 1795952958.1795735,
-    "ast_hash": "5c89448bdf9181585f772a9838228fcc",
+    "mtime": 1795954129.4998412,
+    "seen": 1795955346.1547983,
+    "ast_hash": "8f1a8b486936dae2a48cde2e7384bf46",
     "semantic_hash": ""
   },
   "database/factories/CategoriaFactory.php": {
@@ -726,8 +726,8 @@
     "semantic_hash": ""
   },
   "database/factories/RestauranteFactory.php": {
-    "mtime": 1795703497.6116202,
-    "seen": 1795704671.2598376,
+    "mtime": 1795954129.5071568,
+    "seen": 1795955346.1548612,
     "ast_hash": "08372effe55d1fb6ef0be3ecc3b723b6",
     "semantic_hash": ""
   },
@@ -804,8 +804,8 @@
     "semantic_hash": ""
   },
   "database/seeders/RestaurantesSeeder.php": {
-    "mtime": 1795703973.469127,
-    "seen": 1795704671.2599294,
+    "mtime": 1795954129.5141761,
+    "seen": 1795955346.1549528,
     "ast_hash": "0a5434bbe6b0220de60386ce03309686",
     "semantic_hash": ""
   },
@@ -996,8 +996,8 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/Cliente/AutopedidoController.php": {
-    "mtime": 1795703480.7872484,
-    "seen": 1795704671.2596583,
+    "mtime": 1795954129.4953845,
+    "seen": 1795955346.1546986,
     "ast_hash": "dfceb2e7803079c660eb601119765e58",
     "semantic_hash": ""
   },
@@ -1032,8 +1032,8 @@
     "semantic_hash": ""
   },
   "resources/views/cliente/mi-pedido.blade.php": {
-    "mtime": 1795703892.612036,
-    "seen": 1795704671.2600644,
+    "mtime": 1795954129.570673,
+    "seen": 1795955346.155078,
     "ast_hash": "61eede60729df5b2b0dda811631df3b8",
     "semantic_hash": ""
   },
@@ -1068,8 +1068,8 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/Cliente/PagoTarjetaController.php": {
-    "mtime": 1795703480.7766109,
-    "seen": 1795704671.2596712,
+    "mtime": 1795954129.4973862,
+    "seen": 1795955346.1547096,
     "ast_hash": "6fd014382f0778f0266fa901e64b49e4",
     "semantic_hash": ""
   },
@@ -1098,8 +1098,8 @@
     "semantic_hash": ""
   },
   "app/Servicios/PasarelaStripe.php": {
-    "mtime": 1795950378.98451,
-    "seen": 1795951478.9080837,
+    "mtime": 1795954129.5008416,
+    "seen": 1795955346.154806,
     "ast_hash": "6e1beffabced71a8c5020c4c245cae89",
     "semantic_hash": ""
   },
@@ -1128,8 +1128,8 @@
     "semantic_hash": ""
   },
   "resources/views/cliente/cuenta.blade.php": {
-    "mtime": 1795703892.6110322,
-    "seen": 1795704671.2600586,
+    "mtime": 1795954129.5696738,
+    "seen": 1795955346.155073,
     "ast_hash": "63fc5855851c8ce8f4f7dd0bd583f1ce",
     "semantic_hash": ""
   },
@@ -1152,8 +1152,8 @@
     "semantic_hash": ""
   },
   "tests/Feature/PagoStripeTest.php": {
-    "mtime": 1795703497.6143553,
-    "seen": 1795704671.2603774,
+    "mtime": 1795954129.5842435,
+    "seen": 1795955346.155289,
     "ast_hash": "43eb8fea709121284e832b09fd82b71b",
     "semantic_hash": ""
   },
@@ -1314,8 +1314,8 @@
     "semantic_hash": ""
   },
   "resources/views/inicio.blade.php": {
-    "mtime": 1795950555.1755884,
-    "seen": 1795951478.9086623,
+    "mtime": 1795954129.5767348,
+    "seen": 1795955346.1551712,
     "ast_hash": "5b90327c7b777f9ec240333cb7f7f304",
     "semantic_hash": ""
   },
@@ -1356,20 +1356,20 @@
     "semantic_hash": ""
   },
   "resources/views/admin/panel.blade.php": {
-    "mtime": 1795950555.1821277,
-    "seen": 1795951478.908503,
+    "mtime": 1795954129.5656736,
+    "seen": 1795955346.1550283,
     "ast_hash": "cffaf9ec646c564ce21ee2bec9edd9e4",
     "semantic_hash": ""
   },
   "tests/Fakes/PasarelaStripeFalsa.php": {
-    "mtime": 1795703497.6126206,
-    "seen": 1795704671.2602441,
+    "mtime": 1795954129.5797348,
+    "seen": 1795955346.155209,
     "ast_hash": "9874fd50a8488beeba25d9d0bce02ab1",
     "semantic_hash": ""
   },
   "tests/Feature/PagarAlPedirTest.php": {
-    "mtime": 1795703562.2765532,
-    "seen": 1795704671.2603743,
+    "mtime": 1795954129.5832434,
+    "seen": 1795955346.1552866,
     "ast_hash": "876f849d3ab510a4c3167a0a40a31de2",
     "semantic_hash": ""
   },
@@ -1422,8 +1422,8 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/Admin/SuscripcionController.php": {
-    "mtime": 1795950378.612302,
-    "seen": 1795951478.907915,
+    "mtime": 1795954129.4918709,
+    "seen": 1795955346.1546614,
     "ast_hash": "75f66b0b30a77555a979b8db80220c2d",
     "semantic_hash": ""
   },
@@ -1512,14 +1512,14 @@
     "semantic_hash": ""
   },
   "resources/views/admin/suscripcion.blade.php": {
-    "mtime": 1795952873.0093243,
-    "seen": 1795952958.1798253,
+    "mtime": 1795954129.5666735,
+    "seen": 1795955346.1550362,
     "ast_hash": "eae3cf9005a40925398dc96eb5d8ee06",
     "semantic_hash": ""
   },
   "resources/views/auth/registro.blade.php": {
-    "mtime": 1795950555.17759,
-    "seen": 1795951478.9085236,
+    "mtime": 1795954129.5686736,
+    "seen": 1795955346.1550465,
     "ast_hash": "6a20390f1727f0ad1c89017a353800db",
     "semantic_hash": ""
   },
@@ -1590,74 +1590,146 @@
     "semantic_hash": ""
   },
   "resources/views/components/pasos-alta.blade.php": {
-    "mtime": 1795950555.1765893,
-    "seen": 1795951478.908638,
+    "mtime": 1795954129.5741825,
+    "seen": 1795955346.1551495,
     "ast_hash": "030c1f20ec3e1b3b076ee4b1fdc060ee",
     "semantic_hash": ""
   },
   "tests/Feature/InformarSuscripcionTest.php": {
-    "mtime": 1795950555.1821277,
-    "seen": 1795951478.908777,
+    "mtime": 1795954129.5807347,
+    "seen": 1795955346.1552734,
     "ast_hash": "58d9dba0cac8b41bec84c613c36043c8",
     "semantic_hash": ""
   },
   "app/Http/Controllers/Admin/IntegracionController.php": {
-    "mtime": 1795703648.6733658,
-    "seen": 1795704671.2595987,
+    "mtime": 1795954129.4908698,
+    "seen": 1795955346.1546419,
     "ast_hash": "7018a30c8bbcc3fba2c52a24a9cf3335",
     "semantic_hash": ""
   },
   "app/Http/Requests/Admin/IntegracionStripeRequest.php": {
-    "mtime": 1795703648.37726,
-    "seen": 1795704671.259711,
+    "mtime": 1795954129.4983845,
+    "seen": 1795955346.1547468,
     "ast_hash": "293b819455d132138bb2887581fe5226",
     "semantic_hash": ""
   },
   "app/Servicios/StripeNoConfigurado.php": {
-    "mtime": 1795703457.033049,
-    "seen": 1795704671.25978,
+    "mtime": 1795954129.501842,
+    "seen": 1795955346.1548083,
     "ast_hash": "ccdc6c194769ef9c8d7a8538a291d67e",
     "semantic_hash": ""
   },
   "database/migrations/2026_11_26_000001_add_stripe_cobros_to_restaurantes_table.php": {
-    "mtime": 1795703304.7703326,
-    "seen": 1795704671.2599118,
+    "mtime": 1795954129.5079463,
+    "seen": 1795955346.154929,
     "ast_hash": "7db08ee0c38e48679aef3ae8a859ef22",
     "semantic_hash": ""
   },
   "resources/views/admin/integraciones.blade.php": {
-    "mtime": 1795704378.527619,
-    "seen": 1795704671.2599976,
+    "mtime": 1795954129.5616045,
+    "seen": 1795955346.155018,
     "ast_hash": "9d53e83f0c2f772ddd0b93fae5abee5c",
     "semantic_hash": ""
   },
   "tests/Feature/IntegracionStripeTest.php": {
-    "mtime": 1795704378.7958126,
-    "seen": 1795704671.2603638,
+    "mtime": 1795954129.5817347,
+    "seen": 1795955346.1552787,
     "ast_hash": "3573ccdaadad0f40bb37cd498acbc3df",
     "semantic_hash": ""
   },
   "database/migrations/2026_11_29_000001_add_prueba_empezada_en_to_restaurantes_table.php": {
-    "mtime": 1795950127.042871,
-    "seen": 1795951478.90823,
+    "mtime": 1795954129.5079463,
+    "seen": 1795955346.1549318,
     "ast_hash": "3d6b736a2be2205c4005e6a2946408f2",
     "semantic_hash": ""
   },
   "database/seeders/RestaurantePruebaSeeder.php": {
-    "mtime": 1795950955.2969396,
-    "seen": 1795951478.9084165,
-    "ast_hash": "547bcb35883bb6221fce83bbc56bcf57",
+    "mtime": 1795954970.2911987,
+    "seen": 1795955346.1549504,
+    "ast_hash": "1eab9e0c8818d7140cc705c8b20b583b",
     "semantic_hash": ""
   },
   "tests/Feature/PruebaGratuitaTest.php": {
-    "mtime": 1795952882.5733373,
-    "seen": 1795952958.1801245,
-    "ast_hash": "5562d23957fb34f375bedb17155695b0",
+    "mtime": 1795954766.6833017,
+    "seen": 1795955346.1553073,
+    "ast_hash": "d32dae96a80fda7baecc0e5d6f85cf8c",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Admin/PrimerosPasosController.php": {
+    "mtime": 1795954517.0129182,
+    "seen": 1795955346.1546583,
+    "ast_hash": "25788097affb26896fee9737aaf8d956",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_11_29_000002_add_primeros_pasos_vistos_en_to_users_table.php": {
+    "mtime": 1795954487.6153057,
+    "seen": 1795955346.154934,
+    "ast_hash": "88530bb65035aeefd4408255bedf7f04",
+    "semantic_hash": ""
+  },
+  "lang/es/primeros-pasos.php": {
+    "mtime": 1795955156.4174988,
+    "seen": 1795955346.154971,
+    "ast_hash": "c07dd4e998b47508c5cdf68ab2e8a9ab",
+    "semantic_hash": ""
+  },
+  "resources/views/components/modal-primeros-pasos.blade.php": {
+    "mtime": 1795955227.4366536,
+    "seen": 1795955346.1551414,
+    "ast_hash": "f0e24eef70612744bdfe4494af6a803e",
+    "semantic_hash": ""
+  },
+  "tests/Feature/PrimerosPasosTest.php": {
+    "mtime": 1795954667.8553448,
+    "seen": 1795955346.1553018,
+    "ast_hash": "dc19d38d83d16ce0e8812268537aa9d7",
+    "semantic_hash": ""
+  },
+  "public/img/primeros-pasos/carta.webp": {
+    "mtime": 1795955142.6414814,
+    "seen": 1795955346.1553712,
+    "ast_hash": "4991ca9267def97061b390b771edd28e",
+    "semantic_hash": ""
+  },
+  "public/img/primeros-pasos/dispositivos.webp": {
+    "mtime": 1795955142.902689,
+    "seen": 1795955346.1553736,
+    "ast_hash": "0102bb577ec8fe61977cbd99fda94935",
+    "semantic_hash": ""
+  },
+  "public/img/primeros-pasos/estadisticas.webp": {
+    "mtime": 1795955143.094477,
+    "seen": 1795955346.1553757,
+    "ast_hash": "b11e17beec8f2faca12416231ef2ef92",
+    "semantic_hash": ""
+  },
+  "public/img/primeros-pasos/integraciones.webp": {
+    "mtime": 1795955142.2310834,
+    "seen": 1795955346.1553776,
+    "ast_hash": "67aef7b39cb9ad6bf230f8b8e50c41e8",
+    "semantic_hash": ""
+  },
+  "public/img/primeros-pasos/mesas-qr.webp": {
+    "mtime": 1795955142.7765427,
+    "seen": 1795955346.1553798,
+    "ast_hash": "2894d9e42b0aa62a87f1226bbbd92967",
+    "semantic_hash": ""
+  },
+  "public/img/primeros-pasos/personal.webp": {
+    "mtime": 1795955142.4978952,
+    "seen": 1795955346.155382,
+    "ast_hash": "78bd2de9ab5071ef69ea3e2a903c8e56",
+    "semantic_hash": ""
+  },
+  "public/img/primeros-pasos/suscripcion.webp": {
+    "mtime": 1795955142.367028,
+    "seen": 1795955346.155384,
+    "ast_hash": "7ecaa4dc2b4b645d463f79f4b277847e",
     "semantic_hash": ""
   },
   "package-lock.json": {
-    "mtime": 1795647313.5638068,
-    "seen": 1795700707.16957,
+    "mtime": 1795953009.3828034,
+    "seen": 1795955346.1553867,
     "ast_hash": "78ec866477038b2ee028d498b8728389",
     "semantic_hash": ""
   }
