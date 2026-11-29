@@ -37,6 +37,18 @@
         </p>
     @endunless
 
+    {{-- Rama 27: aviso discreto en los últimos días de la prueba gratuita. --}}
+    @if ($restaurante->pruebaAcabaPronto())
+        <p role="status" class="flex flex-wrap items-center gap-x-2 gap-y-1 mb-space-lg pb-space-md border-b border-outline-variant text-body-md text-on-surface-variant">
+            <x-chip-estado estado="prueba" />
+            <span>
+                Tu prueba gratuita acaba el <span class="font-mono text-on-surface">{{ $restaurante->suscripcion_fin_en->format('d/m/Y') }}</span>.
+                Ese día Stripe cobra la primera cuota.
+            </span>
+            <a href="{{ route('admin.suscripcion') }}" class="font-semibold underline underline-offset-2 hover:text-primary">Ver la suscripción</a>
+        </p>
+    @endif
+
     {{-- 1. Resumen de hoy: ventas en grande y, al lado, el resto de cifras --}}
     <section aria-label="Resumen de hoy" class="flex flex-wrap bg-surface-container-lowest border border-outline-variant">
         <div class="flex-[2_1_320px] p-space-lg sm:p-8 border-b sm:border-b-0 sm:border-r border-outline-variant">

@@ -31,6 +31,10 @@ class Restaurante extends Model
 
     public const SUSCRIPCION_CANCELADA = 'cancelada';   // cancelada desde el portal de Stripe
 
+    // Rama 27: el panel avisa cuando quedan estos días (o menos) de prueba.
+    // Son los mismos que usa Stripe para su aviso trial_will_end.
+    public const DIAS_AVISO_FIN_PRUEBA = 3;
+
     // Laravel pluralizaría en inglés ("restaurantes" acierta por casualidad),
     // pero lo dejamos escrito como pide CLAUDE.md.
     protected $table = 'restaurantes';
@@ -108,6 +112,16 @@ class Restaurante extends Model
 
         // startOfDay: cuenta días del calendario, no periodos de 24 horas.
         return max(0, (int) now()->startOfDay()->diffInDays($this->suscripcion_fin_en->copy()->startOfDay(), false));
+    }
+
+    /**
+     * True si está en prueba y quedan DIAS_AVISO_FIN_PRUEBA días o menos.
+     */
+    public function pruebaAcabaPronto(): bool
+    {
+        $dias = $this->diasDePruebaRestantes();
+
+        return $dias !== null && $dias <= self::DIAS_AVISO_FIN_PRUEBA;
     }
 
     /**

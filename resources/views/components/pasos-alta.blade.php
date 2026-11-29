@@ -16,6 +16,9 @@
 @props(['compacto' => false, 'actual' => null])
 
 @php
+    // Rama 27: con prueba gratuita, en Stripe se da la tarjeta pero no se cobra aún.
+    $diasPrueba = (int) config('services.stripe.suscripcion_dias_prueba');
+
     $pasos = [
         [
             'titulo' => 'Datos del restaurante',
@@ -23,9 +26,11 @@
             'texto' => 'Nombre del restaurante, tu nombre, tu correo y una contraseña. Con ese correo entrarás después como administrador.',
         ],
         [
-            'titulo' => 'Pago en Stripe',
-            'corto' => 'Pago',
-            'texto' => 'Pagas la suscripción en la página de pago de Stripe. Los datos de la tarjeta no pasan por MesaYa.',
+            'titulo' => $diasPrueba > 0 ? 'Tarjeta en Stripe' : 'Pago en Stripe',
+            'corto' => $diasPrueba > 0 ? 'Tarjeta' : 'Pago',
+            'texto' => $diasPrueba > 0
+                ? "Das la tarjeta en la página de pago de Stripe. No se cobra nada hasta que acaban los {$diasPrueba} días de prueba. Los datos de la tarjeta no pasan por MesaYa."
+                : 'Pagas la suscripción en la página de pago de Stripe. Los datos de la tarjeta no pasan por MesaYa.',
         ],
         [
             'titulo' => 'Carta, mesas y equipo',

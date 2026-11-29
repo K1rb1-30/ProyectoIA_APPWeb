@@ -3,7 +3,8 @@
     Uso: <x-chip-estado estado="preparando" />
     Estados de los pedidos: pendiente, preparando, listo y servido.
     Estados de las mesas: libre y ocupada.
-    Estados de la suscripción (rama 24): pendiente, activa, impagada y cancelada.
+    Estados de la suscripción (rama 24): pendiente, activa, impagada y cancelada,
+    y prueba (rama 27).
     Estados de una integración (rama 26): conectada y sin_configurar.
 
     Rediseño: ya no es una cápsula con fondo de color. Es "punto + palabra",
@@ -28,6 +29,8 @@
         // Suscripción del restaurante (rama 24). "pendiente" es la de arriba.
         'activa' => ['texto' => 'Activa', 'color' => 'text-tertiary', 'punto' => 'bg-estado-listo'],
         'impagada' => ['texto' => 'Impagada', 'color' => 'text-error', 'punto' => 'bg-error'],
+        // Prueba gratuita (rama 27): azul, como «preparando» (en marcha, aún no pagada).
+        'prueba' => ['texto' => 'Prueba', 'color' => 'text-blue-700', 'punto' => 'bg-estado-preparando'],
         'cancelada' => ['texto' => 'Cancelada', 'color' => 'text-secondary', 'punto' => 'border-2 border-outline'],
         // Integraciones (rama 26): Stripe del restaurante.
         'conectada' => ['texto' => 'Conectada', 'color' => 'text-tertiary', 'punto' => 'bg-estado-listo'],
