@@ -67,6 +67,11 @@
                         {{ $opcion['texto'] }}
                     </a>
                 @endforeach
+                {{-- Rama 28: vuelve a abrir la guía en esta misma página (sin recargar) --}}
+                <button type="button" x-data x-on:click="$dispatch('abrir-primeros-pasos')"
+                        class="flex items-center min-h-[44px] px-3 rounded text-label-lg font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+                    {{ __('primeros-pasos.titulo_menu') }}
+                </button>
             </nav>
 
             {{-- Parte de abajo: quién eres, vista, perfil y cerrar sesión --}}
@@ -115,4 +120,10 @@
             </div>
         </main>
     </div>
+
+    {{-- Guía de primeros pasos (rama 28). Se abre sola solo en el Panel y solo
+         si el admin aún no la ha visto; si no, espera al botón del menú. --}}
+    @if ($usuario)
+        <x-modal-primeros-pasos :abierto="request()->routeIs('panel') && $usuario->debeVerPrimerosPasos()" />
+    @endif
 </x-layouts.base>
