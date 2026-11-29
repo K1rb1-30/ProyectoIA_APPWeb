@@ -8,6 +8,7 @@ use App\Models\Restaurante;
 use App\Models\User;
 use App\Servicios\PasarelaStripe;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
@@ -34,8 +35,15 @@ class RegistroRestauranteController extends Controller
 {
     public function __construct(private PasarelaStripe $pasarela) {}
 
-    public function create(): View
+    public function create(Request $request): View
     {
+        // Rama 29: viene del enlace «Te lo dejamos listo» de la portada. Lo
+        // apuntamos en la sesión y, al activar la suscripción, se le lleva a
+        // contratar la configuración asistida (SuscripcionController::exito).
+        if ($request->boolean('configuracion_asistida')) {
+            $request->session()->put('quiere_configuracion_asistida', true);
+        }
+
         return view('auth.registro');
     }
 

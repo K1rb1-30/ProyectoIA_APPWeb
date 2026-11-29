@@ -198,6 +198,13 @@
                                 <p class="mt-space-md text-body-lg text-secondary">{{ $texto }}</p>
                             @endif
 
+                            {{-- Rama 29: si ha contratado la configuración asistida, la primera página lo dice --}}
+                            @if ($i === 0 && $restaurante?->solicitudConfiguracion)
+                                <p class="mt-space-md pt-space-sm border-t-2 border-on-surface text-body-lg">
+                                    Nuestro equipo te contactará para preparar tu restaurante. Mientras tanto, esta guía te sirve para aprender cómo funciona.
+                                </p>
+                            @endif
+
                             {{-- Página 2 en prueba: el dato principal es la fecha del primer cobro --}}
                             @if ($fechaCobro && isset($p['texto_prueba']))
                                 <div class="mt-space-md pt-space-sm border-t-2 border-on-surface">

@@ -235,6 +235,65 @@ class PasarelaStripe
     }
 
     /**
+     * Crea una sesión de Checkout para la CONFIGURACIÓN ASISTIDA (rama 29):
+     * un pago único (mode 'payment') con la cuenta de la PLATAFORMA, como la
+     * suscripción. El importe sale de config (CONFIGURACION_ASISTIDA_PRECIO_CENTIMOS).
+     *
+     * @return array{id: string, url: string}
+     */
+    public function crearSesionConfiguracion(Restaurante $restaurante, string $urlExito, string $urlCancelar): array
+    {
+        $datos = [
+            'mode' => 'payment',
+            'line_items' => [[
+                'quantity' => 1,
+                'price_data' => [
+                    'currency' => 'eur',
+                    'unit_amount' => (int) config('services.configuracion_asistida.precio_centimos'),
+                    'product_data' => ['name' => 'Configuración asistida de MesaYa · '.$restaurante->nombre],
+                ],
+            ]],
+            'success_url' => $urlExito,
+            'cancel_url' => $urlCancelar,
+            // Al volver comprobamos que es este servicio y de ESTE restaurante.
+            'metadata' => ['tipo' => 'configuracion_asistida', 'restaurante_id' => (string) $restaurante->id],
+            'locale' => 'es',
+        ];
+
+        // Si ya es cliente por la suscripción, el pago queda en su misma ficha de Stripe.
+        if ($restaurante->stripe_cliente_id) {
+            $datos['customer'] = $restaurante->stripe_cliente_id;
+        }
+
+        $sesion = $this->clientePlataforma()->checkout->sessions->create($datos);
+
+        return ['id' => $sesion->id, 'url' => $sesion->url];
+    }
+
+    /**
+     * Pregunta a Stripe (cuenta de la plataforma) si la sesión de la
+     * configuración asistida está pagada (rama 29).
+     *
+     * @return array{pagada: bool, tipo: string|null, restaurante_id: int|null, importe_centimos: int}
+     */
+    public function consultarSesionConfiguracion(string $idSesion): array
+    {
+        try {
+            $sesion = $this->clientePlataforma()->checkout->sessions->retrieve($idSesion);
+        } catch (InvalidRequestException) {
+            // Id inventado o de otra cuenta: como si no estuviera pagada.
+            return ['pagada' => false, 'tipo' => null, 'restaurante_id' => null, 'importe_centimos' => 0];
+        }
+
+        return [
+            'pagada' => $sesion->mode === 'payment' && $sesion->payment_status === 'paid',
+            'tipo' => $sesion->metadata['tipo'] ?? null,
+            'restaurante_id' => isset($sesion->metadata['restaurante_id']) ? (int) $sesion->metadata['restaurante_id'] : null,
+            'importe_centimos' => (int) $sesion->amount_total,
+        ];
+    }
+
+    /**
      * Abre el portal de cliente de Stripe (rama 24): ahí el admin cambia la
      * tarjeta, ve sus facturas o cancela. La página la pone Stripe.
      * Hay que activarlo una vez en el panel de Stripe (modo test):

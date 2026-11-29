@@ -25,6 +25,8 @@
         ['texto' => 'Panel', 'ancla' => 'panel'],
         // Rama 25: precio, qué incluye y cómo darse de alta.
         ['texto' => 'Suscripción', 'ancla' => 'suscripcion'],
+        // Rama 29: el pago único de la configuración asistida.
+        ['texto' => 'Te lo dejamos listo', 'ancla' => 'configuracion-asistida'],
     ];
     $usuario = Auth::user();
 @endphp
@@ -35,7 +37,8 @@
             <div class="max-w-6xl mx-auto flex items-center gap-space-lg px-4 sm:px-8 h-16">
                 <a href="{{ route('inicio') }}" class="text-headline-md font-extrabold tracking-tight">MesaYa<span class="text-primary-container">.</span></a>
 
-                <nav class="hidden md:flex items-center gap-space-lg flex-1" aria-label="Secciones">
+                {{-- Rama 29: desde lg (con 5 anclas, en md se partían en dos líneas) --}}
+                <nav class="hidden lg:flex items-center gap-space-lg flex-1 whitespace-nowrap" aria-label="Secciones">
                     @foreach ($anclas as $ancla)
                         <a href="{{ route('inicio') }}#{{ $ancla['ancla'] }}" class="text-label-lg text-on-surface-variant hover:text-on-surface">{{ $ancla['texto'] }}</a>
                     @endforeach

@@ -105,5 +105,25 @@
                 </p>
             @endif
         </div>
+
+        {{-- Rama 29: configuración asistida. Solo con la app en marcha, porque
+             su página está detrás del middleware de la suscripción. --}}
+        @if ($activa)
+            @php $solicitud = $restaurante->solicitudConfiguracion; @endphp
+            <section aria-labelledby="titulo-configuracion" class="mt-space-xl pt-space-md border-t border-outline-variant">
+                <h2 id="titulo-configuracion" class="text-headline-sm">Configuración asistida</h2>
+                @if ($solicitud)
+                    <p class="mt-2 flex flex-wrap items-center gap-x-space-sm text-body-md">
+                        <x-chip-estado :estado="$solicitud->estado" />
+                        <a href="{{ route('admin.configuracion-asistida') }}" class="underline underline-offset-2 hover:text-primary">Ver el estado y cómo contactar con el equipo</a>
+                    </p>
+                @else
+                    <p class="mt-2 text-body-md text-secondary">
+                        ¿Prefieres que te lo preparemos nosotros?
+                        <a href="{{ route('admin.configuracion-asistida') }}" class="text-on-surface underline underline-offset-2 hover:text-primary">Te lo dejamos listo por <x-precio :centimos="(int) config('services.configuracion_asistida.precio_centimos')" class="font-mono" /></a>.
+                    </p>
+                @endif
+            </section>
+        @endif
     </div>
 </x-layouts.admin>

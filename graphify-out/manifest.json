@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   "config/services.php": {
-    "mtime": 1795954129.5053515,
-    "seen": 1795955346.154848,
-    "ast_hash": "ca66dc6cb1b597b5b70217daaf181c0a",
+    "mtime": 1795960867.6721578,
+    "seen": 1795961464.9417472,
+    "ast_hash": "bdca9801eb70a659e232481dfda9f503",
     "semantic_hash": ""
   },
   "config/session.php": {
@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "routes/web.php": {
-    "mtime": 1795954517.1330082,
-    "seen": 1795955346.1552036,
-    "ast_hash": "48f148907a10d889cae6efb9d0a64e2b",
+    "mtime": 1795960950.4112558,
+    "seen": 1795961464.9423594,
+    "ast_hash": "2b64bf5552351b119c69503e82892f95",
     "semantic_hash": ""
   },
   "tests/Feature/ExampleTest.php": {
@@ -228,9 +228,9 @@
     "semantic_hash": ""
   },
   "docs/registre-ia.md": {
-    "mtime": 1795954129.5171764,
-    "seen": 1795955346.1553664,
-    "ast_hash": "99f8e4e6bd0c9d50ebaa7694d1a5c4e2",
+    "mtime": 1795956208.1845105,
+    "seen": 1795961464.9426787,
+    "ast_hash": "60e501e3fee6f9b64721a174013199d0",
     "semantic_hash": ""
   },
   "public/robots.txt": {
@@ -522,9 +522,9 @@
     "semantic_hash": ""
   },
   "resources/views/components/chip-estado.blade.php": {
-    "mtime": 1795954129.571674,
-    "seen": 1795955346.15511,
-    "ast_hash": "5b47e390a95dd0c87c569fc6b4fe200b",
+    "mtime": 1795960962.2422035,
+    "seen": 1795961464.9421868,
+    "ast_hash": "a4577f5719c1079686755f78b4a2483b",
     "semantic_hash": ""
   },
   "resources/views/components/icono.blade.php": {
@@ -534,9 +534,9 @@
     "semantic_hash": ""
   },
   "resources/views/components/layouts/admin.blade.php": {
-    "mtime": 1795954647.6910527,
-    "seen": 1795955346.1551204,
-    "ast_hash": "d97abc6302e50b66ff5df36a8ab8d4af",
+    "mtime": 1795961024.581787,
+    "seen": 1795961464.9422016,
+    "ast_hash": "e4b3cc9d8742e194345c6d1fd98d9468",
     "semantic_hash": ""
   },
   "resources/views/components/layouts/base.blade.php": {
@@ -594,9 +594,9 @@
     "semantic_hash": ""
   },
   "docs/plan-de-trabajo.md": {
-    "mtime": 1795954129.5151758,
-    "seen": 1795955346.155364,
-    "ast_hash": "c71b597731bad1b952b46a47dd6bcb84",
+    "mtime": 1795956208.1794877,
+    "seen": 1795961464.942675,
+    "ast_hash": "699cde602dc78fa90950564112bb42b5",
     "semantic_hash": ""
   },
   "app/Acciones/CrearPedido.php": {
@@ -702,9 +702,9 @@
     "semantic_hash": ""
   },
   "app/Models/Restaurante.php": {
-    "mtime": 1795954129.4998412,
-    "seen": 1795955346.1547983,
-    "ast_hash": "8f1a8b486936dae2a48cde2e7384bf46",
+    "mtime": 1795960881.4022121,
+    "seen": 1795961464.9416494,
+    "ast_hash": "e89de91f669d7f0341815245a8051258",
     "semantic_hash": ""
   },
   "database/factories/CategoriaFactory.php": {
@@ -1098,9 +1098,9 @@
     "semantic_hash": ""
   },
   "app/Servicios/PasarelaStripe.php": {
-    "mtime": 1795954129.5008416,
-    "seen": 1795955346.154806,
-    "ast_hash": "6e1beffabced71a8c5020c4c245cae89",
+    "mtime": 1795960896.8652215,
+    "seen": 1795961464.9416714,
+    "ast_hash": "ca4b3810fdd81e092af6479703470d4d",
     "semantic_hash": ""
   },
   "database/migrations/2026_11_23_000001_create_cuentas_table.php": {
@@ -1302,9 +1302,9 @@
     "semantic_hash": ""
   },
   "resources/views/components/layouts/publico.blade.php": {
-    "mtime": 1795702883.1170287,
-    "seen": 1795704671.260125,
-    "ast_hash": "290a3211c75986697d5ffd81a18a4ff3",
+    "mtime": 1795961427.5896513,
+    "seen": 1795961464.9422264,
+    "ast_hash": "a025842101a4ea545a3b72d2b8da9b8a",
     "semantic_hash": ""
   },
   "resources/views/components/pagina-legal.blade.php": {
@@ -1314,9 +1314,9 @@
     "semantic_hash": ""
   },
   "resources/views/inicio.blade.php": {
-    "mtime": 1795954129.5767348,
-    "seen": 1795955346.1551712,
-    "ast_hash": "5b90327c7b777f9ec240333cb7f7f304",
+    "mtime": 1795961117.7080731,
+    "seen": 1795961464.9422905,
+    "ast_hash": "647e5ad2722cb9d8e4986825a8737e3c",
     "semantic_hash": ""
   },
   "resources/views/legal/cookies.blade.php": {
@@ -1326,9 +1326,9 @@
     "semantic_hash": ""
   },
   "resources/views/legal/privacidad.blade.php": {
-    "mtime": 1795702883.1316545,
-    "seen": 1795704671.2601776,
-    "ast_hash": "e256a03fe9a13f874b426c4e00934760",
+    "mtime": 1795961143.8188477,
+    "seen": 1795961464.9423134,
+    "ast_hash": "41b53f220396aed0fe3d23d6986b4002",
     "semantic_hash": ""
   },
   "tests/Feature/InicioTest.php": {
@@ -1422,9 +1422,9 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/Admin/SuscripcionController.php": {
-    "mtime": 1795954129.4918709,
-    "seen": 1795955346.1546614,
-    "ast_hash": "75f66b0b30a77555a979b8db80220c2d",
+    "mtime": 1795961037.2575996,
+    "seen": 1795961464.9414084,
+    "ast_hash": "a461814eee57deb5d3080f4afc141802",
     "semantic_hash": ""
   },
   "app/Http/Controllers/DispositivoController.php": {
@@ -1434,9 +1434,9 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/RegistroRestauranteController.php": {
-    "mtime": 1795650894.6741548,
-    "seen": 1795700707.1689274,
-    "ast_hash": "0be1981e06fec6759cdb0a2122dffd3c",
+    "mtime": 1795961036.8577094,
+    "seen": 1795961464.9415073,
+    "ast_hash": "51c6f97c17ee5c4e1497e1af2b34928e",
     "semantic_hash": ""
   },
   "app/Http/Middleware/ComprobarSuscripcion.php": {
@@ -1512,9 +1512,9 @@
     "semantic_hash": ""
   },
   "resources/views/admin/suscripcion.blade.php": {
-    "mtime": 1795954129.5666735,
-    "seen": 1795955346.1550362,
-    "ast_hash": "eae3cf9005a40925398dc96eb5d8ee06",
+    "mtime": 1795961025.1394632,
+    "seen": 1795961464.9420617,
+    "ast_hash": "4c0cf6ff18a6657fa551b74f33d00d7b",
     "semantic_hash": ""
   },
   "resources/views/auth/registro.blade.php": {
@@ -1674,9 +1674,9 @@
     "semantic_hash": ""
   },
   "resources/views/components/modal-primeros-pasos.blade.php": {
-    "mtime": 1795955227.4366536,
-    "seen": 1795955346.1551414,
-    "ast_hash": "f0e24eef70612744bdfe4494af6a803e",
+    "mtime": 1795961143.4384673,
+    "seen": 1795961464.9422388,
+    "ast_hash": "b0d0c7fc158e1ab6c472ede603809314",
     "semantic_hash": ""
   },
   "tests/Feature/PrimerosPasosTest.php": {
@@ -1725,6 +1725,60 @@
     "mtime": 1795955142.367028,
     "seen": 1795955346.155384,
     "ast_hash": "7ecaa4dc2b4b645d463f79f4b277847e",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Admin/ConfiguracionAsistidaController.php": {
+    "mtime": 1795960930.1343834,
+    "seen": 1795961464.9413614,
+    "ast_hash": "72e7d317af42c6ad41e6a1fc76e52ab7",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Admin/SolicitudConfiguracionController.php": {
+    "mtime": 1795960949.7561083,
+    "seen": 1795961464.9414046,
+    "ast_hash": "cdac3fea632c5ba694af8c8c15948e6e",
+    "semantic_hash": ""
+  },
+  "app/Mail/ConfiguracionAsistidaContratada.php": {
+    "mtime": 1795960930.5855494,
+    "seen": 1795961464.941586,
+    "ast_hash": "9f8abc31ba3b44d9ec54589ccf72c6e1",
+    "semantic_hash": ""
+  },
+  "app/Models/SolicitudConfiguracion.php": {
+    "mtime": 1795960961.8731642,
+    "seen": 1795961464.9416542,
+    "ast_hash": "eb2bc0239e6e305a8379c74e25751a3a",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_11_29_000003_create_solicitudes_configuracion_table.php": {
+    "mtime": 1795960866.976759,
+    "seen": 1795961464.9419057,
+    "ast_hash": "8b6456c7ad36b4838eb6ec2fc395a423",
+    "semantic_hash": ""
+  },
+  "resources/views/admin/configuracion-asistida.blade.php": {
+    "mtime": 1795961005.6222835,
+    "seen": 1795961464.9420185,
+    "ast_hash": "88e6278412eb9ca33877c8ca54183646",
+    "semantic_hash": ""
+  },
+  "resources/views/admin/configuraciones-asistidas.blade.php": {
+    "mtime": 1795961005.9098094,
+    "seen": 1795961464.942022,
+    "ast_hash": "6e137cdfea27a49a5603f7adb2738d9c",
+    "semantic_hash": ""
+  },
+  "resources/views/correos/configuracion-asistida-contratada.blade.php": {
+    "mtime": 1795960930.9464478,
+    "seen": 1795961464.9422784,
+    "ast_hash": "2622f484e7d9a8f68c0558a2189064c0",
+    "semantic_hash": ""
+  },
+  "tests/Feature/ConfiguracionAsistidaTest.php": {
+    "mtime": 1795961232.072917,
+    "seen": 1795961464.942464,
+    "ast_hash": "ef1b06f0315b09012cde550e8e10bda6",
     "semantic_hash": ""
   },
   "package-lock.json": {
