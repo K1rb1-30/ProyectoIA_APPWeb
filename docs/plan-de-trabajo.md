@@ -76,6 +76,7 @@ No estaban en la propuesta: salen de probar la aplicación. No confundir con los
 | 25 | `feature/informar-suscripcion` | 24, 24b | Gabriel | 🔍 | [#49](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/49) |
 | 26 | `feature/integracion-stripe-restaurante` | 11, 15, 24 | Gabriel | 🔍 | [#50](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/50) |
 | 27 | `feature/prueba-gratuita` | 24, 24b, 25 y la 26 (sale de ella) | Gabriel | 🔍 | [#51](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/51) |
+| 28 | `feature/primeros-pasos` | 24, 26, 27 | Gabriel | 🔍 | [#52](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/52) |
 
 ### Semana 4 — hasta el 07/12
 
@@ -366,6 +367,20 @@ La rama 5 necesita la 3 y la 4. Mientras tanto, la persona B puede cerrar la 1 c
 **Tests:** `PruebaGratuitaTest` (13). Se ajusta `InformarSuscripcionTest`, que comprobaba que la portada no hablaba de días gratis.
 
 **Probarlo en local sin esperar:** dar de alta con la 4242, copiar el `sub_...` del panel de Stripe (modo test) y ejecutar `stripe subscriptions update sub_... --trial-end=now` con `stripe listen` en marcha → activa. Con la tarjeta `4000 0000 0000 0341` el cobro falla → impagada.
+
+### 28. `feature/primeros-pasos` 🟠
+- La primera vez que el admin de un restaurante entra en su Panel se abre una guía de primeros pasos (modal, 10 páginas): suscripción, Stripe, carta, mesas y QR, equipo, dispositivos, cómo va un servicio y estadísticas. Se vuelve a abrir desde «Primeros pasos» en el menú.
+
+**Decisiones (29/11/2026)**
+1. **Columna `users.primeros_pasos_vistos_en`** (timestamp nullable, sin tabla nueva). Null = no la ha visto. Fuera de `$fillable`: solo la cambia `PrimerosPasosController` con `forceFill`. La migración marca como vistos a los usuarios que ya existían.
+2. **Se abre sola** solo en el Panel, solo a un `admin` sin `puede_cambiar_restaurante` y solo si la columna es null (`User::debeVerPrimerosPasos()`). Los desarrolladores la abren desde el menú. Camarero y cocina no usan el layout del admin.
+3. Terminar, saltar, Esc o pulsar un «Ir a …» la marcan como vista: `POST /admin/primeros-pasos` (con `@csrf`, por `fetch` con `keepalive`), fuera del grupo `suscripcion`. Siempre sobre el usuario logueado. Clicar en el fondo no la cierra.
+4. **Sin librerías:** Alpine.js. El foco atrapado es la idea del `x-modal` de Breeze, contando solo lo visible.
+5. Textos en `lang/es/primeros-pasos.php`. Componente `x-modal-primeros-pasos`, incluido en `components/layouts/admin.blade.php`. Modelos: `admin/suscripcion.blade.php` (filas con líneas) y el ticket de `inicio.blade.php` (esquema de la página 8).
+6. **Capturas reales** en `public/img/primeros-pasos/*.webp`, en gris (`grayscale`) para que el único naranja sea «Siguiente». Cómo rehacerlas: comentario de la vista.
+7. Seeder: todos los usuarios con la guía vista menos `admin@bar-recien-llegado.test`, que vuelve a no haberla visto cada vez que se ejecuta `RestaurantePruebaSeeder`.
+
+**Tests:** `PrimerosPasosTest` (8). `PruebaGratuitaTest` cuenta los botones naranjas sin el modal (que está oculto en todas las pantallas del admin).
 
 ---
 

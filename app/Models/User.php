@@ -39,7 +39,22 @@ class User extends Authenticatable
             // Ojo: NO está en Fillable a propósito. Así ningún formulario
             // (por ejemplo, el de Personal) puede activarlo: solo el seeder.
             'puede_cambiar_restaurante' => 'boolean',
+            // Rama 28: cuándo vio o saltó la guía de primeros pasos. Tampoco
+            // está en Fillable: solo la cambia PrimerosPasosController.
+            'primeros_pasos_vistos_en' => 'datetime',
         ];
+    }
+
+    /**
+     * True si la guía de primeros pasos se le tiene que abrir sola: un admin
+     * de restaurante que aún no la ha visto. Los desarrolladores no (entran en
+     * muchos restaurantes), aunque pueden abrirla desde el menú.
+     */
+    public function debeVerPrimerosPasos(): bool
+    {
+        return $this->rol === 'admin'
+            && ! $this->esDesarrollador()
+            && $this->primeros_pasos_vistos_en === null;
     }
 
     /**

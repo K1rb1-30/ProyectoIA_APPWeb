@@ -143,7 +143,10 @@ class PruebaGratuitaTest extends TestCase
             ->assertSee('20/12/2026')
             ->assertSee('Gestionar en Stripe')
             ->getContent();
-        $this->assertSame(1, substr_count($html, 'bg-primary-container text-on-primary'));
+        // Se corta antes del modal de primeros pasos (rama 28), que está oculto
+        // en todas las pantallas del admin y lleva su propio botón naranja.
+        $pantalla = strstr($html, 'abrir-primeros-pasos.window', true);
+        $this->assertSame(1, substr_count($pantalla, 'bg-primary-container text-on-primary'));
     }
 
     public function test_el_panel_avisa_en_los_ultimos_dias_de_prueba(): void
