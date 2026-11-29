@@ -77,6 +77,7 @@ No estaban en la propuesta: salen de probar la aplicación. No confundir con los
 | 26 | `feature/integracion-stripe-restaurante` | 11, 15, 24 | Gabriel | 🔍 | [#50](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/50) |
 | 27 | `feature/prueba-gratuita` | 24, 24b, 25 y la 26 (sale de ella) | Gabriel | 🔍 | [#51](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/51) |
 | 28 | `feature/primeros-pasos` | 24, 26, 27 | Gabriel | 🔍 | [#52](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/52) |
+| 29 | `feature/configuracion-asistida` | 24, 26, 28 | Gabriel | 🟡 | — |
 
 ### Semana 4 — hasta el 07/12
 
@@ -381,6 +382,19 @@ La rama 5 necesita la 3 y la 4. Mientras tanto, la persona B puede cerrar la 1 c
 7. Seeder: todos los usuarios con la guía vista menos `admin@bar-recien-llegado.test`, que vuelve a no haberla visto cada vez que se ejecuta `RestaurantePruebaSeeder`.
 
 **Tests:** `PrimerosPasosTest` (8). `PruebaGratuitaTest` cuenta los botones naranjas sin el modal (que está oculto en todas las pantallas del admin).
+
+### 29. `feature/configuracion-asistida` 🟠
+- Servicio de pago único para que el equipo de MesaYa prepare el restaurante: carta con fotos, precios y alérgenos, mesas y QR, equipo y dispositivos, ayuda con Stripe, las reuniones que haga falta (de 1 h, por Google Meet), atención preferente (respuesta en menos de 24 h) y listo en 3 días.
+
+**Decisiones (29/11/2026)**
+1. **Precio 50,00 €** desde config: `CONFIGURACION_ASISTIDA_PRECIO_CENTIMOS=5000` (`config('services.configuracion_asistida.precio_centimos')`).
+2. **Se contrata desde el panel** (opción b): página «Configuración asistida» (`/admin/configuracion-asistida`) con su propio Checkout en modo `payment`, con la cuenta de Stripe de la **plataforma**. No se toca el Checkout de la suscripción ni la prueba gratuita. El enlace de la portada lleva a `/registro?configuracion_asistida=1`: después de activar la suscripción, el admin llega directo a esa página.
+3. **Tabla nueva `solicitudes_configuracion`** (modelo `SolicitudConfiguracion`, con `PerteneceARestaurante`): `restaurante_id` (única), `estado` (`solicitada` → `en_curso` → `entregada`), `telefono`, `horario_preferido`, `importe_centimos`, `referencia_stripe` (única) y `pagada_en`. La fila se crea **solo** cuando `consultarSesionConfiguracion` confirma que está pagada, que es de este servicio y de ese restaurante. El teléfono y el horario esperan en la sesión hasta entonces (no se mandan a Stripe). Sin carta adjunta: se entrega en la primera reunión.
+4. **Aviso al equipo:** correo a `CORREO_EQUIPO` (vacío = no se manda) y listado «Config. asistidas» (`/admin/configuraciones-asistidas`) solo para las cuentas con `puede_cambiar_restaurante`, desde el que se cambia el estado.
+5. Portada: sección `#configuracion-asistida` en franja oscura (modelos: `#panel` y «Cómo funciona»), con comparación en filas «Lo preparas tú / Lo preparamos nosotros», 3 pasos y un «parte de trabajo» decorativo. El menú de anclas de la cabecera pasa de `md` a `lg` (con 5 anclas se partían en dos líneas).
+6. «Suscripción» enseña el estado del servicio o un enlace discreto para contratarlo; la primera página de primeros pasos avisa de que el equipo le contactará; la página de privacidad explica para qué se usan el teléfono y el horario.
+
+**Tests:** `ConfiguracionAsistidaTest` (5).
 
 ---
 
