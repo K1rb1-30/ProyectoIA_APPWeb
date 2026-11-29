@@ -75,6 +75,7 @@ No estaban en la propuesta: salen de probar la aplicación. No confundir con los
 | 24c | `feature/reactivar-suscripcion-impagada` | 24, 24b | Gabriel | 🔍 | [#48](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/48) |
 | 25 | `feature/informar-suscripcion` | 24, 24b | Gabriel | 🔍 | [#49](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/49) |
 | 26 | `feature/integracion-stripe-restaurante` | 11, 15, 24 | Gabriel | 🔍 | [#50](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/50) |
+| 27 | `feature/prueba-gratuita` | 24, 24b, 25 y la 26 (sale de ella) | Gabriel | 🟡 | PENDIENTE |
 
 ### Semana 4 — hasta el 07/12
 
@@ -343,6 +344,28 @@ La rama 5 necesita la 3 y la 4. Mientras tanto, la persona B puede cerrar la 1 c
 - «Integraciones» (`Admin\IntegracionController`, `IntegracionStripeRequest`, `admin/integraciones.blade.php`, modelo: `admin/suscripcion.blade.php`): estado «Conectada» / «Sin configurar» con punto + palabra, «Configurada · termina en ••••1234», un solo botón naranja «Guardar» y «Quitar las claves» como enlace. Rutas sin id: siempre el restaurante del usuario logueado. Se rechaza cualquier clave `_live_`. La clave secreta no vuelve al formulario si hay un error (`dontFlash` en `bootstrap/app.php`).
 - **Ojo:** si cambia `APP_KEY`, las claves guardadas ya no se pueden descifrar y hay que volver a pegarlas (o poner la clave antigua en `APP_PREVIOUS_KEYS`).
 - **Tests:** `IntegracionStripeTest` (17). `RestauranteFactory` crea los restaurantes con claves falsas (`sinStripe()` para probar el caso sin Stripe), así que los tests de pagos que ya había siguen igual, solo con la firma nueva de la pasarela.
+
+### 27. `feature/prueba-gratuita` 🟠
+- Un restaurante nuevo usa MesaYa gratis durante unos días (30 por defecto, `STRIPE_SUSCRIPCION_DIAS_PRUEBA`) y Stripe le cobra la suscripción él solo al acabar. Sale de la rama 26 porque la PR #50 aún no está en `main` y las dos tocan `PasarelaStripe`, `Restaurante`, el plan y el registro: **hay que mergear antes la #50**.
+
+**Decisiones (29/11/2026)**
+1. **Con tarjeta** (opción a): Checkout `subscription` con `subscription_data.trial_period_days`. No se cobra nada hasta que acaba la prueba; ese día Stripe cobra la primera cuota. Si se cancela desde el portal antes, no se cobra nada.
+2. **Estado nuevo `prueba`** (`trialing` en Stripe). La lista queda: pendiente / prueba / activa / impagada / cancelada. `tieneSuscripcionActiva()` deja pasar `prueba` y `activa`, así que `ComprobarSuscripcion` no bloquea durante la prueba.
+3. **Una sola prueba por restaurante:** columna `restaurantes.prueba_empezada_en`. Solo hay prueba si es null y el restaurante nunca ha sido cliente de Stripe (`stripe_cliente_id` null). Un correo solo puede tener un restaurante (`users.email` es único). Un restaurante que pagó y canceló no repite prueba. Lo que no se evita: alguien con otro correo y otro restaurante (haría falta comparar la huella de la tarjeta en Stripe; mejora futura).
+4. La fecha de fin de la prueba es la de Stripe (`trial_end`) y se guarda en `suscripcion_fin_en`; no se calcula a mano.
+5. `customer.subscription.trial_will_end` no se trata: el aviso del panel sale de `suscripcion_fin_en` en los últimos 3 días (`Restaurante::DIAS_AVISO_FIN_PRUEBA`).
+6. Textos: «30 días gratis» con el número de config, no «1 mes». Con 0 días no hay prueba y los textos vuelven a los de la rama 25.
+7. Seeder: un quinto restaurante, «Bar Recién Llegado», en prueba a 2 días de acabar (seeder aparte, `RestaurantePruebaSeeder`).
+
+**Cómo pasa el estado**
+- Alta: `RegistroRestauranteController` → `SuscripcionController::irAStripe()` pide a Stripe los días de prueba si `puedeTenerPrueba()`. Al volver, `consultarSesionSuscripcion()` acepta `payment_status` `no_payment_required` y devuelve `estado_stripe` y `prueba_fin_en`; con `trialing` el restaurante queda en `prueba` y se apunta `prueba_empezada_en`.
+- Fin de la prueba (webhook): cobro correcto → `customer.subscription.updated` con `active` → **activa**; cobro fallido → `invoice.payment_failed` / `past_due` → **impagada**; cancelada → `customer.subscription.deleted` → **cancelada**. Solo ha cambiado la traducción de `trialing`.
+
+**Vistas** (cada una sobre sí misma, ya rediseñada en las ramas 21, 24 y 25): portada (`#suscripcion`, línea bajo el botón y llamada final), `x-pasos-alta` (paso 2 «Tarjeta en Stripe»), registro (botón «Empezar la prueba gratuita», fecha del primer cobro en `font-mono`, cancelar antes y la 4242), «Suscripción» (estado «Prueba», días que quedan y primer cobro) y panel (aviso en los últimos días).
+
+**Tests:** `PruebaGratuitaTest` (13). Se ajusta `InformarSuscripcionTest`, que comprobaba que la portada no hablaba de días gratis.
+
+**Probarlo en local sin esperar:** dar de alta con la 4242, copiar el `sub_...` del panel de Stripe (modo test) y ejecutar `stripe subscriptions update sub_... --trial-end=now` con `stripe listen` en marcha → activa. Con la tarjeta `4000 0000 0000 0341` el cobro falla → impagada.
 
 ---
 
