@@ -15,7 +15,8 @@
     - El panel del restaurante va en una franja oscura.
 
     Secciones (anclas del menú): #inicio, #como-funciona, #cocina-y-sala, #panel
-    y #suscripcion (rama 25: precio, qué incluye, alta en 3 pasos y condiciones).
+    y #suscripcion (rama 25: precio, qué incluye, alta en 3 pasos y condiciones)
+    y #configuracion-asistida (rama 29: pago único para que lo preparemos nosotros).
 --}}
 @php
     $usuario = Auth::user();
@@ -84,6 +85,34 @@
         'La cancelas cuando quieras desde el portal de Stripe, en la pantalla «Suscripción» de tu panel.',
         'Si un cobro falla o la cancelas, tu restaurante deja de estar disponible para tu personal y tus clientes hasta que vuelvas a pagar. La carta, las mesas y las cuentas se conservan.',
     ]));
+
+    // Rama 29: «Te lo dejamos listo». Precio de config; los textos son los
+    // que confirmó el equipo (reuniones de 1 h por Google Meet, respuesta en
+    // menos de 24 h y listo en 3 días). No añadir promesas sin preguntar.
+    $precioConfiguracion = (int) config('services.configuracion_asistida.precio_centimos');
+    $comparacion = [
+        ['tarea' => 'Carta, fotos y alérgenos', 'tu' => 'Plato a plato, desde tu panel.', 'nosotros' => 'La subimos a partir de tu carta en papel o PDF.'],
+        ['tarea' => 'Mesas y QR', 'tu' => 'Creas cada mesa e imprimes sus QR.', 'nosotros' => 'Te dejamos los QR listos para imprimir.'],
+        ['tarea' => 'Equipo y dispositivos', 'tu' => 'Das de alta a cada persona y emparejas cada dispositivo.', 'nosotros' => 'Damos de alta a tu equipo y emparejamos la tablet de cocina y los móviles.'],
+        ['tarea' => 'Stripe', 'tu' => 'Lo conectas desde «Integraciones».', 'nosotros' => 'Te ayudamos a conectar tu cuenta.'],
+        ['tarea' => 'Reuniones', 'tu' => 'Por tu cuenta, con la guía de primeros pasos.', 'nosotros' => 'Las que necesites, de 1 hora, por Google Meet. También para formar a tu equipo.'],
+        ['tarea' => 'Atención', 'tu' => 'Por tu cuenta.', 'nosotros' => 'Preferente: respondemos en menos de 24 horas.'],
+        ['tarea' => 'Listo para abrir', 'tu' => 'Cuando termines.', 'nosotros' => 'En 3 días.'],
+    ];
+    $pasosConfiguracion = [
+        ['titulo' => 'Lo contratas', 'texto' => 'Al darte de alta, o después desde la pantalla «Suscripción» de tu panel. Nos dejas un teléfono y cuándo te va bien hablar.'],
+        ['titulo' => 'Nos reunimos y nos mandas tu carta', 'texto' => 'En una reunión por Google Meet conocemos tu local. Nos pasas tu carta en papel o PDF y la lista de tu equipo.'],
+        ['titulo' => 'Te lo entregamos listo', 'texto' => 'Carta, mesas y QR, equipo, dispositivos y Stripe preparados. Y formamos a tu equipo para que abra con MesaYa.'],
+    ];
+    // Ilustración «parte de trabajo»: tareas de ejemplo, escritas a mano.
+    $parteTrabajo = ['Carta y alérgenos', 'Mesas y QR', 'Equipo', 'Tablet de cocina', 'Stripe', 'Formación'];
+    // Enlace para contratar: al registro (y de ahí a contratarla) o, si ya es
+    // admin, directo a su página. Al resto de usuarios no se le enseña.
+    $urlConfiguracion = match (true) {
+        $usuario === null => route('registro', ['configuracion_asistida' => 1]),
+        $usuario->rol === 'admin' => route('admin.configuracion-asistida'),
+        default => null,
+    };
 
     // Lo que tiene el panel del restaurante.
     $panel = [
@@ -264,6 +293,91 @@
 
                 <h3 class="mt-14 text-headline-md">Cómo darte de alta</h3>
                 <x-pasos-alta class="mt-space-md" />
+            </div>
+        </div>
+    </section>
+
+    {{-- ===================== Te lo dejamos listo (rama 29) =====================
+         Franja oscura como #panel, para que destaque frente a #suscripcion.
+         Arriba: título y precio (dato principal, de config) a la izquierda y
+         la comparación en filas a la derecha. Abajo: los 3 pasos (como «Cómo
+         funciona») y un «parte de trabajo» decorativo (como la comanda de la
+         portada). Sin botón naranja: el único de la página es el de la portada. --}}
+    <section id="configuracion-asistida" class="scroll-mt-16 bg-inverse-surface text-inverse-on-surface">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 py-24">
+            <div class="flex flex-wrap items-start gap-x-16 gap-y-12">
+                <div class="flex-[1_1_300px]">
+                    <h2 class="text-[40px] leading-[1.05] tracking-[-0.03em] font-extrabold">¿Sin tiempo? Te lo dejamos listo.</h2>
+                    <p class="mt-4 text-body-lg text-secondary-fixed-dim">Nuestro equipo prepara tu restaurante por ti, de la carta a la tablet de cocina.</p>
+                    <p class="mt-space-xl font-mono text-[clamp(3rem,7vw,4.5rem)] leading-none font-semibold tracking-tight">
+                        <x-precio :centimos="$precioConfiguracion" />
+                    </p>
+                    <p class="mt-2 text-body-lg">pago único</p>
+                    <p class="mt-1 text-body-md text-secondary-fixed-dim">
+                        Aparte de la suscripción de <x-precio :centimos="$precioSuscripcion" class="font-mono" /> al mes.
+                    </p>
+                    @if ($urlConfiguracion)
+                        <a href="{{ $urlConfiguracion }}" class="mt-space-lg inline-flex items-center min-h-[44px] text-label-lg underline underline-offset-[6px] hover:text-primary-fixed">
+                            {{ $usuario ? 'Contrata la configuración asistida' : 'Date de alta y te lo dejamos listo' }}
+                        </a>
+                    @endif
+                </div>
+
+                {{-- Comparación: en el móvil cada fila pasa a una columna y cada
+                     dato lleva su etiqueta («Lo preparas tú» / «Lo preparamos nosotros»).
+                     En pantallas anchas, la etiqueta solo la oyen los lectores de pantalla. --}}
+                <div class="flex-[999_1_600px] min-w-0">
+                    <div class="hidden sm:grid grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)] gap-x-6 pb-3 text-label-md text-secondary-fixed-dim" aria-hidden="true">
+                        <span></span><span>Lo preparas tú</span><span class="text-inverse-on-surface">Lo preparamos nosotros</span>
+                    </div>
+                    <dl class="border-t-2 border-inverse-on-surface">
+                        @foreach ($comparacion as $fila)
+                            <div class="grid sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)] gap-x-6 gap-y-1.5 py-4 border-b border-on-surface-variant">
+                                <dt class="text-headline-sm">{{ $fila['tarea'] }}</dt>
+                                <dd class="text-body-md text-secondary-fixed-dim"><span class="sm:sr-only text-label-sm">Lo preparas tú: </span>{{ $fila['tu'] }}</dd>
+                                <dd class="text-body-md font-semibold"><span class="sm:sr-only text-label-sm font-normal text-secondary-fixed-dim">Lo preparamos nosotros: </span>{{ $fila['nosotros'] }}</dd>
+                            </div>
+                        @endforeach
+                    </dl>
+                </div>
+            </div>
+
+            <div class="mt-20 flex flex-wrap items-center gap-x-16 gap-y-12">
+                <div class="flex-[999_1_560px] min-w-0">
+                    <h3 class="text-headline-md">Cómo funciona</h3>
+                    <ol class="mt-space-md">
+                        @foreach ($pasosConfiguracion as $indice => $paso)
+                            <li @class([
+                                'flex flex-wrap gap-x-8 gap-y-2 py-6 border-t',
+                                'border-inverse-on-surface' => $loop->first,
+                                'border-on-surface-variant' => ! $loop->first,
+                                'border-b border-b-on-surface-variant' => $loop->last,
+                            ])>
+                                <span class="w-12 font-mono text-label-lg text-primary-fixed">{{ sprintf('%02d', $indice + 1) }}</span>
+                                <div class="flex-[1_1_380px]">
+                                    <h4 class="text-headline-sm">{{ $paso['titulo'] }}</h4>
+                                    <p class="mt-2 text-body-md text-secondary-fixed-dim">{{ $paso['texto'] }}</p>
+                                </div>
+                            </li>
+                        @endforeach
+                    </ol>
+                </div>
+
+                {{-- Ilustración: un parte de trabajo con las tareas tachadas.
+                     aria-hidden porque es decorativa (datos de ejemplo). --}}
+                <figure class="flex-[1_1_280px] max-w-[340px] mx-auto bg-surface-container-lowest text-on-surface p-7 shadow-nivel-2 -rotate-[1.2deg]" aria-hidden="true">
+                    <div class="flex justify-between font-mono text-label-md font-normal text-secondary"><span>PARTE DE TRABAJO</span><span>MESAYA</span></div>
+                    <p class="mt-3 text-[32px] leading-none font-extrabold tracking-tight">Tu restaurante</p>
+                    <ul class="mt-5 pt-3.5 border-t-[1.5px] border-dashed border-secondary-fixed-dim space-y-2 font-mono text-body-md">
+                        @foreach ($parteTrabajo as $tarea)
+                            <li class="flex justify-between gap-3"><span class="line-through decoration-primary-container decoration-2">{{ $tarea }}</span><span class="text-tertiary">hecho</span></li>
+                        @endforeach
+                    </ul>
+                    <div class="mt-3.5 pt-3.5 border-t-[1.5px] border-dashed border-secondary-fixed-dim flex justify-between items-baseline">
+                        <span class="text-label-lg">Total · pago único</span>
+                        <x-precio :centimos="$precioConfiguracion" class="font-mono text-[24px] font-semibold" />
+                    </div>
+                </figure>
             </div>
         </div>
     </section>

@@ -7,6 +7,7 @@
     <ul>
         <li><strong>Personal del restaurante</strong>: el administrador, con su nombre, correo electrónico y contraseña; los camareros, con su nombre y un PIN de 4 cifras (sin correo). La contraseña y el PIN se guardan cifrados: nadie puede leerlos. La cocina no tiene cuenta: sus tablets se emparejan con el restaurante.</li>
         <li><strong>Alta del restaurante y suscripción</strong>: al dar de alta un restaurante se guardan su nombre y los datos de su administrador (los de arriba). De la suscripción mensual se guardan su estado, la fecha del próximo cobro y los identificadores de cliente y de suscripción que da Stripe.</li>
+        <li><strong>Configuración asistida</strong>: si contratas la configuración asistida, guardamos el teléfono y el horario que nos des solo para organizar las reuniones de puesta en marcha.</li>
         <li><strong>Clientes</strong>: no tienen cuenta y no se les piden datos personales. Sus pedidos se guardan con la mesa, los platos, las cantidades y las notas que escriban (por ejemplo, «sin cebolla»).</li>
         <li><strong>Cuentas y pagos</strong>: el importe de cada parte, cómo se ha pagado (tarjeta o efectivo) y, si es con tarjeta por Stripe, el identificador de la operación.</li>
         <li><strong>Sesiones</strong>: cada visita (también la del cliente que entra por el QR) tiene una sesión guardada en la base de datos con la dirección IP y el navegador, como hace Laravel por defecto. Caduca al rato sin usarse.</li>

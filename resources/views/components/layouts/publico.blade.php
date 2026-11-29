@@ -25,6 +25,8 @@
         ['texto' => 'Panel', 'ancla' => 'panel'],
         // Rama 25: precio, qué incluye y cómo darse de alta.
         ['texto' => 'Suscripción', 'ancla' => 'suscripcion'],
+        // Rama 29: el pago único de la configuración asistida.
+        ['texto' => 'Te lo dejamos listo', 'ancla' => 'configuracion-asistida'],
     ];
     $usuario = Auth::user();
 @endphp
