@@ -35,7 +35,18 @@ class UserFactory extends Factory
             'rol' => 'admin',
             // Si no se indica restaurante, se crea uno nuevo para este usuario.
             'restaurante_id' => Restaurante::factory(),
+            // Rama 28: la guía de primeros pasos ya vista, para que no salga en
+            // la demo ni en los tests. Un admin recién dado de alta la tiene a null.
+            'primeros_pasos_vistos_en' => now(),
         ];
+    }
+
+    /**
+     * Admin que todavía no ha visto la guía de primeros pasos (se le abre sola).
+     */
+    public function sinPrimerosPasos(): static
+    {
+        return $this->state(fn (array $attributes) => ['primeros_pasos_vistos_en' => null]);
     }
 
     /**

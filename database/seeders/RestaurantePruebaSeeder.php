@@ -38,7 +38,9 @@ class RestaurantePruebaSeeder extends Seeder
 
         $correo = 'admin@'.$restaurante->slug.'.test';
         if (! User::where('email', $correo)->exists()) {
-            User::factory()->create([
+            // sinPrimerosPasos: es el admin con el que se enseña la guía de
+            // primeros pasos en la demo (rama 28). El resto la tiene ya vista.
+            User::factory()->sinPrimerosPasos()->create([
                 'email' => $correo,
                 'rol' => 'admin',
                 'restaurante_id' => $restaurante->id,
