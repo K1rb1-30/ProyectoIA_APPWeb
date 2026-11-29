@@ -26,12 +26,15 @@
       1. php artisan migrate:fresh --seed y php artisan serve.
       2. Entrar como admin@la-tasca.test (contraseña de desarrollo «password»).
          La de Suscripción, como admin@bar-recien-llegado.test (en prueba).
-      3. Ventana de 1280 px de ancho; captura de la parte de arriba de la
-         pantalla (título y primera parte de la lista), unos 1200 × 750 px.
-      4. Pasarla a WebP de 900 px de ancho, por ejemplo con ffmpeg:
-         ffmpeg -i captura.png -vf scale=900:-1 -quality 80 carta.webp
-      El script que se usó (Edge sin ventana + ffmpeg) está explicado en la
-      entrada 55 de docs/registre-ia.md.
+      3. Ventana de 1280 px de ancho; se captura solo el contenido (sin el
+         menú lateral), unos 1040 × 720 px. Integraciones, desde «Cambiar las
+         claves» (así no salen las últimas cifras de las claves). Personal,
+         como admin@cafe-central.test (no salen las cuentas del equipo).
+         Estadísticas necesita ventas: php artisan db:seed --class=VentasDemoSeeder.
+      4. Recortar el espacio vacío y pasarla a WebP de 900 px como mucho:
+         ffmpeg -i carta.png -vf scale=900:-1 -c:v libwebp -quality 82 carta.webp
+      Se hicieron con Edge sin ventana (CDP) y ffmpeg: ver la entrada 55 de
+      docs/registre-ia.md.
 --}}
 @props(['abierto' => false])
 
@@ -51,6 +54,10 @@
         pagina: 0,
         total: {{ $total }},
         origen: null,
+        // Van aquí porque la directiva js de Blade no funciona dentro de los atributos de un componente (x-boton-primario).
+        textoSiguiente: @js(__('primeros-pasos.siguiente')),
+        textoEmpezar: @js(__('primeros-pasos.empezar')),
+        urlCarta: @js(route('admin.carta')),
         abrir() {
             this.origen = document.activeElement;
             this.pagina = 0;
@@ -143,11 +150,12 @@
                     <section x-show="pagina === {{ $i }}" @if ($i > 0) x-cloak @endif
                              @class(['grid gap-space-lg items-start', 'lg:grid-cols-[1.25fr_1fr] lg:gap-space-xl' => $tieneVisual])>
 
-                        {{-- Imagen (arriba en el móvil, a la izquierda en escritorio) --}}
+                        {{-- Imagen (arriba en el móvil, a la izquierda en escritorio). En gris
+                             (grayscale) para que el único naranja sea el botón «Siguiente». --}}
                         @isset($p['imagen'])
                             <figure class="border border-outline-variant rounded overflow-hidden bg-background">
                                 <img src="{{ asset('img/primeros-pasos/'.$p['imagen']) }}" alt="{{ $p['alt'] }}"
-                                     loading="lazy" width="900" height="560" class="block w-full h-auto">
+                                     loading="lazy" class="block w-full h-auto grayscale">
                             </figure>
                         @endisset
 
@@ -234,8 +242,8 @@
                     </x-boton-secundario>
                     {{-- Un solo botón naranja: «Siguiente» y, en la última página, «Empezar…», que lleva a la carta --}}
                     <x-boton-primario type="button" class="flex-1 sm:flex-none"
-                                      x-on:click="pagina < total - 1 ? siguiente() : irA(@js(route('admin.carta')))"
-                                      x-text="pagina < total - 1 ? @js(__('primeros-pasos.siguiente')) : @js(__('primeros-pasos.empezar'))">
+                                      x-on:click="pagina < total - 1 ? siguiente() : irA(urlCarta)"
+                                      x-text="pagina < total - 1 ? textoSiguiente : textoEmpezar">
                         {{ __('primeros-pasos.siguiente') }}
                     </x-boton-primario>
                 </div>
