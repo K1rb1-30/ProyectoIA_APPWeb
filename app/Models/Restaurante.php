@@ -106,12 +106,31 @@ class Restaurante extends Model
      */
     public function diasDePruebaRestantes(): ?int
     {
-        if (! $this->estaEnPrueba() || $this->suscripcion_fin_en === null) {
+        return $this->estaEnPrueba() ? $this->diasHastaElCobro() : null;
+    }
+
+    /**
+     * Días que faltan para el próximo cobro de Stripe (el primero, si está en
+     * prueba). null si no hay cobro previsto: pendiente, impagada o cancelada.
+     */
+    public function diasHastaElCobro(): ?int
+    {
+        if (! $this->tieneSuscripcionActiva() || $this->suscripcion_fin_en === null) {
             return null;
         }
 
         // startOfDay: cuenta días del calendario, no periodos de 24 horas.
         return max(0, (int) now()->startOfDay()->diffInDays($this->suscripcion_fin_en->copy()->startOfDay(), false));
+    }
+
+    /**
+     * True si el próximo cobro es dentro de DIAS_AVISO_FIN_PRUEBA días o menos.
+     */
+    public function cobroCercano(): bool
+    {
+        $dias = $this->diasHastaElCobro();
+
+        return $dias !== null && $dias <= self::DIAS_AVISO_FIN_PRUEBA;
     }
 
     /**

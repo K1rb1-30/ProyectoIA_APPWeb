@@ -228,9 +228,9 @@
     "semantic_hash": ""
   },
   "docs/registre-ia.md": {
-    "mtime": 1795951469.5635502,
-    "seen": 1795951478.9089222,
-    "ast_hash": "27a92e1aaa2acd2a9ba5506a928ce87a",
+    "mtime": 1795952951.6655934,
+    "seen": 1795952958.180188,
+    "ast_hash": "c8436fb78037b4f3c01bc7ff5356dbd6",
     "semantic_hash": ""
   },
   "public/robots.txt": {
@@ -702,9 +702,9 @@
     "semantic_hash": ""
   },
   "app/Models/Restaurante.php": {
-    "mtime": 1795950555.1821277,
-    "seen": 1795951478.9080744,
-    "ast_hash": "179e5137512c4cbb6492fd9eee90e4bc",
+    "mtime": 1795952866.3613493,
+    "seen": 1795952958.1795735,
+    "ast_hash": "5c89448bdf9181585f772a9838228fcc",
     "semantic_hash": ""
   },
   "database/factories/CategoriaFactory.php": {
@@ -1512,9 +1512,9 @@
     "semantic_hash": ""
   },
   "resources/views/admin/suscripcion.blade.php": {
-    "mtime": 1795950555.1791208,
-    "seen": 1795951478.9085116,
-    "ast_hash": "c0e02884ddb389bd5949067ba4462c86",
+    "mtime": 1795952873.0093243,
+    "seen": 1795952958.1798253,
+    "ast_hash": "eae3cf9005a40925398dc96eb5d8ee06",
     "semantic_hash": ""
   },
   "resources/views/auth/registro.blade.php": {
@@ -1650,9 +1650,9 @@
     "semantic_hash": ""
   },
   "tests/Feature/PruebaGratuitaTest.php": {
-    "mtime": 1795951259.7809062,
-    "seen": 1795951478.9088519,
-    "ast_hash": "4b56560dab0e5bb329da3ea0ee20d1db",
+    "mtime": 1795952882.5733373,
+    "seen": 1795952958.1801245,
+    "ast_hash": "5562d23957fb34f375bedb17155695b0",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -160,6 +160,38 @@ class PruebaGratuitaTest extends TestCase
             ->assertSee('01/12/2026');
     }
 
+    public function test_suscripcion_dice_los_dias_que_faltan_y_avisa_si_el_cobro_esta_cerca(): void
+    {
+        // En prueba, a 2 días del primer cobro: días y aviso con la fecha.
+        $enPrueba = $this->restauranteEnPrueba('2026-12-01 10:00:00');
+        $this->actingAs(User::factory()->create(['restaurante_id' => $enPrueba->id]))
+            ->get(route('admin.suscripcion'))->assertOk()
+            ->assertSee('Quedan de prueba')
+            ->assertSee('Se te cobrará')
+            ->assertSee('01/12/2026');
+
+        // Activa, con el cobro lejos: días que faltan, pero sin aviso.
+        $lejos = Restaurante::factory()->create();
+        $lejos->forceFill(['suscripcion_fin_en' => Carbon::parse('2026-12-20 10:00:00')])->save();
+        $this->actingAs(User::factory()->create(['restaurante_id' => $lejos->id]))
+            ->get(route('admin.suscripcion'))->assertOk()
+            ->assertSee('Faltan para el cobro')
+            ->assertDontSee('Se te cobrará');
+
+        // Activa y se cobra hoy.
+        $hoy = Restaurante::factory()->create();
+        $hoy->forceFill(['suscripcion_fin_en' => Carbon::parse('2026-11-29 18:00:00')])->save();
+        $this->actingAs(User::factory()->create(['restaurante_id' => $hoy->id]))
+            ->get(route('admin.suscripcion'))->assertOk()
+            ->assertSee('hoy,');
+
+        // Cancelada: no hay cobro previsto, ni días ni aviso.
+        $cancelada = Restaurante::factory()->create();
+        $cancelada->forceFill(['suscripcion_estado' => Restaurante::SUSCRIPCION_CANCELADA, 'suscripcion_fin_en' => Carbon::parse('2026-11-30')])->save();
+        $this->assertNull($cancelada->diasHastaElCobro());
+        $this->assertFalse($cancelada->cobroCercano());
+    }
+
     public function test_al_acabar_la_prueba_con_cobro_correcto_pasa_a_activa(): void
     {
         $restaurante = $this->restauranteEnPrueba();

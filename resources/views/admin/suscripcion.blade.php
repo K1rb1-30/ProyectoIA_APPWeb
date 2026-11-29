@@ -20,7 +20,8 @@
     $activa = $restaurante->tieneSuscripcionActiva();
     $estado = $restaurante->suscripcion_estado;
     $enPrueba = $restaurante->estaEnPrueba();
-    $diasQuedan = $restaurante->diasDePruebaRestantes();
+    // Días hasta el próximo cobro (en prueba, el primero). null si no hay cobro previsto.
+    $diasQuedan = $restaurante->diasHastaElCobro();
     $primerCobro = $restaurante->suscripcion_fin_en?->format('d/m/Y');
 
     $explicaciones = [
@@ -40,6 +41,14 @@
             <p class="text-label-lg text-secondary">Estado</p>
             <x-chip-estado :estado="$estado" class="mt-2 !text-headline-lg !gap-3" />
             <p class="mt-space-md text-body-lg text-on-surface-variant">{{ $explicaciones[$estado] ?? '' }}</p>
+            {{-- Aviso cuando el cobro está cerca: el mismo umbral que el panel --}}
+            @if ($restaurante->cobroCercano())
+                <p role="status" class="mt-space-sm text-body-lg text-on-surface">
+                    Se te cobrará <x-precio :centimos="$precioCentimos" class="font-mono" />
+                    {{ $diasQuedan === 0 ? 'hoy,' : 'el' }}
+                    <span class="font-mono">{{ $primerCobro }}</span>.
+                </p>
+            @endif
         </section>
 
         <dl class="divide-y divide-outline-variant border-b border-outline-variant">
@@ -47,16 +56,10 @@
                 <dt class="text-body-md text-secondary">Importe</dt>
                 <dd class="text-price-display"><x-precio :centimos="$precioCentimos" class="font-mono" /> <span class="text-body-md text-secondary">al mes</span></dd>
             </div>
-            @if ($enPrueba)
+            @if ($diasQuedan !== null)
                 <div class="flex items-baseline justify-between gap-space-md py-space-md">
-                    <dt class="text-body-md text-secondary">Quedan de prueba</dt>
-                    <dd class="text-label-lg">
-                        @if ($diasQuedan === null)
-                            —
-                        @else
-                            <span class="font-mono">{{ $diasQuedan }}</span> {{ $diasQuedan === 1 ? 'día' : 'días' }}
-                        @endif
-                    </dd>
+                    <dt class="text-body-md text-secondary">{{ $enPrueba ? 'Quedan de prueba' : 'Faltan para el cobro' }}</dt>
+                    <dd class="text-label-lg"><span class="font-mono">{{ $diasQuedan }}</span> {{ $diasQuedan === 1 ? 'día' : 'días' }}</dd>
                 </div>
             @endif
             <div class="flex items-baseline justify-between gap-space-md py-space-md">
