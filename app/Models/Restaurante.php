@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Str;
 
 // Las columnas de la suscripción (rama 24) NO están en Fillable a propósito:
@@ -71,6 +72,14 @@ class Restaurante extends Model
     public function mesas(): HasMany
     {
         return $this->hasMany(Mesa::class);
+    }
+
+    /**
+     * La configuración asistida, si la ha contratado (rama 29). null si no.
+     */
+    public function solicitudConfiguracion(): HasOne
+    {
+        return $this->hasOne(SolicitudConfiguracion::class);
     }
 
     /**

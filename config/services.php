@@ -44,6 +44,14 @@ return [
         'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
     ],
 
+    // Configuración asistida (rama 29): pago único, aparte de la suscripción.
+    // Se cobra con la cuenta de Stripe de la PLATAFORMA. 5000 = 50,00 €.
+    'configuracion_asistida' => [
+        'precio_centimos' => (int) env('CONFIGURACION_ASISTIDA_PRECIO_CENTIMOS', 5000),
+        // A quién avisamos cuando alguien la contrata. Vacío = no se manda correo.
+        'correo_equipo' => env('CORREO_EQUIPO'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
