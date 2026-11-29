@@ -75,7 +75,7 @@ No estaban en la propuesta: salen de probar la aplicación. No confundir con los
 | 24c | `feature/reactivar-suscripcion-impagada` | 24, 24b | Gabriel | 🔍 | [#48](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/48) |
 | 25 | `feature/informar-suscripcion` | 24, 24b | Gabriel | 🔍 | [#49](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/49) |
 | 26 | `feature/integracion-stripe-restaurante` | 11, 15, 24 | Gabriel | 🔍 | [#50](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/50) |
-| 27 | `feature/prueba-gratuita` | 24, 24b, 25 y la 26 (sale de ella) | Gabriel | 🟡 | PENDIENTE |
+| 27 | `feature/prueba-gratuita` | 24, 24b, 25 y la 26 (sale de ella) | Gabriel | 🔍 | [#51](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/51) |
 
 ### Semana 4 — hasta el 07/12
 
