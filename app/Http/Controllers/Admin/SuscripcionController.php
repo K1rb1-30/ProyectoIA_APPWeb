@@ -52,7 +52,7 @@ class SuscripcionController extends Controller
         // Ya activa: no se abre otra sesión (crearía una segunda suscripción
         // y se cobraría dos veces cada mes).
         if ($restaurante->tieneSuscripcionActiva()) {
-            return redirect()->route('admin.suscripcion')->with('estado', 'La suscripción ya está activa.');
+            return redirect()->route('admin.suscripcion')->with('estado', $this->textoYaEnMarcha($restaurante));
         }
 
         // Impagada: la suscripción de siempre sigue viva en Stripe (past_due) y
@@ -82,9 +82,9 @@ class SuscripcionController extends Controller
         $restaurante = $this->restaurante($request);
         $idSesion = (string) $request->query('session_id', '');
 
-        // Recargar la página cuando ya está activa no hace nada.
+        // Recargar la página cuando ya está activa (o en prueba) no hace nada.
         if ($restaurante->tieneSuscripcionActiva()) {
-            return redirect()->route('admin.suscripcion')->with('estado', 'La suscripción ya está activa.');
+            return redirect()->route('admin.suscripcion')->with('estado', $this->textoYaEnMarcha($restaurante));
         }
 
         $sesion = $idSesion !== '' ? $this->pasarela->consultarSesionSuscripcion($idSesion) : null;
@@ -99,9 +99,19 @@ class SuscripcionController extends Controller
                 ->with('aviso', 'No hemos podido confirmar el pago con Stripe. La suscripción no se ha activado.');
         }
 
-        $restaurante->activarSuscripcion($sesion['cliente_id'], $sesion['suscripcion_id'], $sesion['fin_en']);
+        // Rama 27: el estado lo dice Stripe. 'trialing' → prueba (y la fecha
+        // que guardamos es el fin de la prueba, el día del primer cobro).
+        $enPrueba = ($sesion['estado_stripe'] ?? null) === 'trialing';
+        $estado = $enPrueba ? Restaurante::SUSCRIPCION_PRUEBA : Restaurante::SUSCRIPCION_ACTIVA;
+        $finEn = $enPrueba ? ($sesion['prueba_fin_en'] ?? $sesion['fin_en']) : $sesion['fin_en'];
 
-        return redirect()->route('panel')->with('estado', 'Suscripción activada. ¡Bienvenido a MesaYa! Empieza por la carta y las mesas.');
+        $restaurante->activarSuscripcion($sesion['cliente_id'], $sesion['suscripcion_id'], $finEn, $estado);
+
+        $bienvenida = $enPrueba && $finEn
+            ? 'Prueba gratuita en marcha hasta el '.$finEn->format('d/m/Y').'. ¡Bienvenido a MesaYa! Empieza por la carta y las mesas.'
+            : 'Suscripción activada. ¡Bienvenido a MesaYa! Empieza por la carta y las mesas.';
+
+        return redirect()->route('panel')->with('estado', $bienvenida);
     }
 
     /**
@@ -148,7 +158,11 @@ class SuscripcionController extends Controller
         $urlExito = route('admin.suscripcion.exito').'?session_id={CHECKOUT_SESSION_ID}';
 
         try {
-            $sesion = $pasarela->crearSesionSuscripcion($restaurante, $urlExito, route('admin.suscripcion.cancelada'));
+            // Rama 27: prueba gratuita solo si aún no la ha usado (y nunca ha
+            // pagado). Los días salen de config (STRIPE_SUSCRIPCION_DIAS_PRUEBA).
+            $diasPrueba = $restaurante->puedeTenerPrueba() ? (int) config('services.stripe.suscripcion_dias_prueba') : 0;
+
+            $sesion = $pasarela->crearSesionSuscripcion($restaurante, $urlExito, route('admin.suscripcion.cancelada'), $diasPrueba);
         } catch (Throwable $error) {
             report($error);
 
@@ -158,6 +172,11 @@ class SuscripcionController extends Controller
 
         // away(): redirección a una web externa (la página de pago de Stripe).
         return redirect()->away($sesion['url']);
+    }
+
+    private function textoYaEnMarcha(Restaurante $restaurante): string
+    {
+        return $restaurante->estaEnPrueba() ? 'La prueba gratuita ya está en marcha.' : 'La suscripción ya está activa.';
     }
 
     private function restaurante(Request $request): Restaurante
