@@ -36,6 +36,9 @@ return [
         // Precio de la suscripción mensual de cada restaurante (rama 24), en
         // céntimos: 2900 = 29,00 €. (int) porque env() devuelve texto.
         'suscripcion_precio_centimos' => (int) env('STRIPE_SUSCRIPCION_PRECIO_CENTIMOS', 2900),
+        // Días de prueba gratuita de la suscripción (rama 27). 0 = sin prueba.
+        // Stripe no cobra nada hasta que acaban; luego cobra solo cada mes.
+        'suscripcion_dias_prueba' => (int) env('STRIPE_SUSCRIPCION_DIAS_PRUEBA', 30),
         // Secreto con el que Stripe firma los avisos del webhook (whsec_...).
         // En local lo da "stripe listen" (Stripe CLI). Rama 24, PR 2.
         'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),

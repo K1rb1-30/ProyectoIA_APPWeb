@@ -60,6 +60,9 @@
 
     // Rama 25: sección «Suscripción». El precio sale de config, nunca escrito a mano.
     $precioSuscripcion = (int) config('services.stripe.suscripcion_precio_centimos');
+    // Rama 27: días de prueba gratuita, también de config. Con 0 no hay prueba
+    // y la portada vuelve a hablar solo de la suscripción.
+    $diasPrueba = (int) config('services.stripe.suscripcion_dias_prueba');
 
     // Qué incluye: solo lo que ya cuenta esta página (y hace la aplicación).
     $incluye = [
@@ -71,11 +74,16 @@
     ];
 
     // Condiciones: lo que hace la aplicación con la suscripción (rama 24).
-    $condiciones = [
-        'Se cobra cada mes, con la tarjeta que des al darte de alta.',
+    $condiciones = array_values(array_filter([
+        $diasPrueba > 0
+            ? "Los primeros {$diasPrueba} días son gratis. Al acabar, se cobra la primera cuota con la tarjeta que des al darte de alta, y después cada mes."
+            : 'Se cobra cada mes, con la tarjeta que des al darte de alta.',
+        $diasPrueba > 0
+            ? "Si la cancelas desde el portal de Stripe antes de que acaben los {$diasPrueba} días, no se te cobra nada."
+            : null,
         'La cancelas cuando quieras desde el portal de Stripe, en la pantalla «Suscripción» de tu panel.',
         'Si un cobro falla o la cancelas, tu restaurante deja de estar disponible para tu personal y tus clientes hasta que vuelvas a pagar. La carta, las mesas y las cuentas se conservan.',
-    ];
+    ]));
 
     // Lo que tiene el panel del restaurante.
     $panel = [
@@ -116,7 +124,11 @@
                 <a href="#como-funciona" class="inline-flex items-center min-h-[44px] text-label-lg underline underline-offset-[6px] hover:text-primary">Cómo funciona</a>
             </div>
             <p class="mt-space-md text-body-md text-secondary">
-                Suscripción mensual de <x-precio :centimos="$precioSuscripcion" class="font-mono text-on-surface" /> ·
+                @if ($diasPrueba > 0)
+                    <span class="font-mono text-on-surface">{{ $diasPrueba }}</span> días gratis y después <x-precio :centimos="$precioSuscripcion" class="font-mono text-on-surface" /> al mes ·
+                @else
+                    Suscripción mensual de <x-precio :centimos="$precioSuscripcion" class="font-mono text-on-surface" /> ·
+                @endif
                 <a href="#suscripcion" class="text-on-surface underline underline-offset-2 hover:text-primary">Mira qué incluye</a>.
             </p>
         </div>
@@ -224,6 +236,10 @@
                     <x-precio :centimos="$precioSuscripcion" />
                 </p>
                 <p class="mt-2 text-body-lg text-secondary">al mes, por restaurante</p>
+                {{-- Rama 27: la prueba va debajo del precio, que sigue siendo el dato principal --}}
+                @if ($diasPrueba > 0)
+                    <p class="mt-space-md text-body-lg"><span class="font-mono">{{ $diasPrueba }}</span> días gratis al darte de alta. El primer cobro llega cuando acaban.</p>
+                @endif
 
                 {{-- Condiciones: solo lo que hace la aplicación de verdad --}}
                 <ul class="mt-space-xl pt-space-md border-t-2 border-on-surface space-y-3 text-body-md text-on-surface-variant">
@@ -260,7 +276,11 @@
         <div class="flex-[1_1_500px]">
             <h2 class="text-[40px] leading-[1.05] tracking-[-0.03em] font-extrabold">¿Quieres MesaYa en tu restaurante?</h2>
             <p class="mt-3.5 text-body-lg text-secondary">
-                Suscripción mensual de <x-precio :centimos="$precioSuscripcion" class="font-mono text-on-surface" /> ·
+                @if ($diasPrueba > 0)
+                    <span class="font-mono text-on-surface">{{ $diasPrueba }}</span> días gratis y después <x-precio :centimos="$precioSuscripcion" class="font-mono text-on-surface" /> al mes ·
+                @else
+                    Suscripción mensual de <x-precio :centimos="$precioSuscripcion" class="font-mono text-on-surface" /> ·
+                @endif
                 <a href="#suscripcion" class="text-on-surface underline underline-offset-2 hover:text-primary">Mira qué incluye</a>
                 o <a href="{{ route('registro') }}" class="text-on-surface underline underline-offset-2 hover:text-primary">da de alta tu restaurante</a>.
             </p>

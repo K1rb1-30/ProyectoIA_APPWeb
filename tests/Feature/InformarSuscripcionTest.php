@@ -37,8 +37,8 @@ class InformarSuscripcionTest extends TestCase
         $this->get(route('inicio'))
             ->assertOk()
             ->assertDontSee('4242')
-            ->assertDontSee('prueba gratis')
-            ->assertDontSee('días de prueba')
+            // Rama 27: la prueba gratuita sí existe, pero no se inventa nada más.
+            ->assertDontSee('sin compromiso')
             ->assertDontSee('descuento');
     }
 

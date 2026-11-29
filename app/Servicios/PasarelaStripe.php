@@ -146,9 +146,15 @@ class PasarelaStripe
      *  - Si el restaurante ya fue cliente (reactivar), se reutiliza su cliente
      *    de Stripe en vez de crear otro.
      *
+     * Rama 27: con $diasPrueba > 0, la suscripción empieza con una prueba
+     * gratuita. Stripe pide la tarjeta pero NO cobra nada hasta que acaba la
+     * prueba; ese día cobra solo la primera cuota. Si más tarde se cancela
+     * desde el portal antes de que acabe, no se cobra nada. Quién tiene
+     * derecho a prueba lo decide el controlador (Restaurante::puedeTenerPrueba()).
+     *
      * @return array{id: string, url: string}
      */
-    public function crearSesionSuscripcion(Restaurante $restaurante, string $urlExito, string $urlCancelar): array
+    public function crearSesionSuscripcion(Restaurante $restaurante, string $urlExito, string $urlCancelar, int $diasPrueba = 0): array
     {
         $datos = [
             'mode' => 'subscription',
@@ -170,6 +176,10 @@ class PasarelaStripe
             'locale' => 'es',
         ];
 
+        if ($diasPrueba > 0) {
+            $datos['subscription_data']['trial_period_days'] = $diasPrueba;
+        }
+
         if ($restaurante->stripe_cliente_id) {
             $datos['customer'] = $restaurante->stripe_cliente_id;
         }
@@ -187,7 +197,13 @@ class PasarelaStripe
      * otra llamada. Con la versión actual de la API, esa fecha está en el
      * elemento de la suscripción (items), no en la suscripción.
      *
-     * @return array{pagada: bool, restaurante_id: int|null, cliente_id: string|null, suscripcion_id: string|null, fin_en: CarbonInterface|null}
+     * Rama 27: con prueba gratuita, al acabar el Checkout no se ha cobrado
+     * nada y Stripe dice payment_status 'no_payment_required' (no 'paid').
+     * También vale: "pagada" significa aquí «suscripción confirmada».
+     * Además devuelve el estado de la suscripción en Stripe ('trialing' en
+     * prueba, 'active' pagada) y cuándo acaba la prueba (trial_end).
+     *
+     * @return array{pagada: bool, restaurante_id: int|null, cliente_id: string|null, suscripcion_id: string|null, fin_en: CarbonInterface|null, estado_stripe: string|null, prueba_fin_en: CarbonInterface|null}
      */
     public function consultarSesionSuscripcion(string $idSesion): array
     {
@@ -195,20 +211,26 @@ class PasarelaStripe
             $sesion = $this->clientePlataforma()->checkout->sessions->retrieve($idSesion, ['expand' => ['subscription']]);
         } catch (InvalidRequestException) {
             // Id inventado o de otra cuenta: como si no estuviera pagada.
-            return ['pagada' => false, 'restaurante_id' => null, 'cliente_id' => null, 'suscripcion_id' => null, 'fin_en' => null];
+            return ['pagada' => false, 'restaurante_id' => null, 'cliente_id' => null, 'suscripcion_id' => null, 'fin_en' => null, 'estado_stripe' => null, 'prueba_fin_en' => null];
         }
 
         $suscripcion = $sesion->subscription;
         $finEn = $suscripcion?->items?->data[0]?->current_period_end ?? null;
+        $pruebaFinEn = $suscripcion?->trial_end ?? null;
 
         return [
-            // 'complete' = el cliente terminó el Checkout; 'paid' = se ha cobrado.
-            'pagada' => $sesion->mode === 'subscription' && $sesion->status === 'complete' && $sesion->payment_status === 'paid',
+            // 'complete' = el cliente terminó el Checkout; 'paid' = se ha
+            // cobrado; 'no_payment_required' = prueba gratuita, aún no se cobra.
+            'pagada' => $sesion->mode === 'subscription'
+                && $sesion->status === 'complete'
+                && in_array($sesion->payment_status, ['paid', 'no_payment_required'], true),
             'restaurante_id' => isset($sesion->metadata['restaurante_id']) ? (int) $sesion->metadata['restaurante_id'] : null,
             'cliente_id' => is_string($sesion->customer) ? $sesion->customer : $sesion->customer?->id,
             'suscripcion_id' => $suscripcion?->id,
             // Stripe da las fechas como segundos desde 1970 (timestamp).
             'fin_en' => $finEn ? Carbon::createFromTimestamp($finEn) : null,
+            'estado_stripe' => $suscripcion?->status,
+            'prueba_fin_en' => $pruebaFinEn ? Carbon::createFromTimestamp($pruebaFinEn) : null,
         ];
     }
 
