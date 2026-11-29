@@ -32,6 +32,9 @@ class DatabaseSeeder extends Seeder
             // Servicio en marcha: pedidos en cocina, avisos, cuentas a medio
             // cobrar y una mesa lista para cerrar. No se ejecuta en producción.
             PedidosEnCursoSeeder::class,
+            // Rama 27: un quinto restaurante en prueba gratuita, a punto de acabar.
+            // Al final, para no cambiar la carta, las mesas ni las ventas de los otros.
+            RestaurantePruebaSeeder::class,
         ]);
     }
 }
