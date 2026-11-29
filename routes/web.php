@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\CambiarRestauranteController;
 use App\Http\Controllers\Admin\PanelController;
 use App\Http\Controllers\Admin\PersonalController;
 use App\Http\Controllers\Admin\PlatoController;
+use App\Http\Controllers\Admin\PrimerosPasosController;
 use App\Http\Controllers\Admin\SuscripcionController;
 use App\Http\Controllers\Camarero\AvisoController;
 use App\Http\Controllers\Camarero\CobroController;
@@ -163,6 +164,10 @@ Route::middleware(['auth', 'rol:admin'])->group(function () {
     Route::post('/admin/suscripcion/portal', [SuscripcionController::class, 'portal'])
         ->middleware('throttle:10,1')
         ->name('admin.suscripcion.portal');
+
+    // Primeros pasos (rama 28): apunta que el admin ya vio o saltó la guía.
+    // Fuera de 'suscripcion' para que también funcione desde «Suscripción».
+    Route::post('/admin/primeros-pasos', PrimerosPasosController::class)->name('admin.primeros-pasos');
 });
 
 // Todo lo demás del admin necesita además la suscripción activa (rama 24).
