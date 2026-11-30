@@ -500,4 +500,4 @@ Se rellena en cada sesión de trabajo, no al final. Mínimo 15 entradas.
 - **Objetivo:** Empezar la documentación técnica para defender la arquitectura ante el profesor
 - **Prompt:** páginas Markdown en `docs/arquitectura/`, publicadas con MkDocs Material en GitHub Pages, que se entiendan sin saber Laravel; primero el índice y después por tandas (resumido)
 - **Resultado:** Rama `feature/documentacion-arquitectura`. `mkdocs.yml`, `requirements-docs.txt`, `.github/workflows/docs.yml`, colores del tema y las páginas 1 (portada), 2 (recorrido de una mesa) y 3 (arquitectura general). `mkdocs build --strict` sin errores y diagramas comprobados en local; la GitHub Action no se ha ejecutado todavía. Solo documentación y configuración: no cambia el código de la aplicación. Quedan las páginas 4 a 14. ¿Funcionó?: PENDIENTE DE REVISAR
-- **Enlace:** PENDIENTE
+- **Enlace:** commit 94a1bbe
