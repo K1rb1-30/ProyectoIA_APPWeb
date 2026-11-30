@@ -94,11 +94,11 @@ El golden test nº 6 también se repite en cada funcionalidad, porque cada panta
 Además de los tests, cada rama se prueba a mano antes de abrir la PR (se apunta en `registre-ia.md`). El recorrido de la demo:
 
 1. **Cliente** (móvil, sin login): abrir `/r/la-tasca/mesa/2`, añadir platos, escribir una nota y enviar el pedido. La pantalla de estado se actualiza sola.
-2. **Cocina** (`cocina@la-tasca.test`): el pedido sale en «Pendiente». Pasarlo a «Preparando» y a «Listo».
-3. **Camarero** (`camarero@la-tasca.test`): llega el aviso de plato listo; marcarlo como servido.
+2. **Cocina** (tablet emparejada o «Ver como»): el pedido sale en «Pendiente». Pasarlo a «Preparando» y a «Listo».
+3. **Camarero** (dispositivo emparejado o «Ver como»): llega el aviso de plato listo; marcarlo como servido.
 4. **Cliente**: pestaña «Cuenta», dividir entre 3 y comprobar que las partes suman el total.
 5. **Cliente**: en «Cuenta», pulsar «Tarjeta» en la persona 1 y pagar en Stripe con `4242 4242 4242 4242`, cualquier fecha futura y cualquier CVC. Vuelve a «¡Pago completado con éxito!» y la parte sale como pagada (necesita las claves test en el `.env`, ver `04-installacio.md`).
 6. **Cliente**: pulsar «Efectivo» en otra parte; sale «Avisa al camarero». **Camarero**: en «Mesas», «Cuenta y cobro» de esa mesa, «Cobrar … en efectivo» y, cuando no falte nada, «Cerrar mesa y liberar». La mesa vuelve a «Libre».
    - Con una comanda del camarero (sin QR): en el detalle, «Dividir» entre 2; a una persona «Cobrar con TPV» y a la otra «Cobrar efectivo» con 5 € entregados (debe salir «Cambio a devolver»). La pestaña «Cobros» lo muestra en «Cobrado hoy».
-7. **Admin** (`ivan@mesaya.com`): marcar un plato como agotado y comprobar que desaparece de la carta del QR.
+7. **Admin**: marcar un plato como agotado y comprobar que desaparece de la carta del QR.
 8. **Admin**: «Estadísticas» en el menú lateral. Con el seeder de demo (`php artisan db:seed --class=VentasDemoSeeder`) se ven las barras de 30 días, el top de platos y el circular de tarjeta/efectivo, con los importes en euros.
