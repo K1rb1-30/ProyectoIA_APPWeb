@@ -101,7 +101,7 @@ Salen de revisar todo lo hecho con la aplicación en marcha. No estaban en el pl
 | `docs/05-manual-usuari.md` con capturas | Iván | 🟡 `feature/manual-usuario` (capturas de la #54) |
 | `docs/06-proves.md` (los 6 golden tests y cómo ejecutarlos) | Iván | ✅ [#20](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/20); al día en R7 (381 tests) |
 | Revisión de seguridad (secretos, aislamiento entre restaurantes, roles) | Iván | 🟡 `feature/revision-seguridad`: resultado en `06-proves.md`, apartado 5 |
-| `CHANGELOG.md` v1.0 y etiqueta `v1.0` | Iván | 🟡 Entrada escrita en R7; la etiqueta, al fusionar todo |
+| `CHANGELOG.md` v1.0 y etiqueta `v1.0` | Iván | 🟡 Entrada con fecha en `feature/revision-seguridad`; la etiqueta, al fusionar todo |
 | Ensayo de la demo (flujo de la mesa 5) | | ⬜ |
 
 ### Reparto propuesto
