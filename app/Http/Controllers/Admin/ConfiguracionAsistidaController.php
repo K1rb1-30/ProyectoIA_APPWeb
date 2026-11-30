@@ -9,6 +9,7 @@ use App\Servicios\PasarelaStripe;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Throwable;
 
@@ -37,6 +38,7 @@ class ConfiguracionAsistidaController extends Controller
             'restaurante' => $request->user()->restaurante,
             'solicitud' => SolicitudConfiguracion::first(),
             'precioCentimos' => (int) config('services.configuracion_asistida.precio_centimos'),
+            'paises' => SolicitudConfiguracion::PAISES,
         ]);
     }
 
@@ -46,13 +48,30 @@ class ConfiguracionAsistidaController extends Controller
             return redirect()->route('admin.configuracion-asistida')->with('estado', 'Ya tienes contratada la configuración asistida.');
         }
 
+        // Teléfono en dos partes: el país (su prefijo) y el número, solo con
+        // cifras. Cuántas cifras depende del país (SolicitudConfiguracion::PAISES).
+        // Si el país no es válido se usa España solo para montar la regla:
+        // el error ya sale en «pais».
+        $pais = SolicitudConfiguracion::PAISES[$request->input('pais')] ?? SolicitudConfiguracion::PAISES['ES'];
+        $cifras = $pais['min'] === $pais['max'] ? "digits:{$pais['min']}" : "digits_between:{$pais['min']},{$pais['max']}";
+
         $datos = $request->validate([
-            'telefono' => ['required', 'string', 'max:20', 'regex:/^[0-9 +()-]{9,20}$/'],
+            'pais' => ['required', Rule::in(array_keys(SolicitudConfiguracion::PAISES))],
+            // digits: solo cifras (ni espacios, ni +, ni letras) y la longitud exacta.
+            'telefono' => ['required', $cifras],
             'horario_preferido' => ['required', 'string', 'max:100'],
-        ], [], ['telefono' => 'teléfono', 'horario_preferido' => 'horario preferido']);
+        ], [
+            'pais.*' => 'Elige el país de tu teléfono.',
+            'telefono.digits' => 'Un teléfono de '.$pais['nombre'].' tiene :digits cifras, sin el prefijo.',
+            'telefono.digits_between' => 'Un teléfono de '.$pais['nombre'].' tiene entre :min y :max cifras, sin el prefijo.',
+        ], ['telefono' => 'teléfono', 'horario_preferido' => 'horario preferido']);
 
         // Se guardan al confirmar el pago: sin pago, no queda nada guardado.
-        $request->session()->put('configuracion_asistida', $datos);
+        // El teléfono se guarda ya con su prefijo: «+34 611222333».
+        $request->session()->put('configuracion_asistida', [
+            'telefono' => $pais['prefijo'].' '.$datos['telefono'],
+            'horario_preferido' => $datos['horario_preferido'],
+        ]);
 
         $urlExito = route('admin.configuracion-asistida.exito').'?session_id={CHECKOUT_SESSION_ID}';
 

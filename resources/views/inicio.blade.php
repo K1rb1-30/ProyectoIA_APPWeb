@@ -298,11 +298,13 @@
     </section>
 
     {{-- ===================== Te lo dejamos listo (rama 29) =====================
-         Franja oscura como #panel, para que destaque frente a #suscripcion.
-         Arriba: título y precio (dato principal, de config) a la izquierda y
-         la comparación en filas a la derecha. Abajo: los 3 pasos (como «Cómo
-         funciona») y un «parte de trabajo» decorativo (como la comanda de la
-         portada). Sin botón naranja: el único de la página es el de la portada. --}}
+         Va en DOS franjas para que la portada no tenga un bloque negro tan largo:
+          1. Oscura (como #panel), para que destaque frente a #suscripcion:
+             título y precio (dato principal, de config) a la izquierda y la
+             comparación en filas a la derecha.
+          2. Clara (como #como-funciona): los 3 pasos y un «parte de trabajo»
+             decorativo (como la comanda de la portada).
+         Sin botón naranja: el único de la página es el de la portada. --}}
     <section id="configuracion-asistida" class="scroll-mt-16 bg-inverse-surface text-inverse-on-surface">
         <div class="max-w-6xl mx-auto px-4 sm:px-8 py-24">
             <div class="flex flex-wrap items-start gap-x-16 gap-y-12">
@@ -341,31 +343,22 @@
                     </dl>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <div class="mt-20 flex flex-wrap items-center gap-x-16 gap-y-12">
-                <div class="flex-[999_1_560px] min-w-0">
-                    <h3 class="text-headline-md">Cómo funciona</h3>
-                    <ol class="mt-space-md">
-                        @foreach ($pasosConfiguracion as $indice => $paso)
-                            <li @class([
-                                'flex flex-wrap gap-x-8 gap-y-2 py-6 border-t',
-                                'border-inverse-on-surface' => $loop->first,
-                                'border-on-surface-variant' => ! $loop->first,
-                                'border-b border-b-on-surface-variant' => $loop->last,
-                            ])>
-                                <span class="w-12 font-mono text-label-lg text-primary-fixed">{{ sprintf('%02d', $indice + 1) }}</span>
-                                <div class="flex-[1_1_380px]">
-                                    <h4 class="text-headline-sm">{{ $paso['titulo'] }}</h4>
-                                    <p class="mt-2 text-body-md text-secondary-fixed-dim">{{ $paso['texto'] }}</p>
-                                </div>
-                            </li>
-                        @endforeach
-                    </ol>
-                </div>
+    {{-- Segunda franja de la configuración asistida: clara, con la misma
+         estructura que #como-funciona (título a la izquierda y pasos en filas
+         con el número en naranja a la derecha). El parte de trabajo va debajo
+         del título, como la comanda de ejemplo va al lado del de la portada. --}}
+    <section aria-labelledby="titulo-pasos-configuracion" class="border-b border-outline-variant">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 py-20 flex flex-wrap items-start gap-x-16 gap-y-12">
+            <div class="flex-[1_1_300px]">
+                <h2 id="titulo-pasos-configuracion" class="text-[40px] leading-[1.05] tracking-[-0.03em] font-extrabold">En tres días, tu restaurante listo.</h2>
+                <p class="mt-4 text-body-lg text-on-surface-variant">Así funciona la configuración asistida.</p>
 
                 {{-- Ilustración: un parte de trabajo con las tareas tachadas.
                      aria-hidden porque es decorativa (datos de ejemplo). --}}
-                <figure class="flex-[1_1_280px] max-w-[340px] mx-auto bg-surface-container-lowest text-on-surface p-7 shadow-nivel-2 -rotate-[1.2deg]" aria-hidden="true">
+                <figure class="mt-12 max-w-[340px] bg-surface-container-lowest text-on-surface p-7 shadow-nivel-2 -rotate-[1.2deg]" aria-hidden="true">
                     <div class="flex justify-between font-mono text-label-md font-normal text-secondary"><span>PARTE DE TRABAJO</span><span>MESAYA</span></div>
                     <p class="mt-3 text-[32px] leading-none font-extrabold tracking-tight">Tu restaurante</p>
                     <ul class="mt-5 pt-3.5 border-t-[1.5px] border-dashed border-secondary-fixed-dim space-y-2 font-mono text-body-md">
@@ -379,6 +372,24 @@
                     </div>
                 </figure>
             </div>
+
+            <ol class="flex-[999_1_600px] min-w-0">
+                @foreach ($pasosConfiguracion as $indice => $paso)
+                    <li @class([
+                        'flex flex-wrap gap-x-8 gap-y-2 py-7 border-t',
+                        'border-on-surface' => $loop->first,
+                        'border-outline-variant' => ! $loop->first,
+                        'border-b border-b-outline-variant' => $loop->last,
+                    ])>
+                        {{-- Número del paso en letra de ticket: 01, 02, 03 --}}
+                        <span class="w-12 font-mono text-label-lg text-primary-container">{{ sprintf('%02d', $indice + 1) }}</span>
+                        <div class="flex-[1_1_420px]">
+                            <h3 class="text-headline-md">{{ $paso['titulo'] }}</h3>
+                            <p class="mt-2.5 text-body-lg text-on-surface-variant">{{ $paso['texto'] }}</p>
+                        </div>
+                    </li>
+                @endforeach
+            </ol>
         </div>
     </section>
 

@@ -41,7 +41,7 @@ class ConfiguracionAsistidaTest extends TestCase
         });
 
         $this->actingAs($admin)
-            ->post(route('admin.configuracion-asistida.contratar'), ['telefono' => '611 222 333', 'horario_preferido' => 'Mañanas de 10 a 12'])
+            ->post(route('admin.configuracion-asistida.contratar'), ['pais' => 'ES', 'telefono' => '611222333', 'horario_preferido' => 'Mañanas de 10 a 12'])
             ->assertRedirect('https://checkout.stripe.com/c/pay/cs_test_conf');
 
         return $this->get(route('admin.configuracion-asistida.exito', ['session_id' => 'cs_test_conf']));
@@ -70,7 +70,8 @@ class ConfiguracionAsistidaTest extends TestCase
         $solicitud = SolicitudConfiguracion::firstOrFail();
         $this->assertSame($admin->restaurante_id, $solicitud->restaurante_id);
         $this->assertSame('solicitada', $solicitud->estado);
-        $this->assertSame('611 222 333', $solicitud->telefono);
+        // Se guarda con el prefijo del país elegido.
+        $this->assertSame('+34 611222333', $solicitud->telefono);
         $this->assertSame(5000, $solicitud->importe_centimos);
         $this->assertSame('cs_test_conf', $solicitud->referencia_stripe);
 
@@ -105,7 +106,7 @@ class ConfiguracionAsistidaTest extends TestCase
         $this->actingAs($adminB)
             ->get(route('admin.configuracion-asistida'))
             ->assertOk()
-            ->assertDontSee('611 222 333')
+            ->assertDontSee('611222333')
             ->assertSee('Contratar por');
         $this->assertNull(SolicitudConfiguracion::first());
 
@@ -122,5 +123,39 @@ class ConfiguracionAsistidaTest extends TestCase
         $this->contratarYVolver($admin, $this->sesion($admin->restaurante_id));
 
         Mail::assertSent(ConfiguracionAsistidaContratada::class, fn ($correo) => $correo->hasTo('equipo@mesaya.test'));
+    }
+
+    public function test_el_telefono_solo_admite_cifras_con_la_longitud_de_su_pais(): void
+    {
+        // Si la validación falla, no se llega a abrir Stripe.
+        $this->mock(PasarelaStripe::class, fn (MockInterface $pasarela) => $pasarela->shouldNotReceive('crearSesionConfiguracion'));
+        $this->actingAs($this->admin());
+
+        $contratar = fn (array $datos) => $this->post(route('admin.configuracion-asistida.contratar'), $datos + ['horario_preferido' => 'Tardes']);
+
+        // Letras, espacios o el prefijo escrito a mano: no.
+        $contratar(['pais' => 'ES', 'telefono' => '611abc333'])->assertSessionHasErrors('telefono');
+        $contratar(['pais' => 'ES', 'telefono' => '611 222 333'])->assertSessionHasErrors('telefono');
+        $contratar(['pais' => 'ES', 'telefono' => '+34611222333'])->assertSessionHasErrors('telefono');
+        // España: 9 cifras exactas.
+        $contratar(['pais' => 'ES', 'telefono' => '61122233'])
+            ->assertSessionHasErrors(['telefono' => 'Un teléfono de España tiene 9 cifras, sin el prefijo.']);
+        // Reino Unido: 10 cifras; las 9 de un número español no valen.
+        $contratar(['pais' => 'GB', 'telefono' => '611222333'])->assertSessionHasErrors('telefono');
+        // Un país que no está en la lista.
+        $contratar(['pais' => 'XX', 'telefono' => '611222333'])->assertSessionHasErrors(['pais' => 'Elige el país de tu teléfono.']);
+
+        $this->assertSame(0, SolicitudConfiguracion::withoutGlobalScope('restaurante')->count());
+    }
+
+    public function test_el_formulario_ofrece_el_prefijo_de_cada_pais_con_espana_por_defecto(): void
+    {
+        $this->actingAs($this->admin())
+            ->get(route('admin.configuracion-asistida'))
+            ->assertOk()
+            ->assertSee('<option value="ES" selected', false)
+            ->assertSee('España (+34)')
+            ->assertSee('Francia (+33)')
+            ->assertSee('inputmode="numeric"', false);
     }
 }
