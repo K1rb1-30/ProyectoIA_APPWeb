@@ -117,3 +117,25 @@ Además de los tests, cada rama se prueba a mano antes de abrir la PR (se apunta
 7. **Admin**: marcar un plato como agotado y comprobar que desaparece de la carta del QR.
 8. **Admin**: «Estadísticas» en el menú lateral. Con el seeder de demo (`php artisan db:seed --class=VentasDemoSeeder`) se ven las barras de 30 días, el top de platos y el circular de tarjeta/efectivo, con los importes en euros.
 9. **Alta de un restaurante** (sin sesión): «Da de alta tu restaurante» en la portada → `/registro` → Stripe con `4242 4242 4242 4242`. El restaurante empieza en prueba gratuita y el admin ve la guía de primeros pasos en su panel. Para que cobre con tarjeta a sus clientes, tiene que pegar sus claves de test en «Integraciones».
+
+---
+
+## 5. Revisión de seguridad (30/11/2026)
+
+Repaso de todo el código antes de la entrega. Resultado: **un solo problema**, en las dependencias, ya corregido.
+
+| Qué se ha revisado | Cómo | Resultado |
+|---|---|---|
+| Secretos en el repositorio | Búsqueda de claves de Stripe (`sk_`/`pk_`/`rk_`), secretos de webhook y claves privadas en el código **y en todo el historial de Git** | ✅ Ninguno. `.env` está en `.gitignore`; solo se sube `.env.example` |
+| Rutas protegidas | `php artisan route:list` con sus middlewares | ✅ Admin: `auth` + `rol:admin` (+ `suscripcion`). Camarero y cocina: además `dispositivo`. «Config. asistidas» comprueba en el controlador que la cuenta sea del equipo |
+| Aislamiento entre restaurantes | Modelos con `PerteneceARestaurante` y cada `withoutGlobalScope` | ✅ Cada salto del filtro usa el restaurante de la mesa de la URL o va detrás de un permiso. Las partes de la cuenta se buscan siempre con `ParteCuenta::deLaMesa()`. Los platos de un pedido se filtran por el restaurante de la mesa |
+| Formularios | `Fillable` de los modelos y lo que guarda cada controlador | ✅ Nadie guarda `$request->all()`. `restaurante_id`, la suscripción, las claves de Stripe y `puede_cambiar_restaurante` nunca salen del formulario. La categoría de un plato tiene que ser del propio restaurante |
+| XSS | `{!! !!}` en las vistas | ✅ Solo el SVG del QR, que genera la librería a partir de la URL de la mesa |
+| SQL a mano | `selectRaw`, `whereRaw`… | ✅ Solo texto fijo, sin datos del usuario |
+| Fotos | Reglas de `PlatoRequest` | ✅ Solo imágenes `jpg`, `png` y `webp` de hasta 5 MB |
+| Contraseñas, PIN y códigos | Modelos `User` y `Dispositivo` | ✅ Solo hashes. La clave secreta de Stripe del restaurante, cifrada y oculta. Cookies `httpOnly` y cifradas |
+| Abusos | `throttle` en las rutas públicas | ✅ Login, alta, pedido, cuenta, pagos, emparejar y PIN, con límite de intentos |
+| Stripe | Tests de `PagoStripeTest`, `IntegracionStripeTest` y `StripeWebhookTest` | ✅ Se rechazan las claves `live`; el webhook comprueba la firma |
+| Dependencias | `composer audit` y `npm audit --omit=dev` | ⚠️→✅ Había **5 avisos** en `symfony/http-kernel`, `symfony/mailer` y `symfony/routing` (los trae Laravel). Se actualizaron a las correcciones de la serie 8.1 (`composer.lock`, sin paquetes nuevos). npm, sin avisos |
+
+**En producción** (si algún día se despliega): `APP_DEBUG=false` (en `config/app.php` ya es `false` si no se pone), `SESSION_SECURE_COOKIE=true` con HTTPS y volver a pasar `composer audit` antes de cada despliegue.

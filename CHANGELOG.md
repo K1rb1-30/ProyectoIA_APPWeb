@@ -2,7 +2,7 @@
 
 Cambios de MesaYa por versión.
 
-## [v1.0] – Entrega final – sin fecha (se pone al crear la etiqueta)
+## [v1.0] – Entrega final – 30/11/2026
 
 ### Añadido
 - **Cliente por QR:** carta pública sin agotados y con alérgenos, carrito con notas y estado del pedido en directo (polling cada 5 s).
@@ -31,6 +31,12 @@ Cambios de MesaYa por versión.
 - El precio de un plato no puede ser 0 € y el número de una mesa ocupada no se puede cambiar.
 - Nadie puede borrar su propia cuenta desde el perfil, y las cuentas del equipo no salen en «Personal».
 - Una suscripción impagada se reactiva desde el portal de Stripe, sin crear una segunda suscripción.
+
+### Seguridad
+- Revisión de seguridad antes de la entrega (`docs/06-proves.md`, apartado 5): componentes de Symfony actualizados a las correcciones de la serie 8.1 por 5 avisos de `composer audit`.
+
+### Documentación
+- Manual de usuario por roles con capturas (`docs/05-manual-usuari.md`), README con capturas y diagramas, y requisitos, diseño, instalación y pruebas al día.
 
 ### Tests
 - 381 tests en verde, entre ellos los 6 golden tests (ver `docs/06-proves.md`).
