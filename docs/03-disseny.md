@@ -2,7 +2,7 @@
 
 Cómo está construida la aplicación: arquitectura, base de datos y rutas. El diseño **visual** (colores, pantallas) está en `docs/design/DesignFrontend/`.
 
-Estado a 23/11/2026: ramas 1 a 14 en `main` y la 16 (página de inicio) en revisión.
+Estado a 30/11/2026: ramas 1 a 29 y las PR de la revisión (#40 a #45) en `main`.
 
 ---
 
@@ -158,8 +158,8 @@ erDiagram
 
 | Tabla | Modelo | Rama | Notas |
 |---|---|---|---|
-| `restaurantes` | `Restaurante` | 1 | El `slug` sale en la URL del QR, por eso es único. Rama 24: `stripe_cliente_id`, `stripe_suscripcion_id` (los dos únicos), `suscripcion_estado` y `suscripcion_fin_en` (próxima fecha de cobro). Estas columnas no están en `Fillable`: solo cambian con `activarSuscripcion()`, después de preguntar a Stripe. |
-| `users` | `User` | Laravel + 1 | Se añaden `rol` y `restaurante_id`, y después `pin`. Los camareros no tienen `email` ni `password` (son opcionales): entran con su PIN en un dispositivo. Ya no hay cuentas de cocina. Desde la rama 18 los crea el admin en Personal; el filtro por restaurante se escribe a mano (`Route::bind('empleado')` y `where`). No usa el trait (Laravel la consulta para saber quién está logueado). |
+| `restaurantes` | `Restaurante` | 1 | El `slug` sale en la URL del QR, por eso es único. Rama 24: `stripe_cliente_id`, `stripe_suscripcion_id` (los dos únicos), `suscripcion_estado` y `suscripcion_fin_en` (próxima fecha de cobro). Estas columnas no están en `Fillable`: solo cambian con `activarSuscripcion()`, después de preguntar a Stripe. Rama 26: `stripe_cobros_clave_publicable`, `stripe_cobros_clave_secreta` (cifrada con el cast `encrypted` y oculta), `stripe_cobros_final_clave` y `stripe_cobros_comprobada_en`: la cuenta de Stripe con la que el restaurante cobra a sus clientes. Rama 27: `prueba_empezada_en` (una sola prueba gratuita por restaurante). |
+| `users` | `User` | Laravel + 1 | Se añaden `rol` y `restaurante_id`, y después `pin`. Los camareros no tienen `email` ni `password` (son opcionales): entran con su PIN en un dispositivo. Ya no hay cuentas de cocina. Desde la rama 18 los crea el admin en Personal; el filtro por restaurante se escribe a mano (`Route::bind('empleado')` y `where`). No usa el trait (Laravel la consulta para saber quién está logueado). Rama 28: `primeros_pasos_vistos_en` (vacío = la guía de primeros pasos se abre sola en el panel). |
 | `categorias` | `Categoria` | 3 | No se puede borrar si tiene platos. |
 | `platos` | `Plato` | 3 | Foto en `storage/app/public/platos`. |
 | `alergenos` | `Alergeno` | 3 | Los 14 legales, **comunes a todos los restaurantes** (sin `restaurante_id`). Los crea `AlergenosSeeder`. |
@@ -170,13 +170,14 @@ erDiagram
 | `cuentas` | `Cuenta` | 10 | Pasa a `cerrada` con `Cuenta::cerrar()`, que solo cierra si todas las partes están pagadas y no hay pedidos fuera de la cuenta (rama 12). |
 | `partes_cuenta` | `ParteCuenta` | 10 | `metodo` vacío hasta pagar. Los cambios de estado solo se hacen con `pedirEfectivo()`, `confirmarEfectivo()` y `pagarConTarjeta()` (rama 12). |
 | `dispositivos` | `Dispositivo` | PR #43 | Tablets y móviles del bar. Solo guarda **hashes** del código de emparejar (10 minutos, un solo uso) y del token de la cookie. `Dispositivo` extiende `Authenticatable`: las tablets de cocina «inician sesión» con el guard `dispositivo` (`config/auth.php`) y el middleware `IdentificarDispositivo`. No usa el trait (como `User`); el admin filtra a mano. |
+| `solicitudes_configuracion` | `SolicitudConfiguracion` | 29 | Configuración asistida (pago único). Una por restaurante (`restaurante_id` único), con el trait. `estado`: `solicitada` → `en_curso` → `entregada`; `telefono`, `horario_preferido`, `importe_centimos`, `referencia_stripe` (única) y `pagada_en`. Solo se crea cuando Stripe confirma el pago. |
 | `pagos` | `Pago` | 11 | `user_id`: el camarero que cobró (vacío si pagó el cliente con Stripe). Sin `restaurante_id`: queda aislada por parte → cuenta. `referencia_stripe` es el id de la sesión de Stripe Checkout y es **única** (la misma sesión no se registra dos veces). No se puede borrar una parte con pagos. |
 
 ### Estados y reglas
 
 - **Pedido:** `pendiente` → `preparando` → `listo` → `servido`. Solo se avanza un paso cada vez (`Pedido::cambiarEstado()`); **no se puede saltar de `pendiente` a `listo`**.
 - **Mesa:** `libre` → `ocupada` al hacer el primer pedido → `libre` cuando el camarero cierra la cuenta (botón «Cerrar mesa y liberar», rama 12).
-- **Suscripción del restaurante (rama 24):** `pendiente` (dado de alta, sin pagar) → `activa` (Stripe ha confirmado el pago) → `impagada` / `cancelada` (avisos del webhook `/stripe/webhook`: `invoice.payment_failed`, `customer.subscription.updated` y `.deleted`; rama 24b). Solo `activa` deja usar la app: el middleware `suscripcion` manda al admin a «Tu suscripción» y a camarero, cocina y QR les enseña «Restaurante no disponible» (403). Los desarrolladores no se bloquean.
+- **Suscripción del restaurante (rama 24):** `pendiente` (dado de alta, sin pagar) → `prueba` (rama 27: días gratis, `trialing` en Stripe) → `activa` (Stripe ha confirmado el pago) → `impagada` / `cancelada` (avisos del webhook `/stripe/webhook`: `invoice.payment_failed`, `customer.subscription.updated` y `.deleted`; rama 24b). Solo `prueba` y `activa` dejan usar la app: el middleware `suscripcion` manda al admin a «Tu suscripción» y a camarero, cocina y QR les enseña «Restaurante no disponible» (403). Los desarrolladores no se bloquean.
 - **Parte de la cuenta:** `pendiente` → `pagado` (tarjeta) o `pendiente` → `pendiente_efectivo` → `pagado` (efectivo). El cliente solo puede llegar a `pendiente_efectivo`; el `pagado` en efectivo lo pone el camarero. Si el camarero cobra en efectivo en la mesa sin que el cliente haya elegido nada (`cobrarEfectivoEnMesa()`), hace los dos pasos seguidos. El TPV del bar (`pagarConTpv()`) va de `pendiente` a `pagado` con `metodo = tarjeta` y un `Pago` **sin** `referencia_stripe`: así se distingue de Stripe. Una parte pagada no se vuelve a cobrar.
 - **Pedidos después de dividir:** si la cuenta ya tiene pagos, `DividirCuenta` solo divide lo nuevo y añade partes detrás de las que había (personas 4, 5…). Mientras haya pedidos fuera de la cuenta, la mesa no se puede cerrar.
 - **Reparto a partes iguales:** división entera y el céntimo que sobra a la primera parte. Ejemplo: 31,00 € entre 3 → 10,34 + 10,33 + 10,33.
@@ -235,6 +236,11 @@ Todas llevan también `suscripcion` (rama 24) menos las de la suscripción, que 
 | GET · POST | `/admin/suscripcion` · `/admin/suscripcion/pagar` | `admin.suscripcion` · `admin.suscripcion.pagar` (rama 24). El restaurante es siempre el del admin logueado |
 | GET | `/admin/suscripcion/pagada` · `/admin/suscripcion/cancelada` | `admin.suscripcion.exito` (consulta la sesión en Stripe y solo activa si está pagada y es de este restaurante) · `admin.suscripcion.cancelada` |
 | POST | `/admin/suscripcion/portal` | `admin.suscripcion.portal` (portal de cliente de Stripe) |
+| GET · PUT · DELETE | `/admin/integraciones` · `/admin/integraciones/stripe` | `admin.integraciones` · `admin.integraciones.stripe.guardar` · `.quitar` (rama 26: claves de Stripe del restaurante, solo de test) |
+| POST | `/admin/primeros-pasos` | `admin.primeros-pasos` (rama 28: marca la guía como vista para el usuario logueado) |
+| GET · POST | `/admin/configuracion-asistida` | `admin.configuracion-asistida` · `.contratar` (rama 29: Checkout de pago único con la cuenta de la plataforma) |
+| GET | `/admin/configuracion-asistida/pagada` · `/cancelada` | `admin.configuracion-asistida.exito` (solo crea la solicitud si Stripe confirma el pago) · `.cancelada` |
+| GET · PATCH | `/admin/configuraciones-asistidas[/{solicitud}]` | `admin.configuraciones-asistidas` · `.actualizar` (rama 29: solo desarrolladores; cambiar el estado) |
 | GET · POST · PUT · DELETE | `/admin/personal[/crear, /{empleado}, /{empleado}/editar]` | `admin.personal[.crear/.guardar/.editar/.actualizar/.borrar]` (rama 18). `{empleado}` se busca con `Route::bind` filtrando por el restaurante del admin: el de otro restaurante da 404 |
 
 ### Dispositivos (sin login)

@@ -86,7 +86,7 @@ DB_PASSWORD=
 
 > ⚠️ El `.env` **no se sube nunca a Git** (está en `.gitignore`): tiene tus contraseñas. Si hace falta una variable nueva, se añade a `.env.example` con un valor de ejemplo.
 >
-> Si ya tenías el `.env` de antes, `cp` no lo actualiza: **copia a mano las variables nuevas** de `.env.example`. Las últimas son `STRIPE_SUSCRIPCION_PRECIO_CENTIMOS` y `STRIPE_WEBHOOK_SECRET` (rama 24).
+> Si ya tenías el `.env` de antes, `cp` no lo actualiza: **copia a mano las variables nuevas** de `.env.example`. Las últimas son `STRIPE_SUSCRIPCION_PRECIO_CENTIMOS` y `STRIPE_WEBHOOK_SECRET` (rama 24), `STRIPE_SUSCRIPCION_DIAS_PRUEBA` (rama 27) y `CONFIGURACION_ASISTIDA_PRECIO_CENTIMOS` y `CORREO_EQUIPO` (rama 29).
 
 Los tests usan la base de datos `proyectoIA_test`, que ya está configurada en `phpunit.xml`.
 
@@ -118,6 +118,21 @@ Con esas dos claves ya funcionan los pagos de las mesas y el **alta de restauran
 ```env
 STRIPE_SUSCRIPCION_PRECIO_CENTIMOS=2900
 ```
+
+**Prueba gratuita (rama 27).** Los días gratis antes del primer cobro. Si no lo pones, son 30; con `0` no hay prueba:
+
+```env
+STRIPE_SUSCRIPCION_DIAS_PRUEBA=30
+```
+
+**Configuración asistida (rama 29).** Precio del servicio en céntimos (por defecto 50,00 €) y correo del equipo que recibe el aviso cuando un restaurante lo contrata (vacío = no se manda). En local el correo no sale: con `MAIL_MAILER=log` se escribe en `storage/logs/laravel.log`.
+
+```env
+CONFIGURACION_ASISTIDA_PRECIO_CENTIMOS=5000
+CORREO_EQUIPO=
+```
+
+**Stripe de cada restaurante (rama 26).** Cada restaurante cobra a sus clientes con **su** cuenta de Stripe: su admin pega sus claves de test en «Integraciones». Las claves del `.env` son las de la plataforma (la suscripción). Para que la demo funcione sin pegar nada, el seeder copia, cifrada, la clave de test del `.env` a los 4 restaurantes de prueba. Si cambias `APP_KEY`, esas claves ya no se pueden descifrar: vuelve a ejecutar los seeders o pégalas otra vez.
 
 **Portal de cliente.** El botón «Gestionar en Stripe» de la pantalla «Suscripción» abre el portal de cliente de Stripe. Ahí el admin cambia la tarjeta, descarga las facturas o cancela la suscripción. El portal **hay que activarlo una vez** en el panel de Stripe (en modo de prueba): *Configuración → Facturación → Portal de clientes* (en inglés, *Settings → Billing → Customer portal*) → **Activar**. Si no está activado, el botón muestra «Ahora mismo no se puede abrir el portal de Stripe».
 
@@ -160,7 +175,7 @@ php artisan migrate --seed
 php artisan storage:link
 ```
 
-- `migrate --seed` crea las tablas y carga los datos de prueba: 4 restaurantes, sus admins y camareros (con PIN), los 14 alérgenos, una carta de ejemplo, mesas y **ventas de ejemplo de los últimos 30 días** para las estadísticas (`VentasDemoSeeder`, no se ejecuta en producción). Si ya tenías la base de datos, cárgalas con `php artisan db:seed --class=VentasDemoSeeder`; si el restaurante ya tiene pagos de días anteriores, no añade nada.
+- `migrate --seed` crea las tablas y carga los datos de prueba: 4 restaurantes con la suscripción activa y un quinto, «Bar Recién Llegado», en prueba gratuita a 2 días de acabar (sin carta ni mesas); sus admins y camareros (con PIN), los 14 alérgenos, una carta de ejemplo, mesas y **ventas de ejemplo de los últimos 30 días** para las estadísticas (`VentasDemoSeeder`, no se ejecuta en producción). Si ya tenías la base de datos, cárgalas con `php artisan db:seed --class=VentasDemoSeeder`; si el restaurante ya tiene pagos de días anteriores, no añade nada.
 - `storage:link` enlaza `public/storage` con `storage/app/public`, para que se vean las **fotos de los platos**. Solo hay que hacerlo una vez.
 
 ### Cuentas de prueba
@@ -168,7 +183,7 @@ php artisan storage:link
 | Quién | Cómo entra | Rol |
 |---|---|---|
 | `ivan@mesaya.com` · `gabriel@mesaya.com` · `profesor@mesaya.com` | `/login` con contraseña `1234` | **desarrolladores**: admin de «La Tasca de Prueba», pueden **cambiar de restaurante** desde el menú lateral y entrar como camarero, cocina o cliente con «Ver como» |
-| `admin@la-tasca.test` (y `admin@bar-el-rincon.test`, `admin@marisqueria-o-porto.test`, `admin@cafe-central.test`) | `/login` con contraseña `password` | admin de cada restaurante |
+| `admin@la-tasca.test` (y `admin@bar-el-rincon.test`, `admin@marisqueria-o-porto.test`, `admin@cafe-central.test`, `admin@bar-recien-llegado.test`) | `/login` con contraseña `password` | admin de cada restaurante |
 | Camareros (nombres inventados, sin correo) | En un **dispositivo de camarero** emparejado: tocan su nombre y escriben su PIN. El primero de cada restaurante tiene `1111`, el segundo `2222`, el tercero `3333`... | camarero |
 | Cocina | No tiene cuenta: se empareja una **tablet de cocina** | — |
 
@@ -199,6 +214,8 @@ composer install
 npm install
 php artisan migrate
 ```
+
+Si `npm install` ha instalado algo nuevo (por ejemplo, las fuentes de la rama 19), **para y vuelve a arrancar `composer run dev`**: Vite no ve los paquetes nuevos hasta que se reinicia.
 
 Ejemplo real: tras la rama de mesas y QR, la página de mesas daba error 500 (`Class "SimpleSoftwareIO\QrCode\Facades\QrCode" not found`) solo porque faltaba `composer install`.
 
@@ -235,4 +252,9 @@ Más detalles en `06-proves.md`.
 
 ## 8. Despliegue
 
-⏳ Pendiente (tarea P4 del plan): despliegue en Railway con MySQL. Se documentará aquí cuando esté hecho.
+**De momento no se despliega** (30/11/2026): la demo se hace en local, con los datos de prueba. La tarea P4 del plan (Railway) queda aparcada.
+
+Si algún día se publica (Railway o Laravel Cloud), lo que habría que hacer es:
+- Base de datos **MySQL** (nunca SQLite) con cotejamiento `utf8mb4_unicode_ci`.
+- Variables en el panel del servidor, nunca en el repositorio: `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY` propia, las de la base de datos, las de Stripe **de test** y `STRIPE_WEBHOOK_SECRET` del destino del webhook (ver «Webhook de Stripe»).
+- Al desplegar: `composer install --no-dev`, `npm ci && npm run build`, `php artisan migrate --force` y `php artisan storage:link`. **Sin `--seed`**: los datos de prueba y las cuentas del equipo no son para producción. Los alérgenos sí: `php artisan db:seed --class=AlergenosSeeder --force`.

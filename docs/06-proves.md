@@ -2,7 +2,7 @@
 
 Cómo se prueba la aplicación y dónde está cada uno de los 6 *golden tests* que pide `CLAUDE.md`.
 
-**Estado a 25/11/2026:** 303 tests, todos en verde (ramas 1 a 23 y los arreglos de la revisión). Están los seis golden tests.
+**Estado a 30/11/2026:** 381 tests, todos en verde (ramas 1 a 29 y las PR de la revisión, #40 a #45). Están los seis golden tests.
 
 ---
 
@@ -49,6 +49,10 @@ El golden test nº 6 también se repite en cada funcionalidad, porque cada panta
 | Avisos | `AvisosCamareroTest::test_no_se_puede_servir_un_pedido_de_otro_restaurante` |
 | Carta pública | `CartaPublicaTest::test_un_admin_de_otro_restaurante_ve_la_carta_del_slug_y_no_la_suya` |
 | Cuenta | `DividirCuentaTest::test_la_cuenta_solo_incluye_los_pedidos_de_su_mesa` |
+| Dispositivos | `DispositivosTest` y `AccesoCamareroPinTest::test_un_camarero_de_otro_restaurante_no_entra_en_este_dispositivo` |
+| Suscripción | `SuscripcionTest::test_un_restaurante_no_puede_activar_la_suscripcion_de_otro` |
+| Stripe del restaurante | `IntegracionStripeTest::test_un_admin_no_puede_ver_ni_cambiar_la_integracion_de_otro_restaurante` |
+| Configuración asistida | `ConfiguracionAsistidaTest::test_un_admin_no_ve_la_solicitud_de_otro_restaurante` |
 
 ---
 
@@ -56,7 +60,7 @@ El golden test nº 6 también se repite en cada funcionalidad, porque cada panta
 
 | Archivo | Tests | Qué cubre |
 |---|---|---|
-| `Auth/*` | 18 | Login, contraseña, verificación de correo (Breeze) y que el **registro público está desactivado** |
+| `Auth/*` | 18 | Login, contraseña, verificación de correo (Breeze) y que el `/register` de Breeze está desactivado (el alta de restaurantes es `/registro`, ver `SuscripcionTest`) |
 | `ProfileTest` | 5 | Perfil del usuario en `/perfil` (`/profile` redirige); nadie puede borrar su propia cuenta |
 | `RedireccionTrasLoginTest` | 3 | Cada rol va a su pantalla después del login |
 | `ComprobarRolTest` | 8 | Middleware de roles; los desarrolladores entran en todo y el admin de un restaurante solo en lo suyo |
@@ -85,20 +89,30 @@ El golden test nº 6 también se repite en cada funcionalidad, porque cada panta
 | `PedidosEnCursoSeederTest` | 8 | Datos de ejemplo: cuatro restaurantes con carta, mesas y servicio en curso, cuentas que cuadran, no duplica y no hace nada en producción |
 | `DispositivosTest` | 15 | Emparejar con código (caduca, un solo uso, código nuevo), la tablet de cocina entra sin cuenta, aislamiento (también cambiando el id del pedido en la URL), dos tablets ven lo mismo, desvincular y límite de intentos |
 | `AccesoCamareroPinTest` | 12 | Nombre + PIN solo en un dispositivo de camarero de su restaurante, 5 fallos y hay que esperar, «Cambiar de camarero», desvincular saca al camarero, sin perfil y el pago guarda quién cobró |
+| `SuscripcionTest` | 17 | Rama 24 (y 24c): el alta en `/registro` crea restaurante y admin pendientes y va a Stripe, slug único, Stripe caído, solo se activa si Stripe confirma y es del mismo restaurante, bloqueo de admin, camarero, cocina y QR, impagada (al portal, sin segunda suscripción) y cancelada, desarrolladores y seeders |
+| `StripeWebhookTest` | 10 | Rama 24b: avisos firmados con un secreto de prueba; firma mala, sin secreto o de modo real → 400; impago, cancelación, renovación, traducción de estados y suscripción desconocida |
+| `InformarSuscripcionTest` | 7 | Rama 25: precio de `config` en la portada, un solo botón naranja, el login enlaza al registro, el registro explica pasos y condiciones y el aviso del admin según el estado |
+| `IntegracionStripeTest` | 17 | Rama 26: claves de Stripe del restaurante cifradas, nunca `_live_`, la secreta no sale en la página, aislamiento, cada mesa cobra con las claves de su restaurante, sin Stripe solo efectivo y seeder de demo solo con clave de test |
+| `PruebaGratuitaTest` | 14 | Rama 27: días de prueba desde `config`, se puede usar la app durante la prueba, aviso de los últimos días, paso a activa o a bloqueada al acabar, una sola prueba por restaurante y sin prueba con 0 días |
+| `PrimerosPasosTest` | 8 | Rama 28: la guía se abre sola solo al admin nuevo y en el panel, marcarla como vista solo afecta al usuario logueado, no la ven camarero ni cocina y se vuelve a abrir desde el menú |
+| `ConfiguracionAsistidaTest` | 5 | Rama 29: precio de `config`, la solicitud solo se crea con el pago confirmado, aislamiento y aviso al equipo |
 | `ExampleTest` (Feature y Unit) | 2 | Los de ejemplo de Laravel |
 
 ---
 
 ## 4. Pruebas manuales en el navegador
 
-Además de los tests, cada rama se prueba a mano antes de abrir la PR (se apunta en `registre-ia.md`). El recorrido de la demo:
+Además de los tests, cada rama se prueba a mano antes de abrir la PR (se apunta en `registre-ia.md`). El recorrido de la demo, con los datos de `php artisan migrate:fresh --seed`:
 
-1. **Cliente** (móvil, sin login): abrir `/r/la-tasca/mesa/2`, añadir platos, escribir una nota y enviar el pedido. La pantalla de estado se actualiza sola.
-2. **Cocina** (`cocina@la-tasca.test`): el pedido sale en «Pendiente». Pasarlo a «Preparando» y a «Listo».
-3. **Camarero** (`camarero@la-tasca.test`): llega el aviso de plato listo; marcarlo como servido.
+0. **Preparar los dispositivos.** Entrar como admin (`admin@la-tasca.test`, contraseña `password`) → «Dispositivos». Emparejar una **cocina** y un **camarero**: cada uno da un código de 6 caracteres (10 minutos, un solo uso) que se escribe en `/dispositivo` desde otro navegador o una ventana de incógnito.
+1. **Cliente** (móvil, sin login): abrir `/r/la-tasca/mesa/2`, añadir platos, escribir una nota y pulsar «Pagar y enviar a cocina» (tarjeta `4242 4242 4242 4242`): el pedido solo llega a cocina cuando Stripe confirma el pago. La pantalla de estado se actualiza sola.
+   - Para que en la cuenta quede algo por pagar, el **camarero** toma además una comanda para la misma mesa.
+2. **Cocina** (la tablet emparejada): el pedido sale en «Pendiente». Pasarlo a «Preparando» y a «Listo».
+3. **Camarero** (el móvil emparejado: tocar su nombre y escribir el PIN `1111`): llega el aviso de plato listo; marcarlo como servido.
 4. **Cliente**: pestaña «Cuenta», dividir entre 3 y comprobar que las partes suman el total.
-5. **Cliente**: en «Cuenta», pulsar «Tarjeta» en la persona 1 y pagar en Stripe con `4242 4242 4242 4242`, cualquier fecha futura y cualquier CVC. Vuelve a «¡Pago completado con éxito!» y la parte sale como pagada (necesita las claves test en el `.env`, ver `04-installacio.md`).
+5. **Cliente**: en «Cuenta», pulsar «Tarjeta» en la persona 1 y pagar en Stripe con `4242 4242 4242 4242`, cualquier fecha futura y cualquier CVC. Vuelve a «¡Pago completado con éxito!» y la parte sale como pagada (los restaurantes de demo cobran con la clave de test del `.env`, que el seeder les copia: ver `04-installacio.md`).
 6. **Cliente**: pulsar «Efectivo» en otra parte; sale «Avisa al camarero». **Camarero**: en «Mesas», «Cuenta y cobro» de esa mesa, «Cobrar … en efectivo» y, cuando no falte nada, «Cerrar mesa y liberar». La mesa vuelve a «Libre».
    - Con una comanda del camarero (sin QR): en el detalle, «Dividir» entre 2; a una persona «Cobrar con TPV» y a la otra «Cobrar efectivo» con 5 € entregados (debe salir «Cambio a devolver»). La pestaña «Cobros» lo muestra en «Cobrado hoy».
-7. **Admin** (`ivan@mesaya.com`): marcar un plato como agotado y comprobar que desaparece de la carta del QR.
+7. **Admin** (`admin@la-tasca.test`): marcar un plato como agotado y comprobar que desaparece de la carta del QR.
 8. **Admin**: «Estadísticas» en el menú lateral. Con el seeder de demo (`php artisan db:seed --class=VentasDemoSeeder`) se ven las barras de 30 días, el top de platos y el circular de tarjeta/efectivo, con los importes en euros.
+9. **Alta de un restaurante** (sin sesión): «Da de alta tu restaurante» en la portada → `/registro` → Stripe con `4242 4242 4242 4242`. El restaurante empieza en prueba gratuita y el admin ve la guía de primeros pasos en su panel. Para que cobre con tarjeta a sus clientes, tiene que pegar sus claves de test en «Integraciones».

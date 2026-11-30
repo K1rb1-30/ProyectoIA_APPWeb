@@ -2,6 +2,39 @@
 
 Cambios de MesaYa por versión.
 
+## [v1.0] – Entrega final – sin fecha (se pone al crear la etiqueta)
+
+### Añadido
+- **Cliente por QR:** carta pública sin agotados y con alérgenos, carrito con notas y estado del pedido en directo (polling cada 5 s).
+- **Pagar al pedir:** el pedido del QR se paga con tarjeta al hacerlo y solo llega a cocina cuando Stripe lo confirma; en la cuenta sale como ya pagado.
+- **Dividir la cuenta** a partes iguales o por platos, con platos para «Todos» y las unidades de una misma línea (2× Café) para personas distintas. La suma de las partes es siempre el total; el céntimo que sobra va a la primera.
+- **Pagos:** cada parte con tarjeta (Stripe Checkout en modo test) o en efectivo; el camarero cobra en la mesa (efectivo con cálculo del cambio o TPV), ve la pestaña «Cobros» y cierra la mesa cuando todo está pagado. Cada pago guarda quién lo cobró.
+- **Estadísticas** del admin con Chart.js: ventas por día, platos más pedidos y tarjeta / efectivo.
+- **Panel del admin** en `/panel` con las cifras de hoy, las mesas, los agotados y los pedidos sin servir.
+- **Personal:** el admin crea, edita y borra a su equipo. Los admins entran con correo y contraseña; los camareros, sin correo, con su nombre y un PIN de 4 cifras.
+- **Dispositivos:** el admin empareja tablets de cocina y móviles de camarero con un código de 6 caracteres que caduca a los 10 minutos y sirve una vez. La cocina entra sin cuenta; el PIN del camarero solo sirve en un dispositivo emparejado de su restaurante.
+- **Desarrolladores:** las cuentas del equipo y del profesor cambian de restaurante y entran en todas las pantallas con «Ver como». El admin de un restaurante no.
+- **SaaS:** alta pública de restaurantes en `/registro` con suscripción mensual en Stripe, prueba gratuita, webhook firmado para impagos y cancelaciones, y portal de cliente para cambiar la tarjeta o cancelar.
+- **Stripe de cada restaurante:** el admin pega sus claves de test en «Integraciones» (la secreta, cifrada) y cobra a sus clientes en su cuenta. Sin Stripe, solo efectivo.
+- **Primeros pasos:** guía que se abre la primera vez que el admin entra en su panel.
+- **Configuración asistida:** servicio de pago único para que el equipo prepare el restaurante.
+- **Página de inicio** pública con la suscripción y la configuración asistida, y páginas de privacidad y cookies.
+- **Datos de ejemplo:** cinco restaurantes con carta, mesas, ventas de 30 días y un servicio en marcha.
+
+### Cambiado
+- Rediseño visual completo con el sistema «Comanda impresa» (portada, login, admin, camarero, cocina y cliente).
+- `/dashboard` pasa a `/panel` y `/profile` a `/perfil` (las rutas antiguas redirigen).
+- Ya no hay cuentas de cocina, y los camareros no tienen correo ni contraseña.
+
+### Corregido
+- Al dividir, lo pagado al pedir ya no cuenta como una persona («Persona 2 y 3» en lugar de «1 y 2»).
+- El precio de un plato no puede ser 0 € y el número de una mesa ocupada no se puede cambiar.
+- Nadie puede borrar su propia cuenta desde el perfil, y las cuentas del equipo no salen en «Personal».
+- Una suscripción impagada se reactiva desde el portal de Stripe, sin crear una segunda suscripción.
+
+### Tests
+- 381 tests en verde, entre ellos los 6 golden tests (ver `docs/06-proves.md`).
+
 ## [v0.1] – MVP – 22/11/2026
 
 ### Añadido
