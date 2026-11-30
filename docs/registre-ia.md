@@ -478,3 +478,18 @@ Se rellena en cada sesión de trabajo, no al final. Mínimo 15 entradas.
 - **Prompt:** "haz estas ultimas cosas que quedan" (manual, revisión de seguridad y etiqueta v1.0)
 - **Resultado:** Rama `feature/manual-usuario`. Manual por roles: alta del restaurante (prueba gratuita), administración (panel, carta y alérgenos, mesas y QR, personal, dispositivos, estadísticas, integraciones de Stripe y suscripción), camarero (entrar con PIN, comandas, avisos, cobrar y cerrar mesa), cocina, cliente (pedir y pagar al pedir, dividir y pagar la cuenta) y desarrolladores. Usa las 11 capturas de `docs/capturas/` (PR #54) y los textos reales de los botones, comprobados en las vistas. Sin cuentas ni contraseñas, porque el repositorio es público. No cambia código · ¿funcionó?: PENDIENTE DE REVISAR
 - **Enlace:** PENDIENTE
+
+### Entrada 60
+- **Fecha y autor:** 30/11/2026 – Iván
+- **Herramienta:** Claude Code
+- **Objetivo:** Revisión de seguridad antes de la entrega
+- **Prompt:** "haz estas ultimas cosas que quedan" (manual, revisión de seguridad y etiqueta v1.0)
+- **Resultado:** Rama `feature/revision-seguridad` (sale de `feature/manual-usuario`). Revisados:
+  - secretos en el código y en todo el historial de Git (ninguno);
+  - middlewares de todas las rutas;
+  - aislamiento entre restaurantes (cada `withoutGlobalScope`, `ParteCuenta::deLaMesa()`, platos filtrados por la mesa);
+  - asignación masiva y `Fillable`;
+  - `{!! !!}`, SQL a mano, subida de fotos, hashes y cifrado, cookies, `throttle` y Stripe.
+
+  Único problema: `composer audit` daba 5 avisos en `symfony/http-kernel`, `symfony/mailer` y `symfony/routing`. Se actualizaron seis componentes de Symfony a sus correcciones de la serie 8.1 (solo `composer.lock`, sin paquetes nuevos ni saltos a la 8.2). `composer audit` y `npm audit` quedan sin avisos. `php artisan test`: 381 OK. Resultado documentado en `06-proves.md`, apartado 5. ¿Funcionó?: PENDIENTE DE REVISAR.
+- **Enlace:** PENDIENTE
