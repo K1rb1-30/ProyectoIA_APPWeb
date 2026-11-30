@@ -461,4 +461,4 @@ Se rellena en cada sesión de trabajo, no al final. Mínimo 15 entradas.
 - **Objetivo:** Reescribir el `README.md` para que explique toda la aplicación, con diagramas y capturas
 - **Prompt:** "Vamos a reescribir el README.md del proyecto. Tiene que ser bonito a la vista en GitHub y explicar toda la aplicación [...] El repo es PÚBLICO [...] Antes de escribir nada, enséñame el índice [...] y espera mi OK." (cabecera con badges, flujo en Mermaid, funcionalidades por rol, capturas con Playwright, stack, modelo de datos, instalación, tests, estado, estructura y equipo; sin usuarios de prueba, contraseñas, PIN ni códigos)
 - **Resultado:** `README.md` nuevo con dos diagramas Mermaid; 11 capturas en `docs/capturas/` hechas con un script temporal de Playwright fuera del repo (no se sube ni se añade a las dependencias); quitadas las cuentas de prueba de `docs/04-installacio.md` y `docs/06-proves.md`. `php artisan test`: 381 OK. Comprobados los enlaces relativos y la sintaxis de los diagramas; no comprobado cómo se ve en GitHub · ¿funcionó?: PENDIENTE DE REVISAR
-- **Enlace:** PENDIENTE
+- **Enlace:** d27d85e
