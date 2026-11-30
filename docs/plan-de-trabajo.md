@@ -18,11 +18,11 @@ Estados: ⬜ pendiente · 🟡 en curso · 🔍 en revisión (PR abierta) · ✅
 
 | # | Tarea | Responsable | Estado |
 |---|---|---|---|
-| P1 | Corregir en `docs/01-proposta.md` "Laravel 12" → 13 y "SQLite en local" → MySQL siempre | Iván | 🔍 [#20](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/20) |
-| P2 | Escribir `docs/02-requisits.md` (requisitos numerados RF1, RF2…) | Iván | 🔍 [#20](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/20) |
-| P3 | Escribir `docs/03-disseny.md` (diagrama de tablas y lista de rutas) | Iván | 🔍 [#20](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/20) |
-| P4 | Despliegue mínimo en Railway con MySQL (aunque solo enseñe el login) | | ⬜ |
-| P5 | Renombrar las rutas de Breeze `/dashboard` → `/panel` y `/profile` → `/perfil` | Gabriel | 🟡 `/panel` hecho en la rama 17 (`/dashboard` redirige); falta `/profile` → `/perfil` |
+| P1 | Corregir en `docs/01-proposta.md` "Laravel 12" → 13 y "SQLite en local" → MySQL siempre | Iván | ✅ [#20](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/20) |
+| P2 | Escribir `docs/02-requisits.md` (requisitos numerados RF1, RF2…) | Iván | ✅ [#20](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/20) |
+| P3 | Escribir `docs/03-disseny.md` (diagrama de tablas y lista de rutas) | Iván | ✅ [#20](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/20) |
+| P4 | Despliegue mínimo en Railway con MySQL (aunque solo enseñe el login) | | ⬜ Aparcada (30/11/2026): la demo se hace en local. Qué haría falta, en `04-installacio.md` |
+| P5 | Renombrar las rutas de Breeze `/dashboard` → `/panel` y `/profile` → `/perfil` | Gabriel · Iván | ✅ `/panel` en la rama 17 ([#29](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/29)) y `/perfil` en [#40](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/40); las rutas antiguas redirigen |
 | ✔ | Login con Breeze en castellano (PR #4) | Gabriel | ✅ |
 
 ### 🟢 MVP (v0.1) — objetivo: 23/11
@@ -61,33 +61,47 @@ No estaban en la propuesta: salen de probar la aplicación. No confundir con los
 | # | Rama | Depende de | Responsable | Estado | PR |
 |---|---|---|---|---|---|
 | 14 | `feature/platos-compartidos` | 10 | Iván | ✅ | [#24](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/24) |
-| 15 | `feature/pagar-al-pedir` | 9, 11, 12 y la 14 (orden) | Iván | 🔍 | [#28](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/28) |
+| 15 | `feature/pagar-al-pedir` | 9, 11, 12 y la 14 (orden) | Iván | ✅ | [#28](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/28) |
 | 16 | `feature/pagina-inicio` | 2 | Gabriel | ✅ | [#26](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/26) |
-| 18 | `feature/gestion-personal` | 1, 2 | Gabriel | 🔍 | [#30](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/30) |
-| 17 | `feature/panel-admin` | 3, 4, 13 | Gabriel | 🔍 | [#29](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/29) |
+| 18 | `feature/gestion-personal` | 1, 2 | Gabriel | ✅ | [#30](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/30) |
+| 17 | `feature/panel-admin` | 3, 4, 13 | Gabriel | ✅ | [#29](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/29) |
 | 19 | `feature/rediseno-base` | 2 | Gabriel | ✅ | [#31](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/31) |
 | 20 | `feature/rediseno-cocina-camarero` | 19 | Gabriel | ✅ | [#33](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/33) |
 | 21 | `feature/rediseno-publico` | 19 | Gabriel | ✅ | [#34](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/34) |
 | 22 | `feature/rediseno-admin` | 19 | Gabriel | ✅ | [#35](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/35) |
-| 23 | `feature/rediseno-cliente` | 19 | Gabriel | 🔍 | [#36](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/36) |
-| 24 | `feature/suscripcion-restaurantes` | 11, 18 | Gabriel | 🔍 | [#46](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/46) |
-| 24b | `feature/webhook-suscripcion` | 24 | Gabriel | 🔍 | [#47](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/47) |
-| 24c | `feature/reactivar-suscripcion-impagada` | 24, 24b | Gabriel | 🔍 | [#48](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/48) |
-| 25 | `feature/informar-suscripcion` | 24, 24b | Gabriel | 🔍 | [#49](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/49) |
-| 26 | `feature/integracion-stripe-restaurante` | 11, 15, 24 | Gabriel | 🔍 | [#50](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/50) |
-| 27 | `feature/prueba-gratuita` | 24, 24b, 25 y la 26 (sale de ella) | Gabriel | 🔍 | [#51](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/51) |
-| 28 | `feature/primeros-pasos` | 24, 26, 27 | Gabriel | 🔍 | [#52](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/52) |
-| 29 | `feature/configuracion-asistida` | 24, 26, 28 | Gabriel | 🔍 | [#53](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/53) |
+| 23 | `feature/rediseno-cliente` | 19 | Gabriel | ✅ | [#36](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/36) |
+| 24 | `feature/suscripcion-restaurantes` | 11, 18 | Gabriel | ✅ | [#46](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/46) |
+| 24b | `feature/webhook-suscripcion` | 24 | Gabriel | ✅ | [#47](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/47) |
+| 24c | `feature/reactivar-suscripcion-impagada` | 24, 24b | Gabriel | ✅ | [#48](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/48) |
+| 25 | `feature/informar-suscripcion` | 24, 24b | Gabriel | ✅ | [#49](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/49) |
+| 26 | `feature/integracion-stripe-restaurante` | 11, 15, 24 | Gabriel | ✅ | [#50](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/50) |
+| 27 | `feature/prueba-gratuita` | 24, 24b, 25 y la 26 (sale de ella) | Gabriel | ✅ | [#51](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/51) |
+| 28 | `feature/primeros-pasos` | 24, 26, 27 | Gabriel | ✅ | [#52](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/52) |
+| 29 | `feature/configuracion-asistida` | 24, 26, 28 | Gabriel | ✅ | [#53](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/53) |
+
+### 🟠 Revisión y acceso sin correo (Iván, 25/11)
+
+Salen de revisar todo lo hecho con la aplicación en marcha. No estaban en el plan.
+
+| # | Rama | Responsable | Estado | PR |
+|---|---|---|---|---|
+| R1 | `feature/arreglos-funcionamiento`: numeración de personas al dividir, `/perfil`, nadie borra su cuenta, las cuentas del equipo no salen en Personal | Iván | ✅ | [#40](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/40) |
+| R2 | `feature/arreglos-menores`: precio mínimo, número de mesa ocupada, rutas de admin sin `verified` | Iván | ✅ | [#41](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/41) |
+| R3 | `feature/desarrolladores-y-dividir-unidades`: desarrolladores con «Ver como» y repartir las unidades de un plato | Iván | ✅ | [#42](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/42) |
+| R4 | `feature/emparejar-dispositivos`: dispositivos y tablets de cocina sin usuario (RF36) | Iván | ✅ | [#43](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/43) |
+| R5 | `feature/acceso-camarero-pin`: camareros con nombre y PIN, y quién cobra (RF37) | Iván | ✅ | [#44](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/44) |
+| R6 | `feature/limpiar-cuentas-y-docs`: quitar cuentas de cocina y correos de camareros, datos de ejemplo y docs | Iván | ✅ | [#45](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/45) |
+| R7 | `feature/documentacion-entrega-v2`: docs al día para la entrega y `CHANGELOG` v1.0 | Iván | 🟡 | |
 
 ### Semana 4 — hasta el 07/12
 
 | Tarea | Responsable | Estado |
 |---|---|---|
-| `docs/04-installacio.md` (falta el despliegue, P4) | Iván | 🔍 [#20](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/20) |
+| `docs/04-installacio.md` | Iván | ✅ [#20](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/20); al día en R7 (el despliegue queda aparcado, P4) |
 | `docs/05-manual-usuari.md` con capturas | | ⬜ |
-| `docs/06-proves.md` (los 6 golden tests y cómo ejecutarlos; falta el nº 4, rama 12) | Iván | 🔍 [#20](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/20) |
+| `docs/06-proves.md` (los 6 golden tests y cómo ejecutarlos) | Iván | ✅ [#20](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/20); al día en R7 (381 tests) |
 | Revisión de seguridad (secretos, aislamiento entre restaurantes, roles) | | ⬜ |
-| `CHANGELOG.md` v1.0 y etiqueta `v1.0` | | ⬜ |
+| `CHANGELOG.md` v1.0 y etiqueta `v1.0` | Iván | 🟡 Entrada escrita en R7; la etiqueta, al fusionar todo |
 | Ensayo de la demo (flujo de la mesa 5) | | ⬜ |
 
 ### Reparto propuesto
