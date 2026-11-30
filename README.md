@@ -1,29 +1,94 @@
+<a id="inicio"></a>
+
 <div align="center">
 
 # MesaYa
 
-**Comandas para bares y restaurantes: de la mesa a la cocina, y de la cocina a la cuenta.**
+### De la mesa a la cocina, y de la cocina a la cuenta
 
-![Laravel 13](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)
-![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white)
-![MySQL 8](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
-![Tailwind CSS 3](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
-![Alpine.js 3](https://img.shields.io/badge/Alpine.js-3-8BC0D0?logo=alpinedotjs&logoColor=black)
-![Stripe en modo test](https://img.shields.io/badge/Stripe-modo_test-635BFF?logo=stripe&logoColor=white)
+Comandas para bares y restaurantes: el cliente pide desde el QR de su mesa<br>y la cocina se entera al momento.
 
-Práctica en pareja de **DAW M0617 – Vibe Coding I**
+![Laravel 13](https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![MySQL 8](https://img.shields.io/badge/MySQL-8-4479A1?style=for-the-badge&logo=mysql&logoColor=white)<br>
+![Tailwind CSS 3](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Alpine.js 3](https://img.shields.io/badge/Alpine.js-3-8BC0D0?style=for-the-badge&logo=alpinedotjs&logoColor=black)
+![Stripe en modo test](https://img.shields.io/badge/Stripe-modo_test-635BFF?style=for-the-badge&logo=stripe&logoColor=white)
+
+[Qué es](#que-es) · [Capturas](#capturas) · [Funcionalidades](#funcionalidades) · [Decisiones](#decisiones) · [Instalación](#instalacion) · [Estado](#estado) · [Documentación](#documentacion)
+
+<img src="docs/capturas/flujo-comanda.gif" width="850" alt="Animación en cinco pasos: el camarero envía una comanda, cocina la prepara y el camarero recibe el aviso de plato listo">
+
+<sub>Una comanda de principio a fin: el móvil del camarero y la tablet de cocina, con datos inventados.</sub>
 
 </div>
 
 ---
 
+<a id="que-es"></a>
+
 ## 🍽️ Qué es MesaYa
 
-En muchos bares el camarero apunta en papel, camina hasta la cocina y, al final, calcula a mano quién paga qué. Se pierden viajes, se olvidan platos y los alérgenos no siempre se ven.
+Un SaaS que lleva el recorrido de una comanda a pantallas. El cliente no instala nada ni se registra, y **cada restaurante solo ve sus propios datos**.
 
-MesaYa es un SaaS que lleva todo ese recorrido a pantallas: el cliente no instala nada ni se registra, y **cada restaurante solo ve sus propios datos**.
+| En muchos bares... | Con MesaYa |
+|---|---|
+| El camarero apunta en papel y camina hasta la cocina | La comanda llega a la pantalla de cocina |
+| El cliente espera la carta y a que le tomen nota | Escanea el QR de su mesa y pide |
+| Nadie ve de un vistazo qué está listo | Tablero por estados y aviso al camarero |
+| Pagar por separado se calcula a mano | La cuenta se divide sola, al céntimo |
+| Los alérgenos no siempre se ven | Cada plato muestra cuáles contiene |
 
-**El recorrido de una mesa:**
+<p align="right"><a href="#inicio">Volver arriba ↑</a></p>
+
+<a id="capturas"></a>
+
+## 📸 Capturas
+
+### Cliente, sin registro
+
+| <img src="docs/capturas/cliente-carta.png" width="250" alt="Carta del restaurante en el móvil del cliente"> | <img src="docs/capturas/cliente-pedido.png" width="250" alt="Pedido del cliente antes de pagar"> | <img src="docs/capturas/cliente-cuenta.png" width="250" alt="División de la cuenta entre tres personas"> |
+|:---:|:---:|:---:|
+| Carta por QR | Mi pedido | Dividir la cuenta |
+
+### Camarero, en el móvil
+
+<div align="center">
+
+| <img src="docs/capturas/camarero-mesas.png" width="250" alt="Mesas ocupadas y libres en el móvil"> | <img src="docs/capturas/camarero-comanda.png" width="250" alt="Nueva comanda con platos y notas"> |
+|:---:|:---:|
+| Mesas | Nueva comanda |
+
+</div>
+
+### Cocina, en una tablet
+
+![Tablero de cocina con pedidos pendientes, preparando y listos](docs/capturas/cocina-tablero.png)
+
+### Administración
+
+| ![Carta con precios, alérgenos y disponibilidad](docs/capturas/admin-carta.png) | ![Ventas del día y gráfico de ventas por día](docs/capturas/admin-estadisticas.png) |
+|:---:|:---:|
+| Carta | Estadísticas |
+
+<details>
+<summary><b>Ver más: acceso, mesas con QR y dispositivos</b></summary>
+
+<br>
+
+| ![Cuadrícula de mesas con su código QR](docs/capturas/admin-mesas-qr.png) | ![Lista de dispositivos emparejados](docs/capturas/admin-dispositivos.png) |
+|:---:|:---:|
+| Mesas y QR | Dispositivos del bar |
+| ![Pantalla de acceso con correo y contraseña](docs/capturas/login.png) | |
+| Acceso del personal | |
+
+</details>
+
+<p align="right"><a href="#inicio">Volver arriba ↑</a></p>
+
+<a id="recorrido"></a>
+
+## 🔁 El recorrido de una mesa
 
 1. El cliente escanea el **QR de su mesa** y ve la carta con precios y alérgenos.
 2. **Pide**: desde su móvil (pagando con tarjeta al momento) o al camarero.
@@ -32,8 +97,6 @@ MesaYa es un SaaS que lleva todo ese recorrido a pantallas: el cliente no instal
 5. Lo que quede por pagar se **divide**, a partes iguales o por platos.
 6. Cada persona paga **con tarjeta o en efectivo**.
 7. Cuando todo está pagado, se **cierra la mesa**.
-
-## 🔁 El flujo
 
 ```mermaid
 flowchart TD
@@ -55,7 +118,12 @@ flowchart TD
     RESTA -->|No| CERRAR
 ```
 
+> [!IMPORTANT]
 > Un pedido hecho desde el QR **no llega a cocina hasta que Stripe confirma el pago**. El QR es una dirección fija y, sin esta regla, cualquiera con una foto podría llenar la cocina de pedidos falsos.
+
+<p align="right"><a href="#inicio">Volver arriba ↑</a></p>
+
+<a id="funcionalidades"></a>
 
 ## 👥 Funcionalidades por rol
 
@@ -111,37 +179,9 @@ flowchart TD
 
 </details>
 
-## 📸 Capturas
+<p align="right"><a href="#inicio">Volver arriba ↑</a></p>
 
-Datos inventados, en local.
-
-### Admin
-
-| ![Pantalla de acceso con correo y contraseña](docs/capturas/login.png) | ![Carta con precios, alérgenos y disponibilidad](docs/capturas/admin-carta.png) |
-|:---:|:---:|
-| Acceso del personal | Carta |
-| ![Cuadrícula de mesas con su código QR](docs/capturas/admin-mesas-qr.png) | ![Lista de dispositivos emparejados](docs/capturas/admin-dispositivos.png) |
-| Mesas y QR | Dispositivos del bar |
-| ![Ventas del día y gráfico de ventas por día](docs/capturas/admin-estadisticas.png) | |
-| Estadísticas | |
-
-### Cocina
-
-![Tablero de cocina con pedidos pendientes, preparando y listos](docs/capturas/cocina-tablero.png)
-
-<p align="center">Tablero de pedidos en una tablet</p>
-
-### Camarero
-
-| <img src="docs/capturas/camarero-mesas.png" width="270" alt="Mesas ocupadas y libres en el móvil"> | <img src="docs/capturas/camarero-comanda.png" width="270" alt="Nueva comanda con platos y notas"> |
-|:---:|:---:|
-| Mesas | Nueva comanda |
-
-### Cliente
-
-| <img src="docs/capturas/cliente-carta.png" width="250" alt="Carta del restaurante en el móvil del cliente"> | <img src="docs/capturas/cliente-pedido.png" width="250" alt="Pedido del cliente antes de pagar"> | <img src="docs/capturas/cliente-cuenta.png" width="250" alt="División de la cuenta entre tres personas"> |
-|:---:|:---:|:---:|
-| Carta por QR | Mi pedido | Dividir la cuenta |
+<a id="decisiones"></a>
 
 ## 🧱 Stack y decisiones técnicas
 
@@ -163,6 +203,19 @@ Datos inventados, en local.
 | **Diseño «Comanda impresa»** | Tinta sobre papel y un solo color de acento, para que cada pantalla tenga una jerarquía clara |
 
 Más detalle en el [diseño técnico](docs/03-disseny.md) y en el [sistema de diseño](docs/design/DesignFrontend/DESIGN.md).
+
+### Problemas que tuvimos que resolver
+
+| Problema | Solución |
+|---|---|
+| El QR es una dirección fija: con una foto se podían hacer pedidos falsos | El pedido del QR se paga antes de llegar a cocina |
+| 23,00 € entre 3 no da un número exacto | División entera y el céntimo que sobra a la primera parte |
+| Reactivar una suscripción impagada creaba una segunda en Stripe | Se reactiva desde el portal de cliente de Stripe |
+| Error 500 en local con PHP 8.5, GD y OPcache a la vez | OPcache desactivado en local |
+
+<p align="right"><a href="#inicio">Volver arriba ↑</a></p>
+
+<a id="datos"></a>
 
 ## 🗄️ Modelo de datos
 
@@ -286,6 +339,10 @@ erDiagram
 - Parte de la cuenta: `pendiente` → `pagado` (tarjeta), o `pendiente` → `pendiente_efectivo` → `pagado` (efectivo).
 - Mesa: `libre` ↔ `ocupada`.
 
+<p align="right"><a href="#inicio">Volver arriba ↑</a></p>
+
+<a id="instalacion"></a>
+
 ## ⚙️ Instalación rápida en local
 
 **Requisitos**
@@ -339,6 +396,10 @@ La aplicación queda en `http://localhost:8000`. Los datos de ejemplo son invent
 
 La guía completa, con Stripe, el webhook y los problemas frecuentes, está en [`docs/04-installacio.md`](docs/04-installacio.md).
 
+<p align="right"><a href="#inicio">Volver arriba ↑</a></p>
+
+<a id="tests"></a>
+
 ## ✅ Tests
 
 ```bash
@@ -360,6 +421,10 @@ Se ejecutan contra la base de datos `proyectoIA_test`, así que no tocan tus dat
 
 En [`docs/06-proves.md`](docs/06-proves.md) está en qué archivo vive cada uno.
 
+<p align="right"><a href="#inicio">Volver arriba ↑</a></p>
+
+<a id="estado"></a>
+
 ## 🚦 Estado del proyecto
 
 A 30/11/2026. Presentación con demo en vivo la semana del 7/12/2026.
@@ -367,22 +432,27 @@ A 30/11/2026. Presentación con demo en vivo la semana del 7/12/2026.
 | Versión | Qué incluye | Estado |
 |---|---|---|
 | **v0.1** (MVP) | Login y roles, multi-restaurante, carta y alérgenos, mesas y QR, comandas, cocina y avisos | ✅ Publicada (etiqueta `v0.1`) |
-| **v1.0** | Carta por QR, autopedido, dividir la cuenta, tarjeta y efectivo, cierre de mesa y estadísticas | 🟡 Funciones en `main`, versión sin cerrar |
+| **v1.0** | Carta por QR, autopedido, dividir la cuenta, tarjeta y efectivo, cierre de mesa, estadísticas y la parte SaaS | 🟡 Funciones en `main` y [CHANGELOG](CHANGELOG.md) escrito; falta la etiqueta |
 
-<details>
-<summary><b>Qué falta para cerrar la v1.0</b></summary>
+**Pendiente**
 
-<br>
-
-- [ ] Despliegue en Railway con MySQL
 - [ ] Manual de usuario (`docs/05-manual-usuari.md`)
 - [ ] Revisión de seguridad
-- [ ] Entrada v1.0 en el CHANGELOG y etiqueta `v1.0`
+- [ ] Etiqueta `v1.0`
 - [ ] Ensayo de la demo
 
-</details>
+**Limitaciones conocidas**
 
-**Extras sin empezar:** reservas, reserva con plato, plano de mesas, ticket en PDF y modo oscuro de cocina.
+- **No está desplegada:** la demo se hace en local. El despliegue queda aparcado ([qué haría falta](docs/04-installacio.md)).
+- **Solo pagos de prueba:** Stripe funciona siempre en modo test.
+- **Sin WebSockets:** las pantallas se actualizan cada 5 segundos.
+- **Prueba gratuita:** es una por restaurante, pero no impide repetirla con otro correo y otro restaurante.
+
+**Ideas para más adelante:** Stripe Connect para los cobros de cada local, reservas, reserva con plato, plano de mesas, ticket en PDF y modo oscuro de cocina.
+
+<p align="right"><a href="#inicio">Volver arriba ↑</a></p>
+
+<a id="documentacion"></a>
 
 ## 📁 Estructura y documentación
 
@@ -415,8 +485,14 @@ docs/                documentación
 | [Sistema de diseño](docs/design/DesignFrontend/DESIGN.md) | Colores, tipografía y componentes |
 | [CHANGELOG](CHANGELOG.md) | Cambios por versión |
 
+<p align="right"><a href="#inicio">Volver arriba ↑</a></p>
+
+<a id="equipo"></a>
+
 ## 🤝 Equipo
 
 **Gabriel** e **Iván** · DAW M0617 – Vibe Coding I
 
 El proyecto se ha desarrollado con ayuda de **Claude Code**. Cada uso queda apuntado en el [registro de IA](docs/registre-ia.md), y no entra en `main` ningún código que alguno de los dos no sepa explicar. Cada funcionalidad va en su rama y llega a `main` mediante una pull request.
+
+<p align="right"><a href="#inicio">Volver arriba ↑</a></p>
