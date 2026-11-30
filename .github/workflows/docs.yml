@@ -1,0 +1,61 @@
+# Publica la documentación técnica en GitHub Pages.
+name: Documentación
+
+on:
+  # Al fusionar en main (solo si cambia algo de la documentación)...
+  push:
+    branches: [main]
+    paths:
+      - 'docs/arquitectura/**'
+      - 'mkdocs.yml'
+      - 'requirements-docs.txt'
+      - '.github/workflows/docs.yml'
+  # ...en cada PR que la toque, para ver si compila (no publica)...
+  pull_request:
+    paths:
+      - 'docs/arquitectura/**'
+      - 'mkdocs.yml'
+      - 'requirements-docs.txt'
+      - '.github/workflows/docs.yml'
+  # ...y a mano desde la pestaña Actions.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-docs.txt
+      - run: pip install -r requirements-docs.txt
+      # --strict: un enlace roto o un aviso hacen fallar la compilación.
+      - run: mkdocs build --strict
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  publicar:
+    # Solo desde main, nunca desde una PR u otra rama.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: construir
+    runs-on: ubuntu-latest
+    # Permisos mínimos para publicar en Pages, solo en este trabajo.
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v5

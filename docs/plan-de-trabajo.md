@@ -102,6 +102,7 @@ Salen de revisar todo lo hecho con la aplicación en marcha. No estaban en el pl
 | `docs/06-proves.md` (los 6 golden tests y cómo ejecutarlos) | Iván | ✅ [#20](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/20); al día en R7 (381 tests) |
 | Revisión de seguridad (secretos, aislamiento entre restaurantes, roles) | Iván | 🟡 `feature/revision-seguridad`: resultado en `06-proves.md`, apartado 5 |
 | `CHANGELOG.md` v1.0 y etiqueta `v1.0` | Iván | 🟡 Entrada con fecha en `feature/revision-seguridad`; la etiqueta, al fusionar todo |
+| Documentación técnica en `docs/arquitectura/` (MkDocs), `feature/documentacion-arquitectura` | Gabriel | 🟡 Hechas la configuración, la Action y las páginas 1 a 3. Faltan las páginas 4 a 14, el enlace en el README y, en GitHub, activar Pages (*Settings → Pages → Source: GitHub Actions*) |
 | Ensayo de la demo (flujo de la mesa 5) | | ⬜ |
 
 ### Reparto propuesto
@@ -422,6 +423,7 @@ La rama 5 necesita la 3 y la 4. Mientras tanto, la persona B puede cerrar la 1 c
 | Stripe | `stripe/stripe-php` | **`stripe/stripe-php` ^23** (23/11/2026), con Stripe Checkout en modo test y sin webhooks: el pago se confirma consultando la sesión al volver a la URL de éxito. Motivos: es el SDK oficial, evita escribir a mano las llamadas HTTP y la página de la tarjeta la pone Stripe (los datos de la tarjeta no pasan por nuestro servidor). Todo el uso está en `App\Servicios\PasarelaStripe`, que en los tests se simula. **Rama 24:** también la suscripción mensual de los restaurantes (`mode: subscription`) y el portal de cliente, con el mismo paquete y sin Cashier. Para lo que pasa después del alta (impagos, cancelaciones), **un webhook** con firma (rama 24b). |
 | Gráficos | Chart.js por npm (ya está en el stack) | **`chart.js` ^4** por npm (23/11/2026), empaquetado con Vite y sin CDN, en una entrada aparte (`resources/js/estadisticas.js`) que solo carga la pantalla de estadísticas. Se registran solo las piezas que se usan (barras y circular). Además, la zona horaria de la app pasa a `Europe/Madrid` (`APP_TIMEZONE`), para que las ventas «de hoy» y por día cuenten los días como en el restaurante. |
 | Fuentes e iconos | Google Fonts **o** archivos servidos en local | **En local** (16/11/2026), con los paquetes npm `@fontsource-variable/inter` y `@material-symbols/font-400`. Motivos: la demo no depende del wifi y la carta pública no envía la IP del cliente a Google. Vite las empaqueta en `npm run build`. |
+| Documentación técnica | Markdown publicado en GitHub Pages con MkDocs Material | **MkDocs Material** (30/11/2026): páginas en `docs/arquitectura/`, que se leen también en GitHub, y publicación con GitHub Actions al fusionar en `main`. Con `mkdocs-callouts` para que los avisos de GitHub (`> [!NOTE]`) salgan como recuadros. Versiones fijadas en `requirements-docs.txt`; no forman parte de la aplicación. Ojo: Material deja de tener soporte el 5/05/2027 (su sucesor es Zensical). |
 
 ---
 

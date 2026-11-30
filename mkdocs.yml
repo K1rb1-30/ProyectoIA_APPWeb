@@ -1,0 +1,87 @@
+# Configuración de la web de documentación técnica (MkDocs + Material).
+# Probar en local: ver docs/arquitectura/README.md
+
+site_name: MesaYa · Documentación técnica
+site_description: Arquitectura y decisiones de MesaYa, un SaaS de comandas para bares y restaurantes.
+repo_url: https://github.com/K1rb1-30/ProyectoIA_APPWeb
+repo_name: ProyectoIA_APPWeb
+
+# SOLO se publica esta carpeta. El resto del repositorio (código, otros docs,
+# maquetas, graphify-out...) queda fuera de la web.
+docs_dir: docs/arquitectura
+site_dir: site
+
+# El lápiz de «editar» no se usa: los cambios entran por pull request.
+edit_uri: ""
+
+theme:
+  name: material
+  language: es
+  # Sin Google Fonts: se usan las fuentes del sistema (ver estilos/mesaya.css).
+  font: false
+  palette:
+    # Primera visita: se respeta el modo del sistema operativo.
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Cambiar a modo oscuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Cambiar a modo claro
+  features:
+    - navigation.tabs        # secciones como pestañas arriba
+    - navigation.sections    # y agrupadas en el menú lateral
+    - navigation.top         # botón «volver arriba»
+    - navigation.footer      # página anterior y siguiente
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+
+extra_css:
+  - estilos/mesaya.css
+
+plugins:
+  - search:
+      lang: es
+  # Convierte los avisos de GitHub (> [!NOTE]) en recuadros de Material, para
+  # que cada página se lea bien en GitHub y en la web.
+  - callouts
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+      # Anclas como las de GitHub (con tildes), para que los enlaces entre
+      # páginas funcionen en los dos sitios.
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences:
+      # Los bloques ```mermaid se dibujan como diagramas.
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+# El menú. Cada página se añade aquí cuando se escribe.
+nav:
+  - Inicio: README.md
+  - La aplicación:
+      - Una mesa de principio a fin: 01-recorrido.md
+  - Arquitectura:
+      - Arquitectura general: 02-arquitectura.md
+
+# Un enlace o un ancla rotos hacen fallar la compilación con --strict.
+validation:
+  anchors: warn

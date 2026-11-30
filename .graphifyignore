@@ -9,3 +9,6 @@ node_modules/
 public/build/
 # Maquetas de diseño: no son código de la aplicación
 docs/design/DesignFrontend/
+# Entorno y web generada de la documentación
+.venv-docs/
+site/

@@ -1,0 +1,47 @@
+/*
+ * Colores de la web de documentación. Son los de tailwind.config.js
+ * (sistema «Comanda impresa»): papel, tinta y un solo acento «pimentón».
+ */
+
+:root {
+    --md-text-font: "Segoe UI", system-ui, -apple-system, sans-serif;
+    --md-code-font: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+/* Cabecera y pestañas en tinta; el naranja, solo para enlaces y acentos. */
+[data-md-color-primary="custom"] {
+    --md-primary-fg-color: #1a1a1a;          /* on-surface */
+    --md-primary-fg-color--light: #3d3c39;   /* on-surface-variant */
+    --md-primary-fg-color--dark: #1a1a1a;
+    --md-primary-bg-color: #f5f4f0;          /* surface */
+    --md-primary-bg-color--light: #dad7cf;   /* outline-variant */
+}
+
+[data-md-color-accent="custom"] {
+    --md-accent-fg-color: #c2410c;           /* primary-container */
+}
+
+/* Modo claro: fondo «papel» y enlaces en pimentón. */
+[data-md-color-scheme="default"] {
+    --md-default-bg-color: #f5f4f0;          /* surface */
+    --md-typeset-a-color: #9a3412;           /* primary */
+    --md-code-bg-color: #ffffff;             /* surface-container-lowest */
+}
+
+/* Modo oscuro: un naranja más claro para que el enlace se lea sobre la tinta. */
+[data-md-color-scheme="slate"] {
+    --md-typeset-a-color: #fb923c;
+}
+
+/*
+ * El recuadro «En pocas palabras» se escribe como > [!NOTE] para que GitHub
+ * también lo pinte. El plugin le pondría el título «Note», en inglés: se oculta,
+ * porque el texto ya empieza con «En pocas palabras».
+ */
+.md-typeset .admonition.note {
+    border-color: #c2410c;
+}
+
+.md-typeset .admonition.note > .admonition-title {
+    display: none;
+}
