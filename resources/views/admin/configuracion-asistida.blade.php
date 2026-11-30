@@ -77,8 +77,63 @@
 
             <form method="POST" action="{{ route('admin.configuracion-asistida.contratar') }}" class="mt-space-lg space-y-space-md">
                 @csrf
-                <x-campo-texto nombre="telefono" tipo="tel" etiqueta="Teléfono de contacto"
-                               :value="old('telefono')" autocomplete="tel" placeholder="600 000 000" required />
+                {{-- Teléfono: país (con su prefijo) + número solo con cifras.
+                     Alpine guarda el país elegido para:
+                      - no dejar escribir nada que no sea una cifra (x-on:input
+                        borra el resto, también si se pega «611 22 33 33») y
+                        después cortar a las cifras del país. No se usa
+                        maxlength: cortaría lo pegado ANTES de quitar los
+                        espacios y se perderían cifras;
+                      - poner un ejemplo con esa longitud (placeholder).
+                     La comprobación de verdad la hace el servidor (controlador). --}}
+                @php
+                    $erroresTelefono = array_merge($errors->get('pais'), $errors->get('telefono'));
+                @endphp
+                <div x-data="{ pais: @js(old('pais', 'ES')), paises: @js($paises) }">
+                    <label for="telefono" class="block mb-1.5 text-label-md text-on-surface">Teléfono de contacto</label>
+                    <div class="flex gap-2">
+                        {{-- Cerrado, el país se ve corto («ES +34»); abierto, la lista
+                             trae el nombre de cada país. El <select> de verdad está
+                             encima, transparente (opacity-0): se toca, se enfoca y se
+                             envía como uno normal. El recuadro de debajo solo pinta
+                             el país elegido (x-text) y el borde naranja al enfocar
+                             (focus-within). --}}
+                        <div @class([
+                                'relative shrink-0 w-[7.5rem] min-h-[48px] flex items-center justify-between pl-3.5 pr-2.5 rounded border-[1.5px] bg-surface-container-lowest text-on-surface focus-within:border-primary-container focus-within:ring-1 focus-within:ring-primary-container',
+                                'border-error' => $erroresTelefono,
+                                'border-secondary-fixed-dim' => ! $erroresTelefono,
+                            ])>
+                            <span class="font-mono text-body-lg" aria-hidden="true" x-text="pais + ' ' + paises[pais].prefijo">ES +34</span>
+                            <x-icono nombre="expand_more" class="text-xl text-secondary" />
+                            <label for="pais" class="sr-only">País del teléfono</label>
+                            <select id="pais" name="pais" x-model="pais" autocomplete="tel-country-code"
+                                    class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                                @foreach ($paises as $codigo => $datosPais)
+                                    <option value="{{ $codigo }}" @selected(old('pais', 'ES') === $codigo)>{{ $datosPais['nombre'] }} ({{ $datosPais['prefijo'] }})</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <input id="telefono" name="telefono" type="tel" inputmode="numeric" autocomplete="tel-national" required
+                               value="{{ old('telefono') }}"
+                               x-on:input="$el.value = $el.value.replace(/\D/g, '').slice(0, paises[pais].max)"
+                               x-bind:placeholder="'612345678901'.slice(0, paises[pais].min)"
+                               @class([
+                                   'block w-full min-w-0 min-h-[48px] py-3 px-4 rounded border-[1.5px] bg-surface-container-lowest text-on-surface font-mono text-body-lg placeholder:text-secondary/70 focus:border-primary-container focus:ring-1 focus:ring-primary-container',
+                                   'border-error' => $erroresTelefono,
+                                   'border-secondary-fixed-dim' => ! $erroresTelefono,
+                               ]) />
+                    </div>
+                    <p class="mt-1.5 text-body-md text-secondary">
+                        Solo cifras, sin el prefijo: <span class="font-mono" x-text="paises[pais].prefijo + ' · ' + (paises[pais].min === paises[pais].max ? paises[pais].min : paises[pais].min + ' a ' + paises[pais].max) + ' cifras'">+34 · 9 cifras</span>
+                    </p>
+                    @if ($erroresTelefono)
+                        <ul class="mt-1.5 space-y-1 text-body-md text-error">
+                            @foreach ($erroresTelefono as $mensaje)
+                                <li>{{ $mensaje }}</li>
+                            @endforeach
+                        </ul>
+                    @endif
+                </div>
                 <x-campo-texto nombre="horario_preferido" etiqueta="¿Cuándo te va bien la primera reunión?"
                                :value="old('horario_preferido')" placeholder="Por ejemplo: mañanas de 10 a 12" maxlength="100" required />
                 <div class="pt-space-sm">
