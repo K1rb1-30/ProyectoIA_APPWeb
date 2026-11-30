@@ -470,3 +470,11 @@ Se rellena en cada sesión de trabajo, no al final. Mínimo 15 entradas.
 - **Prompt:** "vamos a tener que ir acabando, pasame un resumen con lo que habria que ir dejando nikelado pa entregarlo"; tras el resumen, "Sí, empieza" y "Sí, abre la PR"
 - **Resultado:** Solo documentación. `06-proves`: 381 tests, filas de las ramas 24 a 29 (78 tests), aislamiento en dispositivos, suscripción, Stripe del restaurante y configuración asistida, y recorrido manual con dispositivos, pagar al pedir y alta de un restaurante. `02-requisits`: RF1 aclara que lo único público es el alta de restaurantes, RF18, RF36 y RF37 a ✅ y nuevos RF38 a RF43 (ramas 24 a 29); RNF4 y RNF5 ampliados. `03-disseny`: columnas de las ramas 26 a 28, tabla `solicitudes_configuracion`, estado `prueba` y rutas nuevas. `04-installacio`: variables nuevas, claves de Stripe de cada restaurante, quinto restaurante de prueba, reiniciar `composer run dev` tras `npm install` y despliegue aparcado. `CHANGELOG.md`: entrada v1.0 sin fecha. Plan: lo fusionado a ✅, P4 aparcada y tabla con las PR #40 a #45. Primero se abrió la PR #55, pero chocaba con la #54 (README), que entró a la vez; se rehízo en `feature/documentacion-entrega-v2` desde el `main` nuevo, sin `merge` ni `--force`, y sin credenciales de desarrollo en los documentos (decisión de la #54: el repositorio es público) · ¿funcionó?: PENDIENTE DE REVISAR
 - **Enlace:** PENDIENTE
+
+### Entrada 59
+- **Fecha y autor:** 30/11/2026 – Iván
+- **Herramienta:** Claude Code
+- **Objetivo:** Escribir el manual de usuario (`docs/05-manual-usuari.md`) con capturas
+- **Prompt:** "haz estas ultimas cosas que quedan" (manual, revisión de seguridad y etiqueta v1.0)
+- **Resultado:** Rama `feature/manual-usuario`. Manual por roles: alta del restaurante (prueba gratuita), administración (panel, carta y alérgenos, mesas y QR, personal, dispositivos, estadísticas, integraciones de Stripe y suscripción), camarero (entrar con PIN, comandas, avisos, cobrar y cerrar mesa), cocina, cliente (pedir y pagar al pedir, dividir y pagar la cuenta) y desarrolladores. Usa las 11 capturas de `docs/capturas/` (PR #54) y los textos reales de los botones, comprobados en las vistas. Sin cuentas ni contraseñas, porque el repositorio es público. No cambia código · ¿funcionó?: PENDIENTE DE REVISAR
+- **Enlace:** PENDIENTE
