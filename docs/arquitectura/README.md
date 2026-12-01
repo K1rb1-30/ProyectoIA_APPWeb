@@ -46,10 +46,10 @@ Las páginas se están escribiendo por tandas. Las que aún no tienen enlace est
 | 1 | Portada (esta página) | Qué es y para quién |
 | 2 | [Una mesa de principio a fin](01-recorrido.md) | ¿Qué pasa desde que se escanea el QR hasta que se cierra la mesa? |
 | 3 | [Arquitectura general](02-arquitectura.md) | ¿Qué piezas hay y cómo se hablan? |
-| 4 | Multi-restaurante | ¿Cómo se evita que un restaurante vea a otro? |
-| 5 | Accesos y seguridad | ¿Quién puede entrar en cada sitio y qué se protege? |
-| 6 | Modelo de datos | ¿Qué se guarda y en qué tablas? |
-| 7 | Reglas de negocio | ¿Cómo funcionan los pedidos, la cuenta y los pagos? |
+| 4 | [Multi-restaurante](04-multi-restaurante.md) | ¿Cómo se evita que un restaurante vea a otro? |
+| 5 | [Accesos y seguridad](05-accesos-seguridad.md) | ¿Quién puede entrar en cada sitio y qué se protege? |
+| 6 | [Modelo de datos](06-modelo-datos.md) | ¿Qué se guarda y en qué tablas? |
+| 7 | [Reglas de negocio](07-reglas-negocio.md) | ¿Cómo funcionan los pedidos, la cuenta y los pagos? |
 | 8 | Tiempo real | ¿Cómo se actualizan las pantallas solas? |
 | 9 | Frontend y diseño | ¿Cómo están hechas las pantallas? |
 | 10 | Tests | ¿Qué se comprueba automáticamente? |
