@@ -7,6 +7,9 @@ Práctica de clase **DAW M0617 – Vibe Coding I**, hecha por parejas. **Present
 - El cliente escanea el QR de su mesa, ve la carta y pide.
 - La cocina recibe el pedido al momento.
 - La cuenta se divide por persona y se paga con tarjeta (Stripe test) o en efectivo.
+- Cada restaurante se da de alta solo en `/registro` y paga una suscripción mensual (con prueba gratuita).
+
+**Estado (01/12/2026):** el MVP (v0.1) y la v1.0 están terminados y en `main`, con 383 tests en verde. La v1.0 ya está en `CHANGELOG.md`; falta crear la etiqueta `v1.0`. Lo que queda es preparar la demo y los arreglos que salgan. Las funcionalidades añadidas después de la propuesta están en la sección «Funcionalidades».
 
 La propuesta completa está en `docs/01-proposta.md`, los requisitos en `docs/02-requisits.md` y el diseño en `docs/03-disseny.md`. **Léelos antes de implementar una funcionalidad.**
 
@@ -41,16 +44,27 @@ Configura `APP_LOCALE=es` y `APP_FAKER_LOCALE=es_ES` en `.env.example`. Para tra
 - **Nunca escribas claves ni contraseñas en el código**: siempre `env()` en `config/*.php` y `config()` en el resto.
 - **Stripe siempre en modo test.** Tarjeta de prueba `4242 4242 4242 4242`. Nunca claves `sk_live_` ni `pk_live_`.
 - **No uses datos personales reales** en seeders ni en ejemplos. Usa Faker (en `es_ES`) o nombres inventados.
+- **El repositorio es público:** no escribas en la documentación (README, `docs/`) las cuentas, contraseñas ni PIN de desarrollo. Solo están en los seeders.
+- Las claves de Stripe que pega cada restaurante en «Integraciones» se guardan **cifradas** (cast `encrypted`) y nunca se vuelven a enseñar. PIN, contraseñas y códigos de dispositivo, solo como hash.
+- Si tocas dependencias, pasa `composer audit` y `npm audit --omit=dev` (en la revisión de seguridad del 30/11 salieron avisos de Symfony).
 - Antes de cada commit, comprueba que no se cuela ningún secreto en el diff.
 
 ## Stack
 - **Backend:** Laravel 13 + Breeze (autenticación)
 - **Frontend:** Blade + Tailwind CSS + Alpine.js
 - **BD:** **MySQL siempre**, tanto en local como en producción. Nada de SQLite.
-- **Pagos:** Stripe Checkout en modo test
+- **Pagos:** Stripe Checkout en modo test (`stripe/stripe-php`, sin Cashier). **Todo** lo que habla con Stripe está en `App\Servicios\PasarelaStripe`, que en los tests se simula. Hay dos cuentas:
+  - **la de cada restaurante** (sus claves en «Integraciones»): cobros a sus clientes (cuenta de la mesa y pagar al pedir). Sin claves, el restaurante solo cobra en efectivo;
+  - **la de la plataforma** (`STRIPE_KEY` / `STRIPE_SECRET` del `.env`): suscripción mensual, portal de cliente y configuración asistida.
+
+  El pago se confirma consultando la sesión al volver de Stripe. Para la suscripción hay además un **webhook firmado** (`/stripe/webhook`, `STRIPE_WEBHOOK_SECRET`).
 - **Tiempo real:** polling con JS cada ~5 s (sin WebSockets salvo que lo pidamos)
 - **QR:** `simplesoftwareio/simple-qrcode`
-- **Despliegue:** Railway o Laravel Cloud
+- **Gráficos:** `chart.js` por npm (solo en Estadísticas)
+- **Despliegue:** aparcado; la demo se hace en local. Qué haría falta, en `docs/04-installacio.md`.
+
+### Variables de entorno propias
+Están en `.env.example` (con valores de ejemplo) y explicadas en `docs/04-installacio.md`: `STRIPE_KEY`, `STRIPE_SECRET`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_SUSCRIPCION_PRECIO_CENTIMOS`, `STRIPE_SUSCRIPCION_DIAS_PRUEBA`, `CONFIGURACION_ASISTIDA_PRECIO_CENTIMOS` y `CORREO_EQUIPO`. Los precios y los días se leen siempre con `config()`, nunca escritos a mano en el código ni en las vistas.
 
 ### MySQL
 - Base de datos de desarrollo: `proyectoIA`. Base de datos de tests: `proyectoIA_test`. (El nombre de la app aún no es definitivo; las bases de datos no se renombran con él.)
@@ -69,36 +83,43 @@ En Windows el archivo suele ser `C:\php\php.ini` (compruébalo con `php --ini`).
 ## Roles
 | Rol (`users.rol`) | Login | Puede |
 |---|---|---|
-| `admin` | Correo y contraseña | Carta, alérgenos, mesas y QR, personal, dispositivos, estadísticas |
+| `admin` | Correo y contraseña | Carta, alérgenos, mesas y QR, personal, dispositivos, estadísticas, integraciones (Stripe), suscripción y configuración asistida |
 | `camarero` | Nombre + PIN de 4 cifras en un dispositivo emparejado (sin correo) | Comandas, avisos de plato listo, cobrar en efectivo, cerrar mesa |
 | Cocina *(no es una cuenta)* | Tablet emparejada en «Dispositivos» | Ver pedidos y cambiar su estado |
 | Cliente | No | Carta por QR, pedir, dividir la cuenta, pagar |
 
 **Desarrolladores:** las cuentas del equipo y del profesor son `admin` con `puede_cambiar_restaurante`. Pueden cambiar de restaurante y entrar en todas las pantallas con «Ver como». El admin de un restaurante, no.
 
-Protege las rutas con un middleware por rol (`ComprobarRol`). Las rutas de cocina y camarero llevan también `dispositivo` (`IdentificarDispositivo`).
+Protege las rutas con un middleware por rol (`ComprobarRol`). Las rutas de cocina y camarero llevan también `dispositivo` (`IdentificarDispositivo`), y las de admin, camarero, cocina y QR, `suscripcion` (`ComprobarSuscripcion`).
+
+- La tablet de cocina no es un usuario: es un `Dispositivo` que entra con el guard `dispositivo` y cuyo rol es `cocina` (por eso las rutas de cocina siguen siendo `rol:cocina`). El valor `cocina` de `users.rol` ya no lo usa nadie, pero se ha decidido **no quitarlo**.
+- Un camarero solo sigue dentro desde el dispositivo de camarero con el que entró. En los tests, `actingAs()` con un camarero ya le empareja un dispositivo (`tests/TestCase.php`).
+- Las cuentas de desarrollador (`User::esDesarrollador()`) pasan todos los roles y la suscripción, y no salen en «Personal».
 
 ## Multi-restaurante (muy importante)
 - Todas las tablas de negocio llevan `restaurante_id`.
 - Usa **global scopes** o filtra siempre por el restaurante del usuario logueado.
 - **El restaurante A nunca puede ver ni tocar datos del restaurante B.** Hay un test que lo comprueba.
+- `User` y `Dispositivo` no usan el trait: se filtran a mano (`where` y `Route::bind`).
+- En las pantallas públicas (QR) no hay usuario: se quita el filtro y se filtra a mano por el restaurante de la mesa de la URL. Las partes de la cuenta se buscan siempre con `ParteCuenta::deLaMesa()`.
 
 ## Base de datos
 | Tabla | Modelo | Columnas clave |
 |---|---|---|
-| `restaurantes` | `Restaurante` | nombre, slug |
-| `users` *(de Laravel)* | `User` | + `rol`, `restaurante_id`, `pin` (email y password opcionales: los camareros no tienen) |
+| `restaurantes` | `Restaurante` | nombre, slug · suscripción: stripe_cliente_id, stripe_suscripcion_id, suscripcion_estado, suscripcion_fin_en, prueba_empezada_en · Stripe propio: stripe_cobros_clave_publicable, stripe_cobros_clave_secreta (cifrada), stripe_cobros_final_clave, stripe_cobros_comprobada_en. Ninguna de estas está en `Fillable` |
+| `users` *(de Laravel)* | `User` | + `rol`, `restaurante_id`, `pin`, `puede_cambiar_restaurante`, `primeros_pasos_vistos_en` (email y password opcionales: los camareros no tienen) |
 | `mesas` | `Mesa` | restaurante_id, numero, estado (`libre` / `ocupada`) |
 | `categorias` | `Categoria` | restaurante_id, nombre, orden |
 | `platos` | `Plato` | restaurante_id, categoria_id, nombre, descripcion, precio_centimos, foto, disponible |
 | `alergenos` | `Alergeno` | nombre, icono |
 | `alergeno_plato` | *(pivote)* | alergeno_id, plato_id |
-| `pedidos` | `Pedido` | restaurante_id, mesa_id, user_id (nullable si pide el cliente), estado |
+| `pedidos` | `Pedido` | restaurante_id, mesa_id, user_id (nullable si pide el cliente), cuenta_id, estado |
 | `lineas_pedido` | `LineaPedido` | pedido_id, plato_id, cantidad, precio_centimos, notas |
 | `cuentas` | `Cuenta` | restaurante_id, mesa_id, total_centimos, estado |
-| `partes_cuenta` | `ParteCuenta` | cuenta_id, persona, importe_centimos, metodo (`tarjeta` / `efectivo`), estado |
+| `partes_cuenta` | `ParteCuenta` | cuenta_id, pedido_id (si se pagó al pedir), persona (nullable: lo pagado al pedir no cuenta como persona), importe_centimos, metodo (`tarjeta` / `efectivo`), estado |
 | `pagos` | `Pago` | parte_cuenta_id, user_id (quién cobró), importe_centimos, metodo, referencia_stripe |
 | `dispositivos` | `Dispositivo` | restaurante_id, tipo (`cocina` / `camarero`), nombre, codigo_hash, codigo_caduca_en, token_hash, emparejado_en, ultimo_uso_en |
+| `solicitudes_configuracion` | `SolicitudConfiguracion` | restaurante_id (única), estado (`solicitada` → `en_curso` → `entregada`), telefono (con prefijo: `+34 611222333`), horario_preferido, importe_centimos, referencia_stripe, pagada_en |
 | *(extra)* `reservas` | `Reserva` | restaurante_id, mesa_id, fecha, hora, personas |
 
 Reglas:
@@ -108,6 +129,8 @@ Reglas:
 - Estados de pedido: `pendiente` → `preparando` → `listo` (→ `servido`). **No se puede saltar de `pendiente` a `listo`.**
 - Estados de una parte de la cuenta: `pendiente` → `pendiente_efectivo` → `pagado` (en efectivo) o `pendiente` → `pagado` (con tarjeta).
 - Una mesa solo se cierra cuando todas sus partes están pagadas.
+- El pedido que hace el cliente desde el QR **se paga con tarjeta al hacerlo**: no llega a cocina hasta que Stripe confirma el pago, y en la cuenta sale como una parte ya pagada.
+- Estados de la suscripción: `pendiente` → `prueba` → `activa` → `impagada` / `cancelada`. Solo `prueba` y `activa` dejan usar la aplicación.
 - Los 14 alérgenos legales van en un seeder (`AlergenosSeeder`).
 - URL fija del QR: `/r/{slug}/mesa/{numero}`.
 
@@ -121,14 +144,22 @@ La web sigue el sistema de diseño **«Comanda impresa»** (rediseño de noviemb
 - Si una pantalla es nueva, sigue el estilo de la vista rediseñada más parecida y avisa.
 
 ## Funcionalidades y prioridad
-🟢 **MVP (v0.1):** login y roles, multi-restaurante, carta (CRUD + foto + disponibilidad), alérgenos, mesas y QR en PDF, comanda del camarero, pantalla de cocina, aviso de plato listo.
-🔵 **v1.0:** carta pública por QR, autopedido, dividir la cuenta, pago con Stripe, pago en efectivo, cerrar mesa, estadísticas (Chart.js).
-🟣 **Extras (solo si lo pedimos):** reservas, reserva con plato, plano de mesas, ticket PDF, modo oscuro de cocina.
+🟢 **MVP (v0.1) ✅:** login y roles, multi-restaurante, carta (CRUD + foto + disponibilidad), alérgenos, mesas y QR en PDF, comanda del camarero, pantalla de cocina, aviso de plato listo.
+🔵 **v1.0 ✅:** carta pública por QR, autopedido, dividir la cuenta, pago con Stripe, pago en efectivo, cerrar mesa, estadísticas (Chart.js).
+🟠 **Añadido después de la propuesta ✅** (está en `docs/02-requisits.md`, RF30 a RF43):
+- dividir por platos con platos para «Todos» y unidades separadas, y pagar al pedir;
+- panel del admin, gestión del personal, dispositivos emparejados y camareros con PIN;
+- desarrolladores con cambio de restaurante y «Ver como»;
+- alta de restaurantes con suscripción mensual, prueba gratuita y webhook; Stripe de cada restaurante («Integraciones»);
+- guía de primeros pasos y configuración asistida (pago único);
+- página de inicio pública y rediseño «Comanda impresa».
+
+🟣 **Extras (solo si lo pedimos):** reservas, reserva con plato, plano de mesas, ticket PDF, modo oscuro de cocina. Ninguno empezado.
 
 No empieces nada 🟣 por tu cuenta.
 
 ## Tests (golden tests)
-Ejecutar: `php artisan test` (contra la base de datos MySQL `proyectoIA_test`)
+Ejecutar: `php artisan test` (contra la base de datos MySQL `proyectoIA_test`). Ahora hay **383 tests**; dónde está cada golden test, en `docs/06-proves.md`.
 1. Enviar una comanda crea el `pedido` con sus `lineas_pedido` y aparece en cocina.
 2. No se puede pasar de `pendiente` a `listo` sin pasar por `preparando`.
 3. Dividir la cuenta: la suma de las partes es exactamente el total (probar a dividir entre 3).
@@ -137,6 +168,8 @@ Ejecutar: `php artisan test` (contra la base de datos MySQL `proyectoIA_test`)
 6. Aislamiento SaaS: el restaurante A no ve datos del B.
 
 Los tests también van en castellano: `test_no_se_puede_pasar_de_pendiente_a_listo()`. Cuando implementes una de estas partes, escribe o actualiza su test.
+
+En los tests Stripe nunca se llama de verdad: se simula `PasarelaStripe` con `$this->mock()` o `Tests\Fakes\PasarelaStripeFalsa`.
 
 ## Git y GitHub
 - **Nunca hagas commits ni push a `main`.** Una rama por funcionalidad: `feature/<nombre-corto>`.
@@ -160,7 +193,7 @@ Al terminar cada tarea, **añade una entrada al final de `docs/registre-ia.md`**
 Nosotros revisamos la entrada, decidimos si funcionó y ponemos el enlace a la PR.
 
 ## Documentación del repo
-`README.md` · `docs/01-proposta.md` · `docs/02-requisits.md` · `docs/03-disseny.md` · `docs/04-installacio.md` · `docs/05-manual-usuari.md` · `docs/06-proves.md` · `docs/plan-de-trabajo.md` · `docs/registre-ia.md` · `CHANGELOG.md` (v0.1 y v1.0)
+`README.md` · `docs/01-proposta.md` · `docs/02-requisits.md` · `docs/03-disseny.md` · `docs/04-installacio.md` · `docs/05-manual-usuari.md` · `docs/06-proves.md` (tests, pruebas manuales y revisión de seguridad) · `docs/plan-de-trabajo.md` · `docs/registre-ia.md` · `CHANGELOG.md` (v0.1 y v1.0) · capturas en `docs/capturas/`
 
 Si un cambio afecta a la instalación, a la API o al uso, avisa de qué documento hay que actualizar.
 
@@ -181,4 +214,7 @@ composer install && npm install
 php artisan migrate --seed
 composer run dev          # servidor + vite
 php artisan test
+composer audit            # avisos de seguridad de las dependencias
 ```
+
+Después de cada `git pull`: `composer install`, `npm install` y `php artisan migrate`.
