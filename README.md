@@ -407,6 +407,7 @@ docs/                documentación
 | [Propuesta](docs/01-proposta.md) | Idea, roles y planificación inicial |
 | [Requisitos](docs/02-requisits.md) | Requisitos funcionales y no funcionales |
 | [Diseño técnico](docs/03-disseny.md) | Arquitectura, base de datos y rutas |
+| [Documentación técnica](https://k1rb1-30.github.io/ProyectoIA_APPWeb/) ([fuentes](docs/arquitectura/README.md)) | Cómo está hecha MesaYa y por qué, explicado sin necesidad de saber Laravel |
 | [Instalación](docs/04-installacio.md) | Instalación en local y problemas frecuentes |
 | Manual de usuario | ⏳ Pendiente |
 | [Pruebas](docs/06-proves.md) | Golden tests y pruebas manuales |
