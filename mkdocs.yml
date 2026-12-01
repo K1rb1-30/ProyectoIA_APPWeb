@@ -90,6 +90,11 @@ nav:
       - Tiempo real: 08-tiempo-real.md
       - Frontend y diseño: 09-frontend-diseno.md
       - Tests: 10-tests.md
+  - Defensa:
+      - Decisiones de arquitectura: 11-decisiones.md
+      - Preguntas de defensa: 12-preguntas-defensa.md
+      - Limitaciones y mejoras: 13-limitaciones.md
+      - Glosario: 14-glosario.md
 
 # Un enlace o un ancla rotos hacen fallar la compilación con --strict.
 validation:

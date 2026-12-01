@@ -39,8 +39,6 @@ flowchart LR
 
 ## Mapa de la documentación
 
-Las páginas se están escribiendo por tandas. Las que aún no tienen enlace están **pendientes**.
-
 | Nº | Página | Qué responde |
 |:---:|---|---|
 | 1 | Portada (esta página) | Qué es y para quién |
@@ -53,10 +51,10 @@ Las páginas se están escribiendo por tandas. Las que aún no tienen enlace est
 | 8 | [Tiempo real](08-tiempo-real.md) | ¿Cómo se actualizan las pantallas solas? |
 | 9 | [Frontend y diseño](09-frontend-diseno.md) | ¿Cómo están hechas las pantallas? |
 | 10 | [Tests](10-tests.md) | ¿Qué se comprueba automáticamente? |
-| 11 | Decisiones de arquitectura | ¿Por qué se hizo así y no de otra forma? |
-| 12 | Preguntas de defensa | Respuestas cortas, con el archivo donde se ven |
-| 13 | Limitaciones y mejoras | ¿Qué no hace o se podría mejorar? |
-| 14 | Glosario | ¿Qué significa cada término técnico? |
+| 11 | [Decisiones de arquitectura](11-decisiones.md) | ¿Por qué se hizo así y no de otra forma? |
+| 12 | [Preguntas de defensa](12-preguntas-defensa.md) | Respuestas cortas, con el archivo donde se ven |
+| 13 | [Limitaciones y mejoras](13-limitaciones.md) | ¿Qué no hace o se podría mejorar? |
+| 14 | [Glosario](14-glosario.md) | ¿Qué significa cada término técnico? |
 
 **Por dónde empezar:** para entender qué hace, las páginas 2 y 3; para revisar el código, de la 4 a la 10; para preparar la defensa, de la 11 a la 13.
 
