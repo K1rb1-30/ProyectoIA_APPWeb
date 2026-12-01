@@ -28,3 +28,7 @@ Thumbs.db
 
 # Caché local de graphify (se regenera con "graphify update .")
 /graphify-out/cache
+
+# Documentación (MkDocs): entorno de Python y web generada
+/.venv-docs
+/site

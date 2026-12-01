@@ -508,3 +508,27 @@ Se rellena en cada sesión de trabajo, no al final. Mínimo 15 entradas.
 
   ¿Funcionó?: PENDIENTE DE REVISAR.
 - **Enlace:** PENDIENTE
+
+### Entrada 62
+- **Fecha y autor:** 30/11/2026 – Gabriel
+- **Herramienta:** Claude Code
+- **Objetivo:** Empezar la documentación técnica para defender la arquitectura ante el profesor
+- **Prompt:** páginas Markdown en `docs/arquitectura/`, publicadas con MkDocs Material en GitHub Pages, que se entiendan sin saber Laravel; primero el índice y después por tandas (resumido)
+- **Resultado:** Rama `feature/documentacion-arquitectura`. `mkdocs.yml`, `requirements-docs.txt`, `.github/workflows/docs.yml`, colores del tema y las páginas 1 (portada), 2 (recorrido de una mesa) y 3 (arquitectura general). `mkdocs build --strict` sin errores y diagramas comprobados en local; la GitHub Action no se ha ejecutado todavía. Solo documentación y configuración: no cambia el código de la aplicación. Quedan las páginas 4 a 14. ¿Funcionó?: PENDIENTE DE REVISAR
+- **Enlace:** commit 94a1bbe
+
+### Entrada 63
+- **Fecha y autor:** 01/12/2026 – Gabriel
+- **Herramienta:** Claude Code
+- **Objetivo:** Terminar la documentación técnica de `docs/arquitectura/` (páginas 4 a 14) para defender la arquitectura
+- **Prompt:** seguir la rama desde la entrada 62: revisar que las páginas 1 a 3 dicen la verdad sobre el código, fusionar `main` y escribir las páginas que faltan por tandas, con un esquema previo y sin inventar motivos (resumido)
+- **Resultado:** Fusionado `main` (conflicto en este registro: la entrada de la documentación pasa de 61 a 62). Retoques en las páginas 2 y 3 (el middleware `dispositivo` también identifica la cocina, la excepción CSRF del webhook, carpetas `Providers/` y `View/`, y el camarero también divide la cuenta). Páginas nuevas: 4 Multi-restaurante, 5 Accesos y seguridad, 6 Modelo de datos, 7 Reglas de negocio, 8 Tiempo real, 9 Frontend y diseño, 10 Tests, 11 Decisiones de arquitectura, 12 Preguntas de defensa, 13 Limitaciones y mejoras y 14 Glosario, en el menú de `mkdocs.yml` y en el mapa de la portada. Enlace en el `README.md` principal. `mkdocs build --strict` sin errores, enlaces `#L` a `main` comprobados uno a uno y diagramas Mermaid validados en el navegador. Los motivos de la página 11 salen del plan, el README, `DESIGN.md` y el código; quedan sin ficha cuatro decisiones cuyo motivo no está escrito (dispositivos y PIN, una sola base de datos, MySQL en local, Blade y Alpine), apuntadas en un comentario oculto de la página. Solo documentación: no cambia el código de la aplicación. Avisos: el comentario de cabecera de `AislamientoRestaurantesTest` está desfasado; en `plan-de-trabajo.md`, la fila «Fuentes e iconos» habla de Inter, y en el `README.md`, «Qué falta para cerrar la v1.0» y la fila del manual siguen como pendientes. ¿Funcionó?: PENDIENTE DE REVISAR
+- **Enlace:** commits b84e282, 84b56ef, 0c99ab8, f0f71c4, 8e34dcd y el del cierre de la rama
+
+### Entrada 64
+- **Fecha y autor:** 01/12/2026 – Gabriel
+- **Herramienta:** Claude Code
+- **Objetivo:** Simplificar el esquema del recorrido completo de la página 2 de la documentación técnica
+- **Prompt:** "el recorrido completo de la segunda página quiero que lo mejores [...] el esquema hazlo con algo o mejóralo para que sea más simple"
+- **Resultado:** En `docs/arquitectura/01-recorrido.md`, el diagrama de secuencia largo (cinco participantes, bucles y la ida y vuelta con Stripe) pasa a ser un diagrama de flujo de 7 pasos numerados como los apartados de «Paso a paso», con quién hace cada uno dentro de la caja y las dos decisiones («¿Quién pide?» y «¿Queda algo por pagar?»). Debajo, tres frases con lo que el esquema no enseña: el *polling*, la comprobación del pago con Stripe y que el efectivo lo confirma el camarero. Se probó a distinguir los roles por color del borde, pero en modo oscuro el borde normal de Material ya sale naranja y se confundía. `mkdocs build --strict` sin errores y diagrama revisado en el navegador. ¿Funcionó?: PENDIENTE DE REVISAR
+- **Enlace:** PENDIENTE
