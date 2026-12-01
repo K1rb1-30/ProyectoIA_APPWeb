@@ -50,9 +50,9 @@ Las páginas se están escribiendo por tandas. Las que aún no tienen enlace est
 | 5 | [Accesos y seguridad](05-accesos-seguridad.md) | ¿Quién puede entrar en cada sitio y qué se protege? |
 | 6 | [Modelo de datos](06-modelo-datos.md) | ¿Qué se guarda y en qué tablas? |
 | 7 | [Reglas de negocio](07-reglas-negocio.md) | ¿Cómo funcionan los pedidos, la cuenta y los pagos? |
-| 8 | Tiempo real | ¿Cómo se actualizan las pantallas solas? |
-| 9 | Frontend y diseño | ¿Cómo están hechas las pantallas? |
-| 10 | Tests | ¿Qué se comprueba automáticamente? |
+| 8 | [Tiempo real](08-tiempo-real.md) | ¿Cómo se actualizan las pantallas solas? |
+| 9 | [Frontend y diseño](09-frontend-diseno.md) | ¿Cómo están hechas las pantallas? |
+| 10 | [Tests](10-tests.md) | ¿Qué se comprueba automáticamente? |
 | 11 | Decisiones de arquitectura | ¿Por qué se hizo así y no de otra forma? |
 | 12 | Preguntas de defensa | Respuestas cortas, con el archivo donde se ven |
 | 13 | Limitaciones y mejoras | ¿Qué no hace o se podría mejorar? |

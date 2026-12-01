@@ -87,6 +87,9 @@ nav:
       - Modelo de datos: 06-modelo-datos.md
   - Funcionamiento:
       - Reglas de negocio: 07-reglas-negocio.md
+      - Tiempo real: 08-tiempo-real.md
+      - Frontend y diseño: 09-frontend-diseno.md
+      - Tests: 10-tests.md
 
 # Un enlace o un ancla rotos hacen fallar la compilación con --strict.
 validation:
