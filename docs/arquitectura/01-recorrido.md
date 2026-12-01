@@ -58,6 +58,7 @@ sequenceDiagram
 
     opt Queda algo por pagar
         Cli->>Ser: Divide la cuenta
+        Note over Cli,Cam: También puede dividirla el camarero
         alt Tarjeta
             Cli->>Ser: Pagar mi parte
             Ser->>Str: Crear sesión de pago

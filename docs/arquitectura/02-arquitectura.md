@@ -100,12 +100,12 @@ Route::middleware(['dispositivo', 'auth', 'rol:camarero', 'suscripcion'])->prefi
 
 | Middleware | Pregunta que hace |
 |---|---|
-| `dispositivo` | Si es camarero, ¿sigue en el móvil emparejado con el que entró? |
+| `dispositivo` | Si es la tablet de cocina, la reconoce por su *cookie* y la deja pasar como «usuario» con el rol `cocina`. Si es un camarero, ¿sigue en el móvil emparejado con el que entró? |
 | `auth` | ¿Ha iniciado sesión? |
 | `rol:camarero` | ¿Su rol puede entrar aquí? |
 | `suscripcion` | ¿El restaurante tiene la suscripción en prueba o activa? |
 
-Además, Laravel comprueba en cada envío el **token CSRF**, que impide que otra web envíe formularios en tu nombre.
+Además, Laravel comprueba en cada envío el **token CSRF**, que impide que otra web envíe formularios en tu nombre. La única excepción es el aviso (*webhook*) de Stripe, que no viene de un navegador ([`bootstrap/app.php`, línea 27](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/bootstrap/app.php#L27)).
 
 **3. El Form Request** [`ComandaRequest`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/app/Http/Requests/Camarero/ComandaRequest.php#L23) exige al menos un plato y cantidades entre 1 y 99.
 
@@ -152,7 +152,9 @@ app/
   Http/Requests/     validación de formularios
   Mail/              correo de aviso al equipo
   Models/            modelos y, en Concerns/, el filtro por restaurante
+  Providers/         arranque de la aplicación (el de Laravel, sin cambios)
   Servicios/         la comunicación con Stripe
+  View/Components/   las plantillas base de las páginas (de Breeze)
 bootstrap/app.php    registro de los middleware y excepciones
 config/              configuración; las claves se leen del .env
 database/            migraciones (tablas), factories y seeders (datos de ejemplo)
