@@ -532,3 +532,19 @@ Se rellena en cada sesión de trabajo, no al final. Mínimo 15 entradas.
 - **Prompt:** "el recorrido completo de la segunda página quiero que lo mejores [...] el esquema hazlo con algo o mejóralo para que sea más simple"
 - **Resultado:** En `docs/arquitectura/01-recorrido.md`, el diagrama de secuencia largo (cinco participantes, bucles y la ida y vuelta con Stripe) pasa a ser un diagrama de flujo de 7 pasos numerados como los apartados de «Paso a paso», con quién hace cada uno dentro de la caja y las dos decisiones («¿Quién pide?» y «¿Queda algo por pagar?»). Debajo, tres frases con lo que el esquema no enseña: el *polling*, la comprobación del pago con Stripe y que el efectivo lo confirma el camarero. Se probó a distinguir los roles por color del borde, pero en modo oscuro el borde normal de Material ya sale naranja y se confundía. `mkdocs build --strict` sin errores y diagrama revisado en el navegador. ¿Funcionó?: PENDIENTE DE REVISAR
 - **Enlace:** PENDIENTE
+
+### Entrada 65
+- **Fecha y autor:** 30/11/2026 – Gabriel
+- **Herramienta:** Claude Code
+- **Objetivo:** Mejorar el aspecto y el contenido del `README.md` siguiendo un artículo sobre cómo hacer un buen README
+- **Prompt:** "https://www.coderhouse.com/es/coderlibrary/como-hacer-un-buen-readme-de-github-para-tus-proyectos le este articulo y mejora el readme para que sea mas estetico y este mejor"
+- **Resultado:** `README.md`: cabecera con captura principal, badges grandes y menú; tabla de problema y solución; capturas más arriba; problemas resueltos; estado con pendientes y limitaciones conocidas (al día con el `main` actual: CHANGELOG v1.0 y despliegue aparcado); enlaces «Volver arriba». Comprobados enlaces y anclas, y en GitHub (rama subida, modo oscuro) que cargan las imágenes y los diagramas; el modo claro no se ha mirado. No se ha añadido licencia ni contacto. Después, a petición («si haz el gif y todo lo que veas conveniente [...] haz commit y sube la rama y abre pr»), GIF `docs/capturas/flujo-comanda.gif` como portada, grabado con un script temporal de Playwright contra la base de tests y un servidor temporal en otro puerto, para no tocar los datos de desarrollo · ¿funcionó?: PENDIENTE DE REVISAR
+- **Enlace:** 13f6c06 · [PR #57](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/57)
+
+### Entrada 66
+- **Fecha y autor:** 01/12/2026 – Iván
+- **Herramienta:** Claude Code
+- **Objetivo:** Arreglar la PR #57 (README), que chocaba con `main`, y dejarla lista para fusionar
+- **Prompt:** "mira las tres pull request y arreglalas [...] hay que subirlas al main siempre de la que primero fue y después las que siguen"; después, "mira la que falta es la del error arregla"
+- **Resultado:** La #61 y la #62 ya estaban fusionadas. La #57 solo chocaba en este registro (su entrada 59 ya estaba usada). Se ha rehecho en `feature/readme-mejoras-v2` desde el `main` actual, sin `merge` ni `--force`: se aplican los cambios de la #57 al `README.md` y el GIF (sin conflictos, y se mantiene el enlace a la documentación técnica de la #62), su entrada pasa a ser la 65, y en «Estado del proyecto» el manual, la revisión de seguridad y el ensayo salen como hechos, con el manual enlazado en la tabla de documentos. Queda pendiente la etiqueta `v1.0` · ¿funcionó?: PENDIENTE DE REVISAR
+- **Enlace:** PENDIENTE
