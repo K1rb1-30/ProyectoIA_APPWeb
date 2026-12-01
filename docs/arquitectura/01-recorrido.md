@@ -17,65 +17,28 @@ Las pantallas nunca hablan entre sí: **todo pasa por el servidor**. La cocina n
 
 ## El recorrido completo
 
+Cada caja es un paso y dice quién lo hace. El número coincide con el apartado de [Paso a paso](#paso-a-paso).
+
 ```mermaid
-sequenceDiagram
-    actor Cli as Cliente
-    actor Cam as Camarero
-    actor Coc as Cocina
-    participant Ser as Servidor (Laravel)
-    participant Str as Stripe (test)
-
-    Cli->>Ser: Escanea el QR de su mesa
-    Ser-->>Cli: Carta con los platos disponibles
-
-    alt El cliente pide desde el móvil
-        Cli->>Ser: Pagar y enviar a cocina
-        Ser->>Str: Crear sesión de pago
-        Str-->>Cli: Página de pago
-        Cli->>Str: Paga con tarjeta de prueba
-        Str-->>Cli: Redirige de vuelta a MesaYa
-        Cli->>Ser: Vuelta con el id de la sesión
-        Ser->>Str: ¿Está pagada esta sesión?
-        Str-->>Ser: Sí, con su importe
-        Ser->>Ser: Crea pedido, cuenta y parte pagada
-    else El camarero toma nota
-        Cam->>Ser: Envía la comanda
-        Ser->>Ser: Crea el pedido (pendiente)
-    end
-
-    loop Cada 5 segundos
-        Coc->>Ser: ¿Qué pedidos hay?
-        Ser-->>Coc: Pedidos sin servir
-    end
-    Coc->>Ser: Pasa a preparando
-    Coc->>Ser: Pasa a listo
-
-    loop Cada 5 segundos
-        Cam->>Ser: ¿Hay platos listos?
-        Ser-->>Cam: Aviso de plato listo
-    end
-    Cam->>Ser: Marca como servido
-
-    opt Queda algo por pagar
-        Cli->>Ser: Divide la cuenta
-        Note over Cli,Cam: También puede dividirla el camarero
-        alt Tarjeta
-            Cli->>Ser: Pagar mi parte
-            Ser->>Str: Crear sesión de pago
-            Cli->>Str: Paga
-            Str-->>Cli: Redirige de vuelta
-            Cli->>Ser: Vuelta con el id de la sesión
-            Ser->>Str: ¿Está pagada?
-            Str-->>Ser: Sí
-        else Efectivo
-            Cli->>Ser: Voy a pagar en efectivo
-            Cam->>Ser: Cobrado
-        end
-    end
-
-    Cam->>Ser: Cerrar mesa y liberar
-    Ser->>Ser: Comprueba que todo está pagado
+flowchart TD
+    A["1 · Cliente<br>Escanea el QR y ve la carta"] --> B{"¿Quién pide?"}
+    B -->|"El cliente, desde el móvil"| C["2a · Cliente<br>Paga con tarjeta y el pedido va a cocina"]
+    B -->|"El camarero, en la mesa"| D["2b · Camarero<br>Envía la comanda; se paga al final"]
+    C --> E["3 · Cocina<br>pendiente → preparando → listo"]
+    D --> E
+    E --> F["4 · Camarero<br>Recibe el aviso y sirve el plato"]
+    F --> G{"¿Queda algo por pagar?"}
+    G -->|"Sí"| H["5 · Cliente o camarero<br>Divide la cuenta"]
+    H --> I["6 · Cada persona<br>Paga su parte: tarjeta o efectivo"]
+    I --> J["7 · Camarero<br>Cierra la mesa y queda libre"]
+    G -->|"No"| J
 ```
+
+Tres cosas que no se ven en el esquema:
+
+- **La cocina y el camarero no reciben avisos al momento:** sus pantallas preguntan al servidor cada 5 segundos (ver [Tiempo real](08-tiempo-real.md)).
+- **Cuando se paga con tarjeta, el servidor pregunta a Stripe** si el pago es de verdad antes de darlo por bueno (paso 2a).
+- **El efectivo lo confirma siempre el camarero:** el cliente solo puede decir «pagaré en efectivo» (paso 6).
 
 ## Paso a paso
 
