@@ -25,6 +25,7 @@ Cambios de MesaYa por versión.
 - Rediseño visual completo con el sistema «Comanda impresa» (portada, login, admin, camarero, cocina y cliente).
 - `/dashboard` pasa a `/panel` y `/profile` a `/perfil` (las rutas antiguas redirigen).
 - Ya no hay cuentas de cocina, y los camareros no tienen correo ni contraseña.
+- La configuración asistida de la portada va en dos franjas (oscura con el precio y la comparación; clara con los pasos) y su teléfono de contacto se pide con el país y su prefijo, solo con cifras.
 
 ### Corregido
 - Al dividir, lo pagado al pedir ya no cuenta como una persona («Persona 2 y 3» en lugar de «1 y 2»).

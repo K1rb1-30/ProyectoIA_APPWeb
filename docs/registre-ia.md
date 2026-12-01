@@ -495,6 +495,21 @@ Se rellena en cada sesión de trabajo, no al final. Mínimo 15 entradas.
 - **Enlace:** PENDIENTE
 
 ### Entrada 61
+- **Fecha y autor:** 30/11/2026 – Iván
+- **Herramienta:** Claude Code
+- **Objetivo:** Separar la franja oscura de la configuración asistida en la portada y pedir el teléfono de contacto con el país y su prefijo, solo con cifras
+- **Prompt:** "en el landing hay una parte que es lo de la suscripción [...] que es todo negro y [...] son como dos partes, entonces habría que separarlas siguiendo el color, el estilo y todo, que no quede tan larga; después en el input del teléfono de contacto [...] que controle que solo sean dígitos y te deje poner según el país el +34 [...] con la bandera o algo que quede guapo, profesional". Decisiones: selector propio sin librerías (las banderas emoji en Windows salen como letras, así que se enseña «ES +34») y la parte de abajo en una franja clara.
+- **Resultado:** Rama `feature/portada-y-telefono` (sale de `feature/revision-seguridad`).
+  - **Portada:** `#configuracion-asistida` queda oscura solo con el título, el precio y la comparación; los 3 pasos y el parte de trabajo pasan a una franja clara con la estructura de «Cómo funciona».
+  - **Teléfono:** `SolicitudConfiguracion::PAISES` (21 países con prefijo y número de cifras); el controlador valida `pais` y `telefono` con `digits` / `digits_between` según el país, con mensajes en castellano, y guarda «+34 611222333».
+  - **Vista:** desplegable que, cerrado, enseña «ES +34» (el `<select>` real va encima, transparente) y número que, con Alpine, quita todo lo que no sea una cifra y corta a la longitud del país. Al principio usaba `maxlength`, pero cortaba un número pegado con espacios antes de limpiarlo: se cambió.
+  - **Tests:** 2 tests nuevos en `ConfiguracionAsistidaTest`. `php artisan test`: 383 OK.
+  - **Navegador:** probado a 1280 px y a 375 px (sin scroll horizontal): pegar «611 22 33 33», letras y símbolos, cambiar a Reino Unido y Portugal, y el error de un número corto.
+
+  ¿Funcionó?: PENDIENTE DE REVISAR.
+- **Enlace:** PENDIENTE
+
+### Entrada 62
 - **Fecha y autor:** 30/11/2026 – Gabriel
 - **Herramienta:** Claude Code
 - **Objetivo:** Empezar la documentación técnica para defender la arquitectura ante el profesor
