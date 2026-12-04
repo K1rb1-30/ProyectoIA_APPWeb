@@ -69,7 +69,7 @@
         <div class="fixed bottom-0 inset-x-0 z-20">
             <div class="max-w-[720px] mx-auto">
                 @isset($barraFija)
-                    <div class="px-4 pt-3 pb-space-sm bg-background border-t border-outline-variant">
+                    <div class="px-4 pb-space-sm">
                         {{ $barraFija }}
                     </div>
                 @endisset
