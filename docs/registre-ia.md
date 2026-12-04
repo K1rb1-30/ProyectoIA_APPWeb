@@ -556,3 +556,11 @@ Se rellena en cada sesión de trabajo, no al final. Mínimo 15 entradas.
 - **Prompt:** "Implement this design in this codebase: [enlace al lienzo] [...] hazlo todo en una rama nueva desde main, Dime primero que vas a hacer"; después, "situate en main actualizalo [...] tambien tienes que mejorar las otras paginas usando el mismo nuevo rediseño para que este todo igual [...] si hay algo que no existe apuntalo para hacerlo en otra rama" y "Sí, empieza"
 - **Resultado:** Rama `feature/rediseno-v2` con 11 commits: tokens (escala de Fibonacci con variables CSS, colores semánticos, sombras), componentes y layouts, las 8 pantallas del lienzo y el resto de pantallas (componente nuevo `x-aviso`, sin colores sueltos ni iconos decorativos), `DESIGN.md` y este plan. 383 tests en verde (cambiado `ComponentesDisenoTest` por el color del tema). Revisado en el navegador en escritorio y móvil. Apuntado en el plan lo que no existe: buscador de la carta y «Por cobrar» en las mesas del camarero. En local se ha ejecutado `php artisan migrate` y `UsuariosAdminSeeder`, y se ha borrado un `public/hot` viejo · ¿funcionó?: PENDIENTE DE REVISAR
 - **Enlace:** PENDIENTE
+
+### Entrada 68
+- **Fecha y autor:** 04/12/2026 – Gabriel
+- **Herramienta:** Claude Code
+- **Objetivo:** Ajustar la portada y el menú lateral del admin después del rediseño v2
+- **Prompt:** "En la landing los botones de ver una carta de ejemplo y como funciona haz que esten en la misma linea [...] ponlas debajo del boton principal, la barra lateral de la dashboard haz que siempre este fija a tamaño de la pantalla [...]" (con dos capturas)
+- **Resultado:** `inicio.blade.php`: el botón «Da de alta tu restaurante» arriba y, debajo, «Ver una carta de ejemplo» y «Cómo funciona» juntos en una fila. `layouts/admin.blade.php`: en escritorio el menú lateral queda fijo con `sticky top-0 h-screen` (y scroll propio solo si la pantalla es muy baja). Comprobado en el navegador a 1440×900 · ¿funcionó?: PENDIENTE DE REVISAR
+- **Enlace:** PENDIENTE

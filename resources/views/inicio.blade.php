@@ -155,17 +155,20 @@
             {{-- Rama 25: el único botón naranja de la página es el alta, porque
                  sale siempre (la carta de ejemplo depende de los datos de prueba).
                  Con sesión no sale: /registro es solo para quien no ha entrado. --}}
-            <div class="flex flex-wrap items-center gap-x-8 gap-y-3">
+            {{-- Arriba el botón principal y, debajo, los dos enlaces juntos en una fila --}}
+            <div class="flex flex-col items-start gap-3">
                 @guest
                     <a href="{{ route('registro') }}"
                        class="pulsable inline-flex items-center justify-center min-h-[55px] px-8 rounded bg-primary-container text-on-primary shadow-boton font-bold hover:bg-primary">
                         Da de alta tu restaurante
                     </a>
                 @endguest
-                @if ($urlCartaDemo)
-                    <a href="{{ $urlCartaDemo }}" class="inline-flex items-center min-h-[44px] font-semibold underline underline-offset-[5px] hover:text-primary">Ver una carta de ejemplo</a>
-                @endif
-                <a href="#como-funciona" class="inline-flex items-center min-h-[44px] font-semibold underline underline-offset-[5px] hover:text-primary">Cómo funciona</a>
+                <div class="flex flex-wrap items-center gap-x-8 gap-y-1">
+                    @if ($urlCartaDemo)
+                        <a href="{{ $urlCartaDemo }}" class="inline-flex items-center min-h-[44px] font-semibold underline underline-offset-[5px] hover:text-primary">Ver una carta de ejemplo</a>
+                    @endif
+                    <a href="#como-funciona" class="inline-flex items-center min-h-[44px] font-semibold underline underline-offset-[5px] hover:text-primary">Cómo funciona</a>
+                </div>
             </div>
             <p class="pt-5 border-t border-outline-variant text-leyenda text-secondary">
                 @if ($diasPrueba > 0)

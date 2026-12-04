@@ -47,8 +47,11 @@
 
 <x-layouts.base :titulo="$titulo">
     <div class="min-h-screen lg:flex">
-        {{-- Menú lateral. En pantallas pequeñas se queda arriba y las opciones bajan de línea --}}
-        <aside class="lg:w-[264px] lg:shrink-0 lg:min-h-screen flex flex-col gap-space-xl px-space-lg py-space-xl border-b lg:border-b-0 lg:border-r border-outline-variant">
+        {{-- Menú lateral. En pantallas pequeñas se queda arriba y las opciones bajan de línea.
+             En escritorio (lg) queda fijo: sticky + top-0 lo pega arriba al hacer scroll,
+             h-screen le da el alto de la pantalla (así «Cerrar sesión» se ve siempre abajo)
+             y overflow-y-auto deja que el menú haga scroll solo en pantallas muy bajas. --}}
+        <aside class="lg:w-[264px] lg:shrink-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto flex flex-col gap-space-xl px-space-lg py-space-xl border-b lg:border-b-0 lg:border-r border-outline-variant">
             <div class="px-3">
                 <a href="{{ route('panel') }}" class="text-cuerpo font-extrabold tracking-tight">{{ config('app.name', 'MesaYa') }}<span class="text-primary-container">.</span></a>
                 {{-- Las cuentas que pueden cambiar de restaurante ven un desplegable;
