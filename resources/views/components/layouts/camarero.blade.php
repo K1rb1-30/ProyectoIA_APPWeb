@@ -18,15 +18,21 @@
     Rediseño «Comanda impresa»: el título de la pantalla va en grande (es lo
     primero que se lee) y la pestaña activa se marca con una raya naranja
     arriba, en vez de un bloque de color.
+
+    Rediseño v2: barra de tinta arriba con el logo y quién está trabajando;
+    debajo, el título de la pantalla con la línea gruesa de tinta. La barra de
+    abajo es solo texto: la pestaña activa va en negrita con una raya de tinta
+    encima (shadow-seleccion-arriba). Los contadores son cifras en un
+    cuadradito: verde en «Avisos» (platos listos) y ámbar en «Cobros».
 --}}
 @props(['titulo' => 'Mesas', 'seccion' => 'mesas'])
 
 @php
     // Pestañas de la barra inferior.
     $pestanas = [
-        ['clave' => 'mesas', 'texto' => 'Mesas', 'icono' => 'table_restaurant', 'ruta' => 'camarero.mesas'],
-        ['clave' => 'avisos', 'texto' => 'Avisos', 'icono' => 'room_service', 'ruta' => 'camarero.avisos'],
-        ['clave' => 'cobros', 'texto' => 'Cobros', 'icono' => 'payments', 'ruta' => 'camarero.cobros'],
+        ['clave' => 'mesas', 'texto' => 'Mesas', 'ruta' => 'camarero.mesas'],
+        ['clave' => 'avisos', 'texto' => 'Avisos', 'ruta' => 'camarero.avisos'],
+        ['clave' => 'cobros', 'texto' => 'Cobros', 'ruta' => 'camarero.cobros'],
     ];
 
     // Un camarero (entra con su PIN en el dispositivo) tiene «Cambiar» para
@@ -51,21 +57,23 @@
             </div>
         @endif
 
-        <header class="sticky top-0 z-20 flex items-end justify-between gap-space-sm px-margin pt-space-md pb-space-sm bg-background">
-            <div class="min-w-0">
-                <h1 class="text-headline-lg truncate">{{ $titulo }}</h1>
-                @auth
-                    <p class="text-body-md text-secondary truncate">{{ Auth::user()->name }}</p>
-                @endauth
-            </div>
-
-            <div class="flex items-center gap-space-sm shrink-0">
-                {{ $acciones ?? '' }}
-            </div>
-        </header>
+        {{-- Barra de tinta: logo y quién está trabajando --}}
+        <div class="flex items-center justify-between gap-3 px-margin py-4 bg-inverse-surface text-inverse-on-surface">
+            <span class="text-[21px] font-extrabold tracking-tight">MesaYa<span class="text-inverse-primary">.</span></span>
+            @auth
+                <span class="text-leyenda text-neutro-300 truncate">{{ Auth::user()->name }} · Camarero</span>
+            @endauth
+        </div>
 
         {{-- pb-24 deja hueco para que la barra inferior no tape el final --}}
-        <main class="flex-1 px-margin pt-space-sm pb-24">
+        <main class="flex-1 px-margin pt-space-lg pb-24">
+            <header class="flex items-end justify-between gap-space-sm pb-3 mb-space-md border-b-2 border-on-surface">
+                <h1 class="text-titulo truncate">{{ $titulo }}</h1>
+                <div class="flex items-center gap-space-sm shrink-0">
+                    {{ $acciones ?? '' }}
+                </div>
+            </header>
+
             {{ $slot }}
         </main>
 
@@ -75,25 +83,21 @@
                     @php $activa = $pestana['clave'] === $seccion; @endphp
                     <a href="{{ $pestana['ruta'] ? route($pestana['ruta']) : '#' }}"
                        @class([
-                           'flex flex-col items-center justify-center gap-0.5 min-h-[64px] -mt-px border-t-[3px] text-label-sm transition-colors',
-                           'border-primary-container text-on-surface' => $activa,
-                           'border-transparent text-secondary hover:text-on-surface' => ! $activa,
+                           'flex items-center justify-center gap-1.5 min-h-[60px] text-cuerpo transition-colors',
+                           'font-bold text-on-surface shadow-seleccion-arriba' => $activa,
+                           'text-secondary hover:text-on-surface' => ! $activa,
                        ])
                        @if ($activa) aria-current="page" @endif>
-                        {{-- relative: para colocar el globo del contador encima del icono --}}
-                        <span class="relative">
-                            <x-icono :nombre="$pestana['icono']" />
-                            @if ($pestana['clave'] === 'avisos')
-                                <span x-show="pedidos.length > 0" x-cloak x-text="pedidos.length"
-                                      class="absolute -top-1.5 -right-2.5 min-w-[20px] h-5 px-1 rounded-full bg-primary-container text-on-primary font-mono text-[11px] font-semibold leading-5 text-center"
-                                      aria-label="Pedidos listos para servir"></span>
-                            @endif
-                            @if ($pestana['clave'] === 'cobros' && $esperandoEfectivo > 0)
-                                <span class="absolute -top-1.5 -right-2.5 min-w-[20px] h-5 px-1 rounded-full bg-primary-container text-on-primary font-mono text-[11px] font-semibold leading-5 text-center"
-                                      aria-label="Personas esperando para pagar en efectivo">{{ $esperandoEfectivo }}</span>
-                            @endif
-                        </span>
                         {{ $pestana['texto'] }}
+                        @if ($pestana['clave'] === 'avisos')
+                            <span x-show="pedidos.length > 0" x-cloak x-text="pedidos.length"
+                                  class="px-1.5 rounded-sm bg-exito text-on-tertiary font-mono text-leyenda"
+                                  aria-label="Pedidos listos para servir"></span>
+                        @endif
+                        @if ($pestana['clave'] === 'cobros' && $esperandoEfectivo > 0)
+                            <span class="px-1.5 rounded-sm bg-aviso text-on-tertiary font-mono text-leyenda"
+                                  aria-label="Personas esperando para pagar en efectivo">{{ $esperandoEfectivo }}</span>
+                        @endif
                     </a>
                 @endforeach
 
@@ -101,14 +105,12 @@
                     {{-- POST: cierra la sesión del camarero y vuelve a la lista de nombres del dispositivo --}}
                     <form method="POST" action="{{ route('dispositivo.salir') }}" class="contents">
                         @csrf
-                        <button type="submit" class="flex flex-col items-center justify-center gap-0.5 min-h-[64px] -mt-px border-t-[3px] border-transparent text-label-sm text-secondary hover:text-on-surface">
-                            <x-icono nombre="switch_account" />
+                        <button type="submit" class="flex items-center justify-center min-h-[60px] text-cuerpo text-secondary hover:text-on-surface">
                             Cambiar
                         </button>
                     </form>
                 @else
-                    <a href="{{ route('panel') }}" class="flex flex-col items-center justify-center gap-0.5 min-h-[64px] -mt-px border-t-[3px] border-transparent text-label-sm text-secondary hover:text-on-surface">
-                        <x-icono nombre="dashboard" />
+                    <a href="{{ route('panel') }}" class="flex items-center justify-center min-h-[60px] text-cuerpo text-secondary hover:text-on-surface">
                         Panel
                     </a>
                 @endif

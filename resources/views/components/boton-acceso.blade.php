@@ -9,12 +9,12 @@
 
 @if ($usuario)
     <a href="{{ route($usuario->rutaDeInicio()) }}"
-       {{ $attributes->merge(['class' => 'pulsable inline-flex items-center justify-center min-h-[44px] px-4 rounded bg-on-surface text-surface-container-lowest text-label-lg font-bold hover:bg-on-surface-variant']) }}>
+       {{ $attributes->merge(['class' => 'pulsable inline-flex items-center justify-center min-h-[48px] px-5 rounded bg-on-surface text-surface-container-lowest text-cuerpo font-bold hover:bg-on-surface-variant']) }}>
         Ir a mi pantalla
     </a>
 @else
     <a href="{{ route('login') }}"
-       {{ $attributes->merge(['class' => 'pulsable inline-flex items-center justify-center min-h-[44px] px-4 rounded border-[1.5px] border-on-surface text-label-lg font-bold hover:bg-surface-container-lowest']) }}>
+       {{ $attributes->merge(['class' => 'pulsable inline-flex items-center justify-center min-h-[48px] px-5 rounded border-[1.5px] border-on-surface text-cuerpo font-bold hover:bg-surface-container-lowest']) }}>
         Acceso del personal
     </a>
 @endif

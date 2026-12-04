@@ -14,7 +14,7 @@
         @csrf
         <label for="restaurante_id" class="sr-only">Restaurante</label>
         <select id="restaurante_id" name="restaurante_id" onchange="this.form.submit()"
-                class="w-full min-h-[44px] py-2 pl-3 pr-9 rounded border-outline-variant bg-surface-container-lowest text-body-md text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+                class="w-full min-h-[44px] py-2 pl-3 pr-9 rounded border-[1.5px] border-secondary-fixed-dim bg-surface-container-lowest text-[16px] text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container">
             @foreach (\App\Models\Restaurante::orderBy('nombre')->get() as $restaurante)
                 <option value="{{ $restaurante->id }}" @selected($restaurante->id === $usuario->restaurante_id)>{{ $restaurante->nombre }}</option>
             @endforeach

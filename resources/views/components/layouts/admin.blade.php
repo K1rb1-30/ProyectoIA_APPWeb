@@ -15,6 +15,11 @@
     Rediseño «Comanda impresa» (rama 22): el título de la página va en grande
     encima del contenido (antes iba en una barra superior), el menú es solo
     texto (sin iconos) y la opción activa es un bloque de tinta.
+
+    Rediseño v2: la opción activa es blanca con una raya de tinta a la
+    izquierda (shadow-seleccion-izq) y en negrita; las demás, iguales entre sí
+    (ley de semejanza). El título lleva debajo la línea gruesa de tinta.
+    El slot "antetitulo" (opcional) pone una frase pequeña encima del título.
 --}}
 @props(['titulo' => 'Panel'])
 
@@ -43,19 +48,19 @@
 <x-layouts.base :titulo="$titulo">
     <div class="min-h-screen lg:flex">
         {{-- Menú lateral. En pantallas pequeñas se queda arriba y las opciones bajan de línea --}}
-        <aside class="lg:w-60 lg:shrink-0 lg:min-h-screen flex flex-col gap-space-lg px-space-md py-space-lg border-b lg:border-b-0 lg:border-r border-outline-variant">
+        <aside class="lg:w-[264px] lg:shrink-0 lg:min-h-screen flex flex-col gap-space-xl px-space-lg py-space-xl border-b lg:border-b-0 lg:border-r border-outline-variant">
             <div class="px-3">
-                <a href="{{ route('panel') }}" class="text-headline-md font-extrabold tracking-tight">{{ config('app.name', 'MesaYa') }}<span class="text-primary-container">.</span></a>
+                <a href="{{ route('panel') }}" class="text-cuerpo font-extrabold tracking-tight">{{ config('app.name', 'MesaYa') }}<span class="text-primary-container">.</span></a>
                 {{-- Las cuentas que pueden cambiar de restaurante ven un desplegable;
                      el resto, solo el nombre de su restaurante. --}}
                 @if ($usuario?->puedeCambiarDeRestaurante())
                     <x-selector-restaurante class="mt-1" />
                 @elseif ($usuario?->restaurante)
-                    <p class="mt-0.5 text-body-md text-secondary">{{ $usuario->restaurante->nombre }}</p>
+                    <p class="mt-0.5 text-leyenda text-secondary">{{ $usuario->restaurante->nombre }}</p>
                 @endif
             </div>
 
-            <nav class="flex flex-row flex-wrap lg:flex-col gap-0.5" aria-label="Menú principal">
+            <nav class="flex flex-row flex-wrap lg:flex-col" aria-label="Menú principal">
                 @foreach ($menu as $opcion)
                     @php
                         // La opción está activa si estamos en su ruta o en una de sus subrutas.
@@ -63,9 +68,9 @@
                     @endphp
                     <a href="{{ route($opcion['ruta']) }}"
                        @class([
-                           'flex items-center min-h-[44px] px-3 rounded text-label-lg transition-colors',
-                           'bg-on-surface text-surface-container-lowest' => $activa,
-                           'font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface' => ! $activa,
+                           'flex items-center min-h-[44px] px-3 text-cuerpo transition-colors',
+                           'bg-surface-container-lowest shadow-seleccion-izq font-bold text-on-surface' => $activa,
+                           'text-secondary hover:text-on-surface' => ! $activa,
                        ])
                        @if ($activa) aria-current="page" @endif>
                         {{ $opcion['texto'] }}
@@ -73,16 +78,15 @@
                 @endforeach
                 {{-- Rama 28: vuelve a abrir la guía en esta misma página (sin recargar) --}}
                 <button type="button" x-data x-on:click="$dispatch('abrir-primeros-pasos')"
-                        class="flex items-center min-h-[44px] px-3 rounded text-label-lg font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+                        class="flex items-center min-h-[44px] px-3 text-cuerpo text-left text-secondary hover:text-on-surface transition-colors">
                     {{ __('primeros-pasos.titulo_menu') }}
                 </button>
             </nav>
 
             {{-- Parte de abajo: quién eres, vista, perfil y cerrar sesión --}}
-            <div class="lg:mt-auto px-3 pt-space-md border-t border-outline-variant text-body-md">
+            <div class="lg:mt-auto px-3 pt-space-md border-t border-outline-variant text-leyenda font-normal">
                 @if ($usuario)
-                    <p class="text-label-lg">{{ $usuario->name }}</p>
-                    <p class="text-secondary">Administración</p>
+                    <p class="font-semibold">{{ $usuario->name }} · Administración</p>
                 @endif
                 <div class="mt-space-sm">
                     {{-- apilado: en los 240 px del menú no caben la etiqueta y el desplegable en una fila --}}
@@ -101,14 +105,17 @@
         </aside>
 
         {{-- Contenido: ancho máximo de 1180 px --}}
-        <main class="flex-1 min-w-0 px-4 sm:px-8 lg:px-12 py-space-xl">
-            <div class="max-w-[1180px]">
+        <main class="flex-1 min-w-0 px-5 sm:px-8 lg:px-12 pt-space-xl lg:pt-10 pb-16">
+            <div class="max-w-[1080px]">
                 {{-- Título de la página en grande y, a la derecha, sus acciones --}}
-                <header class="flex flex-wrap items-end justify-between gap-space-md mb-space-xl">
-                    <div>
-                        <h1 class="text-[clamp(2rem,3.5vw,2.75rem)] leading-none tracking-[-0.04em] font-extrabold">{{ $titulo }}</h1>
+                <header class="flex flex-wrap items-end justify-between gap-space-md pb-5 mb-space-xl border-b-2 border-on-surface">
+                    <div class="flex flex-col gap-1.5">
+                        @isset($antetitulo)
+                            <p class="text-secondary">{{ $antetitulo }}</p>
+                        @endisset
+                        <h1 class="text-titulo">{{ $titulo }}</h1>
                         @isset($subtitulo)
-                            <p class="mt-2.5 text-body-lg text-secondary">{{ $subtitulo }}</p>
+                            <p class="text-secondary">{{ $subtitulo }}</p>
                         @endisset
                     </div>
                     @isset($acciones)
