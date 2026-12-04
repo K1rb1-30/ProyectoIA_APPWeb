@@ -548,3 +548,11 @@ Se rellena en cada sesión de trabajo, no al final. Mínimo 15 entradas.
 - **Prompt:** "mira las tres pull request y arreglalas [...] hay que subirlas al main siempre de la que primero fue y después las que siguen"; después, "mira la que falta es la del error arregla"
 - **Resultado:** La #61 y la #62 ya estaban fusionadas. La #57 solo chocaba en este registro (su entrada 59 ya estaba usada). Se ha rehecho en `feature/readme-mejoras-v2` desde el `main` actual, sin `merge` ni `--force`: se aplican los cambios de la #57 al `README.md` y el GIF (sin conflictos, y se mantiene el enlace a la documentación técnica de la #62), su entrada pasa a ser la 65, y en «Estado del proyecto» el manual, la revisión de seguridad y el ensayo salen como hechos, con el manual enlazado en la tabla de documentos. Queda pendiente la etiqueta `v1.0` · ¿funcionó?: PENDIENTE DE REVISAR
 - **Enlace:** PENDIENTE
+
+### Entrada 67
+- **Fecha y autor:** 04/12/2026 – Gabriel
+- **Herramienta:** Claude Code
+- **Objetivo:** Aplicar el rediseño «Comanda impresa» v2 del lienzo de diseño a toda la web, en una rama nueva desde `main`
+- **Prompt:** "Implement this design in this codebase: [enlace al lienzo] [...] hazlo todo en una rama nueva desde main, Dime primero que vas a hacer"; después, "situate en main actualizalo [...] tambien tienes que mejorar las otras paginas usando el mismo nuevo rediseño para que este todo igual [...] si hay algo que no existe apuntalo para hacerlo en otra rama" y "Sí, empieza"
+- **Resultado:** Rama `feature/rediseno-v2` con 11 commits: tokens (escala de Fibonacci con variables CSS, colores semánticos, sombras), componentes y layouts, las 8 pantallas del lienzo y el resto de pantallas (componente nuevo `x-aviso`, sin colores sueltos ni iconos decorativos), `DESIGN.md` y este plan. 383 tests en verde (cambiado `ComponentesDisenoTest` por el color del tema). Revisado en el navegador en escritorio y móvil. Apuntado en el plan lo que no existe: buscador de la carta y «Por cobrar» en las mesas del camarero. En local se ha ejecutado `php artisan migrate` y `UsuariosAdminSeeder`, y se ha borrado un `public/hot` viejo · ¿funcionó?: PENDIENTE DE REVISAR
+- **Enlace:** PENDIENTE
