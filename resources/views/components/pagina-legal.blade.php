@@ -12,7 +12,7 @@
 
 <x-layouts.publico :titulo="$titulo">
     <article class="max-w-3xl mx-auto px-4 sm:px-8 py-16">
-        <h1 class="text-[clamp(2.25rem,5vw,3rem)] leading-none tracking-[-0.04em] font-extrabold">{{ $titulo }}</h1>
+        <h1 class="text-titulo">{{ $titulo }}</h1>
 
         <p role="note" class="mt-space-lg py-3 border-y border-outline-variant text-body-md text-secondary">
             MesaYa es una práctica de clase (DAW, módulo M0617). Este texto explica lo que hace la aplicación con los datos; no es un texto legal revisado por un profesional.

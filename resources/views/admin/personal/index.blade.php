@@ -17,7 +17,7 @@
     <x-slot name="acciones">
         {{-- Enlace con aspecto de botón (un <button> dentro de un <a> no es HTML válido) --}}
         <a href="{{ route('admin.personal.crear') }}"
-           class="pulsable inline-flex items-center justify-center min-h-[48px] px-6 rounded bg-primary-container text-on-primary text-label-lg font-bold hover:bg-primary">
+           class="pulsable inline-flex items-center justify-center min-h-[48px] px-6 rounded bg-primary-container text-on-primary shadow-boton text-label-lg font-bold hover:bg-primary">
             Añadir empleado
         </a>
     </x-slot>
@@ -86,10 +86,9 @@
                                               onsubmit="return confirm(@js($pregunta))">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" title="Eliminar"
-                                                    class="inline-flex items-center justify-center w-11 h-11 rounded text-secondary hover:bg-error-container hover:text-error">
-                                                <x-icono nombre="delete" />
-                                                <span class="sr-only">Eliminar {{ $empleado->name }}</span>
+                                            <button type="submit"
+                                                    class="inline-flex items-center min-h-[44px] text-leyenda font-normal text-secondary underline underline-offset-[3px] hover:text-error">
+                                                Eliminar<span class="sr-only"> {{ $empleado->name }}</span>
                                             </button>
                                         </form>
                                     @endunless

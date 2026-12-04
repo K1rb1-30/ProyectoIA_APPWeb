@@ -26,30 +26,27 @@
 
 <x-layouts.camarero :titulo="'Mesa '.$mesa->numero" seccion="mesas">
     <x-slot:acciones>
-        <a href="{{ route('camarero.mesas') }}" aria-label="Volver a mesas"
-           class="pulsable inline-flex items-center justify-center w-11 h-11 rounded border-[1.5px] border-secondary-fixed-dim hover:bg-surface-container-low">
-            <x-icono nombre="arrow_back" />
-        </a>
+        <a href="{{ route('camarero.mesas') }}"
+           class="inline-flex items-center min-h-[44px] font-semibold underline underline-offset-[3px] hover:text-primary">Volver a mesas</a>
     </x-slot:acciones>
 
     <x-mensajes-sesion />
 
     @if ($errors->any())
-        <div role="alert" class="mb-space-md flex gap-2 px-4 py-3 rounded bg-error-container text-on-error-container text-body-md">
-            <x-icono nombre="error" class="text-xl" />
+        <x-aviso tipo="error" role="alert" class="mb-space-md">
             <ul>
                 @foreach ($errors->all() as $mensaje)
                     <li>{{ $mensaje }}</li>
                 @endforeach
             </ul>
-        </div>
+        </x-aviso>
     @endif
 
     @if ($cuenta)
         {{-- Dato principal: lo que falta por cobrar, con la barra de progreso --}}
         <section class="mb-space-lg p-space-md bg-surface-container-lowest border border-outline-variant rounded" aria-label="Resumen de la cuenta">
             <p class="text-label-md text-secondary">Falta por cobrar</p>
-            <x-precio :centimos="$totalCuenta - $pagadoCentimos" class="block mt-1 font-mono text-[44px] leading-none font-semibold tracking-tight" />
+            <x-precio :centimos="$totalCuenta - $pagadoCentimos" class="block mt-1 font-mono text-[55px] leading-none font-semibold tracking-tight" />
             <div class="mt-space-md h-2 bg-surface-container-high overflow-hidden" role="progressbar"
                  aria-valuenow="{{ $porcentaje }}" aria-valuemin="0" aria-valuemax="100" aria-label="Porcentaje cobrado">
                 <div class="h-full bg-tertiary-container" style="width: {{ $porcentaje }}%"></div>
@@ -75,7 +72,7 @@
                             <p @class([
                                 'text-label-md',
                                 'text-tertiary' => $parte->estaPagada(),
-                                'text-amber-800' => $esperandoEfectivo,
+                                'text-aviso' => $esperandoEfectivo,
                                 'text-secondary' => $parte->estado === 'pendiente',
                             ])>
                                 {{ $parte->textoEstado() }}
@@ -150,7 +147,7 @@
                 </div>
                 <div class="inline-flex items-center rounded border-[1.5px] border-on-surface">
                     <button type="button" x-on:click="if (personas > 1) personas--" aria-label="Una persona menos" class="w-11 h-11 text-headline-sm">−</button>
-                    <span class="w-14 text-center">
+                    <span class="w-20 text-center">
                         <span class="block font-mono text-label-lg tabular-nums" x-text="personas">1</span>
                         <span class="block text-label-sm font-normal text-secondary">personas</span>
                     </span>
@@ -182,7 +179,7 @@
                     @endforeach
                 </p>
                 @if ($cuenta && $pedido->cuenta_id === null)
-                    <p class="mt-1 text-label-md text-amber-800">Pedido después de dividir: todavía no está en la cuenta.</p>
+                    <p class="mt-1 text-label-md text-aviso">Pedido después de dividir: todavía no está en la cuenta.</p>
                 @endif
             </li>
         @empty

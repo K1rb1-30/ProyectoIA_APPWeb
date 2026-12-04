@@ -28,15 +28,13 @@
 {{-- El título de la pantalla es la mesa: es lo que el camarero tiene que comprobar antes de enviar --}}
 <x-layouts.camarero :titulo="'Mesa '.$mesa->numero" seccion="mesas">
     <x-slot:acciones>
-        <a href="{{ route('camarero.mesas') }}" aria-label="Volver a mesas"
-           class="pulsable inline-flex items-center justify-center w-11 h-11 rounded border-[1.5px] border-secondary-fixed-dim hover:bg-surface-container-low">
-            <x-icono nombre="arrow_back" />
-        </a>
+        <a href="{{ route('camarero.mesas') }}"
+           class="inline-flex items-center min-h-[44px] font-semibold underline underline-offset-[3px] hover:text-primary">Volver a mesas</a>
     </x-slot:acciones>
 
     {{-- Subtítulo: qué se está haciendo y el estado de la mesa --}}
     <div class="flex items-baseline justify-between gap-space-md mb-space-md">
-        <h2 class="text-headline-sm">Nueva comanda</h2>
+        <h2 class="text-subtitulo">Nueva comanda</h2>
         <x-chip-estado :estado="$mesa->estado" />
     </div>
 
@@ -61,13 +59,13 @@
 
     {{-- Errores de validación (por ejemplo, un plato que se ha agotado mientras tanto) --}}
     @if ($errors->any())
-        <div role="alert" class="mb-space-md px-4 py-3 rounded bg-error-container text-on-error-container text-body-md">
+        <x-aviso tipo="error" role="alert" class="mb-space-md">
             <ul class="space-y-1">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach
             </ul>
-        </div>
+        </x-aviso>
     @endif
 
     @if ($categorias->isEmpty())

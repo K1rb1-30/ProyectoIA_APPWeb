@@ -17,7 +17,6 @@
             <div class="flex gap-2">
                 <x-boton-secundario x-on:click="window.close()">Cerrar</x-boton-secundario>
                 <x-boton-primario type="button" x-on:click="window.print()">
-                    <x-icono nombre="print" class="text-xl" />
                     Imprimir o guardar como PDF
                 </x-boton-primario>
             </div>

@@ -52,10 +52,9 @@
                       onsubmit="return confirm('¿Seguro que quieres eliminar la categoría «{{ $categoria->nombre }}»?')">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" title="Eliminar"
-                            class="inline-flex items-center justify-center w-12 h-12 rounded text-secondary hover:bg-error-container hover:text-error">
-                        <x-icono nombre="delete" />
-                        <span class="sr-only">Eliminar {{ $categoria->nombre }}</span>
+                    <button type="submit"
+                            class="inline-flex items-center min-h-[44px] text-leyenda font-normal text-secondary underline underline-offset-[3px] hover:text-error">
+                        Eliminar<span class="sr-only"> {{ $categoria->nombre }}</span>
                     </button>
                 </form>
             </div>

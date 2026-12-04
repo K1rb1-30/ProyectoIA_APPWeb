@@ -31,7 +31,7 @@
     <section aria-label="Resumen de hoy" class="flex flex-wrap bg-surface-container-lowest border border-outline-variant">
         <div class="flex-[2_1_320px] p-space-lg sm:p-8 border-b sm:border-b-0 sm:border-r border-outline-variant">
             <p class="text-label-lg text-secondary">Ventas del día</p>
-            <x-precio :centimos="$resumen['ventas_hoy']" class="block mt-2.5 font-mono text-[clamp(2.5rem,5vw,3.5rem)] leading-none font-semibold tracking-tight" />
+            <x-precio :centimos="$resumen['ventas_hoy']" class="block mt-2.5 font-mono text-display leading-none font-semibold tracking-tight" />
             <p class="mt-3.5 text-body-md text-on-surface-variant">
                 @if ($resumen['variacion'] !== null)
                     <span @class([
