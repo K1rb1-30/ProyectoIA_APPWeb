@@ -65,6 +65,18 @@
             @endauth
         </div>
 
+        {{-- Rediseño v2: franja verde «Listo para servir» con la mesa del primer
+             pedido listo. Usa los datos del polling (pedidos) que ya pide el
+             componente avisosCamarero; en la pantalla de avisos no hace falta. --}}
+        @if ($seccion !== 'avisos')
+            <a href="{{ route('camarero.avisos') }}" x-show="pedidos.length > 0" x-cloak role="status"
+               class="flex items-center gap-3 px-margin py-3.5 bg-exito-fondo border-b border-outline-variant">
+                <span class="w-2.5 h-2.5 shrink-0 rounded-full bg-exito" aria-hidden="true"></span>
+                <span class="flex-1"><strong class="font-bold text-exito">Listo para servir</strong> · Mesa <span class="font-mono font-semibold" x-text="pedidos[0]?.mesa"></span><span x-show="pedidos.length > 1" x-text="' y ' + (pedidos.length - 1) + ' más'"></span></span>
+                <span class="text-leyenda underline underline-offset-[3px]">Ver</span>
+            </a>
+        @endif
+
         {{-- pb-24 deja hueco para que la barra inferior no tape el final --}}
         <main class="flex-1 px-margin pt-space-lg pb-24">
             <header class="flex items-end justify-between gap-space-sm pb-3 mb-space-md border-b-2 border-on-surface">

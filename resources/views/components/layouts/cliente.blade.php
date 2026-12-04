@@ -55,8 +55,9 @@
             @if ($mesa)
                 {{-- Recuadro de la mesa, como el número que se escribe en una comanda --}}
                 <p class="flex flex-col items-center min-w-[64px] px-2.5 py-1.5 rounded border-[1.5px] border-on-surface bg-surface-container-lowest">
-                    <span class="text-leyenda text-secondary">MESA</span>
-                    <span class="font-mono text-[21px] font-semibold leading-none">{{ str_pad($mesa, 2, '0', STR_PAD_LEFT) }}</span>
+                    <span class="sr-only">Mesa {{ $mesa }}</span>
+                    <span class="text-leyenda text-secondary" aria-hidden="true">MESA</span>
+                    <span class="font-mono text-[21px] font-semibold leading-none" aria-hidden="true">{{ str_pad($mesa, 2, '0', STR_PAD_LEFT) }}</span>
                 </p>
             @endif
         </header>
