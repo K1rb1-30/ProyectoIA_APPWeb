@@ -41,16 +41,18 @@
 @endphp
 
 @if ($compacto)
-    <ol {{ $attributes->merge(['class' => 'grid grid-cols-3 border-t border-outline-variant']) }} aria-label="Pasos del alta">
+    {{-- Rediseño v2: cada paso con una raya encima (gruesa y de tinta en el actual).
+         Las rayas seguidas hacen de línea que une los pasos (ley de dirección común). --}}
+    <ol {{ $attributes->merge(['class' => 'flex flex-wrap gap-y-2']) }} aria-label="Pasos del alta">
         @foreach ($pasos as $indice => $paso)
             @php $esActual = $actual === $indice + 1; @endphp
             <li @class([
-                'pt-2 border-t-2 -mt-px',
+                'flex-[1_1_200px] flex flex-col gap-2 pt-3 border-t-[3px]',
                 'border-on-surface text-on-surface' => $esActual,
-                'border-transparent text-secondary' => ! $esActual,
+                'border-outline-variant text-secondary' => ! $esActual,
             ]) @if ($esActual) aria-current="step" @endif>
-                <span class="font-mono text-label-sm">{{ sprintf('%02d', $indice + 1) }}</span>
-                <span class="block text-label-md">{{ $paso['corto'] }}</span>
+                <span class="font-mono text-leyenda">{{ $esActual ? 'PASO '.($indice + 1).' DE '.count($pasos) : 'PASO '.($indice + 1) }}</span>
+                <span @class(['font-bold' => $esActual])>{{ $paso['titulo'] }}</span>
             </li>
         @endforeach
     </ol>
@@ -64,7 +66,7 @@
                 'border-b border-b-outline-variant' => $loop->last,
             ])>
                 {{-- Número del paso en letra de ticket: 01, 02, 03 --}}
-                <span class="w-12 font-mono text-label-lg text-primary-container">{{ sprintf('%02d', $indice + 1) }}</span>
+                <span class="w-16 font-mono text-subtitulo font-semibold text-primary-container">{{ sprintf('%02d', $indice + 1) }}</span>
                 <div class="flex-[1_1_320px]">
                     <h3 class="text-headline-sm">{{ $paso['titulo'] }}</h3>
                     <p class="mt-1.5 text-body-md text-on-surface-variant">{{ $paso['texto'] }}</p>

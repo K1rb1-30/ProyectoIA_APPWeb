@@ -1,11 +1,11 @@
 {{-- Recuperar contraseña: se pide el correo y se envía un enlace para elegir una nueva --}}
 <x-guest-layout>
-    <div class="mb-10 space-y-2">
-        <h1 class="text-headline-lg">Recuperar la contraseña</h1>
-        <p class="text-body-lg text-secondary">
+    <x-slot name="cabecera">
+        <h1 class="text-titulo">Recuperar la contraseña</h1>
+        <p class="text-secondary">
             {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
         </p>
-    </div>
+    </x-slot>
 
     <x-auth-session-status class="mb-4" :status="session('status')" />
 

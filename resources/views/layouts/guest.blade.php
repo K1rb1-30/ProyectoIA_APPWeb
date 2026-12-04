@@ -1,49 +1,55 @@
 {{--
-    Layout de las páginas sin sesión iniciada: login, recuperar contraseña,
-    restablecerla, confirmarla y verificar el correo.
-    Pantalla partida: a la izquierda un panel de tinta con una frase corta
-    (en el móvil pasa a ser una franja arriba) y a la derecha el formulario,
-    que es el contenido de cada vista ($slot).
+    Layout de las páginas sin sesión iniciada: login, alta del restaurante,
+    recuperar contraseña, restablecerla, confirmarla, verificar el correo y
+    emparejar un dispositivo.
 
     Se usa con <x-guest-layout> (lo trae Breeze: app/View/Components/GuestLayout.php).
 
-    Rediseño «Comanda impresa» (rama 21): sin degradados, brillos, pastillas
-    ni tarjetas de cifras. Solo el nombre, una frase y para quién es el acceso.
+    Rediseño v2 (pantalla «Registro del restaurante» del lienzo):
+    - Arriba, una cabecera fina con el logo y, a la derecha, un enlace
+      (slot "enlaceCabecera", por ejemplo «¿Ya tienes cuenta? Entrar»).
+    - Opcional, los pasos numerados del alta (slot "pasos").
+    - Debajo, dos columnas: a la izquierda el título y la explicación (slot
+      "cabecera") y a la derecha el formulario en una hoja blanca ($slot).
+      En el móvil la columna del título queda encima del formulario.
+
+    Uso:
+        <x-guest-layout>
+            <x-slot name="cabecera">
+                <h1 class="text-titulo">Acceso del personal</h1>
+                <p class="text-secondary">Administración del restaurante.</p>
+            </x-slot>
+            <form>...</form>
+        </x-guest-layout>
 --}}
 <x-layouts.base>
-    <div class="min-h-screen flex flex-col lg:flex-row">
-        {{-- Panel de tinta. En el móvil se queda arriba, más bajo y sin la frase grande. --}}
-        <div class="lg:w-5/12 flex flex-col justify-between gap-space-lg px-6 py-5 sm:px-10 lg:p-12 bg-inverse-surface text-inverse-on-surface">
-            <a href="{{ route('inicio') }}" class="text-headline-md font-extrabold tracking-tight">{{ config('app.name', 'MesaYa') }}<span class="text-inverse-primary">.</span></a>
-
-            <div class="hidden lg:block">
-                <p class="text-[52px] leading-[1.02] tracking-[-0.04em] font-extrabold">Buen servicio.</p>
-                <p class="mt-5 max-w-sm text-body-lg text-secondary-fixed-dim">
-                    {{-- Slot opcional "frase" (rama 24): el alta del restaurante pone la suya. --}}
-                    @isset($frase)
-                        {{ $frase }}
-                    @else
-                        {{-- Rama 25: aquí solo entra la administración. Los camareros
-                             (PIN) y la cocina (tablet) entran desde los dispositivos. --}}
-                        Entra con el correo y la contraseña de administración de tu restaurante. Los camareros y la cocina entran desde los dispositivos del bar.
-                    @endisset
-                </p>
+    <div class="min-h-screen flex flex-col">
+        <header class="border-b border-outline-variant">
+            <div class="max-w-[1040px] mx-auto flex flex-wrap items-center justify-between gap-x-space-md gap-y-1 px-6 min-h-[72px]">
+                <a href="{{ route('inicio') }}" class="text-[21px] font-extrabold tracking-tight">{{ config('app.name', 'MesaYa') }}<span class="text-primary-container">.</span></a>
+                @isset($enlaceCabecera)
+                    <p class="text-secondary">{{ $enlaceCabecera }}</p>
+                @endisset
             </div>
+        </header>
 
-            <p class="hidden lg:block font-mono text-label-md font-normal text-outline">
-                ¿Eres cliente? No necesitas cuenta: escanea el QR de tu mesa.
-            </p>
-        </div>
+        <main class="flex-1 w-full max-w-[1040px] mx-auto px-6 pt-10 md:pt-12 pb-16 md:pb-[72px] flex flex-col gap-10">
+            {{ $pasos ?? '' }}
 
-        {{-- Formulario de cada vista --}}
-        <div class="flex-1 flex flex-col px-6 py-10 sm:px-10 lg:p-12">
-            <div class="w-full max-w-md mx-auto my-auto">
-                {{ $slot }}
+            <div class="flex flex-wrap items-start gap-x-16 gap-y-10">
+                <div class="flex-[1_1_300px] flex flex-col gap-3">
+                    {{ $cabecera ?? '' }}
+                    {{-- Recordatorio para los clientes, que nunca necesitan cuenta --}}
+                    <p class="mt-space-md text-leyenda font-normal text-secondary">
+                        ¿Eres cliente? No necesitas cuenta: escanea el QR de tu mesa.
+                    </p>
+                </div>
+
+                {{-- Formulario de cada vista, en una hoja blanca --}}
+                <div class="flex-[2_1_460px] min-w-0 p-6 md:p-8 bg-surface-container-lowest border border-outline-variant rounded">
+                    {{ $slot }}
+                </div>
             </div>
-
-            <p class="mt-10 text-center text-body-md text-secondary">
-                © {{ date('Y') }} {{ config('app.name', 'MesaYa') }} · Práctica de DAW M0617
-            </p>
-        </div>
+        </main>
     </div>
 </x-layouts.base>

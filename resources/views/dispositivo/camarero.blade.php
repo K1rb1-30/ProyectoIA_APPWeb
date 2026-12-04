@@ -14,16 +14,13 @@
     naranja («Entrar»).
 --}}
 <x-guest-layout>
-    <div class="mb-space-lg">
-        <h1 class="text-headline-lg">{{ $dispositivo->restaurante->nombre }}</h1>
-        <p class="mt-2 text-body-lg text-secondary">Toca tu nombre y escribe tu PIN.</p>
-    </div>
+    <x-slot name="cabecera">
+        <h1 class="text-titulo">{{ $dispositivo->restaurante->nombre }}</h1>
+        <p class="text-secondary">Toca tu nombre y escribe tu PIN.</p>
+    </x-slot>
 
-    @if (session('estado'))
-        <div role="status" class="mb-space-md px-4 py-3 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant text-body-md">
-            {{ session('estado') }}
-        </div>
-    @endif
+    {{-- Mensaje de una sola vez (por ejemplo, al cambiar de camarero) --}}
+    <x-mensajes-sesion />
 
     @if ($camareros->isEmpty())
         <p class="text-body-lg">Todavía no hay camareros. El administrador los crea en «Personal» con su nombre y un PIN.</p>

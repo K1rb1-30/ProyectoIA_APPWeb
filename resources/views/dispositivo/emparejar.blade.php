@@ -5,12 +5,12 @@
     Usa el layout del login (pantalla partida), como el resto de accesos.
 --}}
 <x-guest-layout>
-    <div class="mb-10">
-        <h1 class="text-headline-lg">Emparejar dispositivo</h1>
-        <p class="mt-2 text-body-lg text-secondary">
+    <x-slot name="cabecera">
+        <h1 class="text-titulo">Emparejar dispositivo</h1>
+        <p class="text-secondary">
             Pide el código al administrador del restaurante: lo genera en «Dispositivos».
         </p>
-    </div>
+    </x-slot>
 
     <form method="POST" action="{{ route('dispositivo.emparejar') }}" class="space-y-5">
         @csrf
