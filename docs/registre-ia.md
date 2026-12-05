@@ -564,3 +564,11 @@ Se rellena en cada sesión de trabajo, no al final. Mínimo 15 entradas.
 - **Prompt:** "En la landing los botones de ver una carta de ejemplo y como funciona haz que esten en la misma linea [...] ponlas debajo del boton principal, la barra lateral de la dashboard haz que siempre este fija a tamaño de la pantalla [...]" (con dos capturas)
 - **Resultado:** `inicio.blade.php`: el botón «Da de alta tu restaurante» arriba y, debajo, «Ver una carta de ejemplo» y «Cómo funciona» juntos en una fila. `layouts/admin.blade.php`: en escritorio el menú lateral queda fijo con `sticky top-0 h-screen` (y scroll propio solo si la pantalla es muy baja). Comprobado en el navegador a 1440×900 · ¿funcionó?: PENDIENTE DE REVISAR
 - **Enlace:** PENDIENTE
+
+### Entrada 70
+- **Fecha y autor:** 05/12/2026 – Gabriel
+- **Herramienta:** Claude Code
+- **Objetivo:** Actualizar las dependencias con avisos de `composer audit` y `npm audit --omit=dev`
+- **Prompt:** "composer audit da 14 avisos en laravel/framework [...] y npm audit --omit=dev da 1 aviso alto en ws. Crea una rama feature/actualizar-dependencias desde main, actualiza solo lo necesario [...], pasa los tests y el build y vuelve a pasar las dos auditorías"
+- **Resultado:** Rama `feature/actualizar-dependencias`: `laravel/framework` de 13.42.0 a 13.45.0 (`composer update laravel/framework`) y `ws` de 8.22.2 a 8.23.1 (`npm update ws`). Solo cambian `composer.lock` y `package-lock.json`, sin paquetes nuevos. Las dos auditorías sin avisos y `npm run build` correcto. **Los tests no se han podido pasar**: en el worktree no hay `.env` y MySQL rechaza la conexión sin contraseña (16 pasan, 367 fallan por la conexión). La entrada 69, `06-proves.md` apartado 5 y la fila del plan están en `feature/revision-documentacion`, que aún no está en `main` · ¿funcionó?: PENDIENTE DE REVISAR
+- **Enlace:** PENDIENTE
