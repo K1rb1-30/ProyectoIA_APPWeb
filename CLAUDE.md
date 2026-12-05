@@ -9,7 +9,7 @@ Práctica de clase **DAW M0617 – Vibe Coding I**, hecha por parejas. **Present
 - La cuenta se divide por persona y se paga con tarjeta (Stripe test) o en efectivo.
 - Cada restaurante se da de alta solo en `/registro` y paga una suscripción mensual (con prueba gratuita).
 
-**Estado (01/12/2026):** el MVP (v0.1) y la v1.0 están terminados y en `main`, con 383 tests en verde. La v1.0 ya está en `CHANGELOG.md`; falta crear la etiqueta `v1.0`. Lo que queda es preparar la demo y los arreglos que salgan. Las funcionalidades añadidas después de la propuesta están en la sección «Funcionalidades».
+**Estado (05/12/2026):** el MVP (v0.1) y la v1.0 están terminados, etiquetados y en `main`, con 383 tests en verde. Después entró el rediseño v2 (v1.1 en `CHANGELOG.md`, sin etiqueta). Lo que queda es preparar la demo y los arreglos que salgan. Las funcionalidades añadidas después de la propuesta están en la sección «Funcionalidades».
 
 La propuesta completa está en `docs/01-proposta.md`, los requisitos en `docs/02-requisits.md` y el diseño en `docs/03-disseny.md`. **Léelos antes de implementar una funcionalidad.**
 
@@ -135,7 +135,7 @@ Reglas:
 - URL fija del QR: `/r/{slug}/mesa/{numero}`.
 
 ## Diseño visual (obligatorio para cualquier vista)
-La web sigue el sistema de diseño **«Comanda impresa»** (rediseño de noviembre de 2026, ramas 19 a 23). **Manda `docs/design/DesignFrontend/DESIGN.md`**.
+La web sigue el sistema de diseño **«Comanda impresa»** (rediseño de noviembre de 2026, ramas 19 a 23, y su versión 2 de diciembre, rama 30). **Manda `docs/design/DesignFrontend/DESIGN.md`**.
 - **Antes de crear o modificar una vista Blade**, lee `docs/design/DesignFrontend/DESIGN.md` (colores, tipografía, jerarquía y componentes) y mira una vista ya rediseñada del mismo rol para copiar su estructura.
 - Las carpetas `<rol>/<pantalla>/` de `docs/design/DesignFrontend/` (con `screen.png` y `code.html`) son del **diseño anterior** de Google Stitch: sirven para saber **qué contenido** lleva cada pantalla, **no su aspecto**. No copies sus clases.
 - Normas que no se saltan: un solo botón naranja (`bg-primary-container`) por pantalla; un dato principal en grande; listas en filas con líneas en vez de tarjetas apiladas; títulos alineados a la izquierda; estados con punto + palabra; sin iconos decorativos, pastillas-etiqueta, degradados ni brillos.
@@ -193,7 +193,7 @@ Al terminar cada tarea, **añade una entrada al final de `docs/registre-ia.md`**
 Nosotros revisamos la entrada, decidimos si funcionó y ponemos el enlace a la PR.
 
 ## Documentación del repo
-`README.md` · `docs/01-proposta.md` · `docs/02-requisits.md` · `docs/03-disseny.md` · `docs/04-installacio.md` · `docs/05-manual-usuari.md` · `docs/06-proves.md` (tests, pruebas manuales y revisión de seguridad) · `docs/plan-de-trabajo.md` · `docs/registre-ia.md` · `CHANGELOG.md` (v0.1 y v1.0) · capturas en `docs/capturas/`
+`README.md` · `docs/01-proposta.md` · `docs/02-requisits.md` · `docs/03-disseny.md` · `docs/04-installacio.md` · `docs/05-manual-usuari.md` · `docs/06-proves.md` (tests, pruebas manuales y revisión de seguridad) · `docs/plan-de-trabajo.md` · `docs/registre-ia.md` · `CHANGELOG.md` (v0.1, v1.0 y v1.1) · capturas en `docs/capturas/`
 
 Si un cambio afecta a la instalación, a la API o al uso, avisa de qué documento hay que actualizar.
 
