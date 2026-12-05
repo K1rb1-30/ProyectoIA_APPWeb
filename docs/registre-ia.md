@@ -579,4 +579,4 @@ Se rellena en cada sesión de trabajo, no al final. Mínimo 15 entradas.
 - **Objetivo:** Actualizar las dependencias con avisos de `composer audit` y `npm audit --omit=dev`
 - **Prompt:** "composer audit da 14 avisos en laravel/framework [...] y npm audit --omit=dev da 1 aviso alto en ws. Crea una rama feature/actualizar-dependencias desde main, actualiza solo lo necesario [...], pasa los tests y el build y vuelve a pasar las dos auditorías"
 - **Resultado:** Rama `feature/actualizar-dependencias`: `laravel/framework` de 13.42.0 a 13.45.0 (`composer update laravel/framework`) y `ws` de 8.22.2 a 8.23.1 (`npm update ws`). Solo cambian `composer.lock` y `package-lock.json`, sin paquetes nuevos. Las dos auditorías sin avisos y `npm run build` correcto. 383 tests en verde (el usuario copió su `.env` al worktree, que no lo traía). Con la PR #65 ya en `main`, actualizados `06-proves.md` (apartado 5) y el plan · ¿funcionó?: PENDIENTE DE REVISAR
-- **Enlace:** PENDIENTE
+- **Enlace:** [#66](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/66)
