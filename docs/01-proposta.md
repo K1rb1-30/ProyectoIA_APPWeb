@@ -120,3 +120,19 @@ Usaremos herramientas de IA (Claude) para generar y explicar código, redactar d
 ---
 
 > **Cambios respecto a la propuesta inicial** (23/11/2026): se usa **Laravel 13** (la versión estable al crear el proyecto) en lugar de Laravel 12, y **MySQL también en local** en lugar de SQLite, para trabajar igual que en producción. Breeze instala **Tailwind CSS 3**, la misma versión que usan las maquetas de diseño.
+
+---
+
+## 12. Estado a 05/12/2026
+
+El texto de arriba es la propuesta tal como se planteó. Esto es lo que hay hoy en `main`.
+
+| Propuesto | Estado | Cómo ha quedado |
+|---|---|---|
+| MVP, puntos 1 a 8 | ✅ Hecho | La cocina ya no tiene cuenta (es una tablet emparejada) y los camareros entran con su nombre y un PIN |
+| Entrega final, puntos 9 a 15 | ✅ Hecho | El pedido que hace el cliente desde el QR se paga con tarjeta al hacerlo |
+| QR descargable en PDF | ✅ Hecho | Con una página imprimible y «Guardar como PDF» del navegador |
+| Despliegue en Railway o Laravel Cloud | ❌ No hecho | La demo se hace en local; el despliegue queda aparcado |
+| Extras: reserva, reserva con plato, plano de mesas, ticket PDF y modo oscuro | ❌ No empezados | Quedan como mejoras futuras |
+
+**Añadido sobre la marcha** (no estaba en la propuesta): panel del administrador, gestión del personal, dispositivos emparejados, alta de restaurantes con suscripción y prueba gratuita, cobros con la cuenta de Stripe de cada restaurante, primeros pasos, configuración asistida, página de inicio y rediseño visual. El detalle está en [`02-requisits.md`](02-requisits.md).
