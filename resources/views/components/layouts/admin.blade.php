@@ -12,14 +12,11 @@
     - "acciones" (opcional) pone botones a la derecha del título.
     - "subtitulo" (opcional) pone una línea pequeña debajo del título.
 
-    Rediseño «Comanda impresa» (rama 22): el título de la página va en grande
-    encima del contenido (antes iba en una barra superior), el menú es solo
-    texto (sin iconos) y la opción activa es un bloque de tinta.
-
-    Rediseño v2: la opción activa es blanca con una raya de tinta a la
-    izquierda (shadow-seleccion-izq) y en negrita; las demás, iguales entre sí
-    (ley de semejanza). El título lleva debajo la línea gruesa de tinta.
-    El slot "antetitulo" (opcional) pone una frase pequeña encima del título.
+    Diseño «Comanda impresa» (ramas 22 y 30): menú lateral solo con texto, con
+    la opción activa en blanco, en negrita y con una raya de tinta a la
+    izquierda (shadow-seleccion-izq). El título va en grande encima del
+    contenido, con la línea gruesa de tinta debajo. El slot "antetitulo"
+    (opcional) pone una frase pequeña encima del título.
 --}}
 @props(['titulo' => 'Panel'])
 
