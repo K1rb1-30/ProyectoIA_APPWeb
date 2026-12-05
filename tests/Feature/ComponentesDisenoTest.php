@@ -45,6 +45,6 @@ class ComponentesDisenoTest extends TestCase
     {
         $this->blade('<x-badge-alergeno critico>Frutos secos</x-badge-alergeno>')
             ->assertSee('Frutos secos')
-            ->assertSee('text-red-700', false);
+            ->assertSee('text-error', false); // rojo del tema (tailwind.config.js)
     }
 }

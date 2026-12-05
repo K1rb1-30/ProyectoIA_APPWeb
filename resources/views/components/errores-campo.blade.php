@@ -5,7 +5,7 @@
 @props(['nombre'])
 
 @if ($errors->has($nombre))
-    <ul {{ $attributes->merge(['class' => 'mt-1.5 space-y-1 text-body-md text-error']) }}>
+    <ul {{ $attributes->merge(['class' => 'mt-1.5 space-y-1 text-leyenda text-error']) }}>
         @foreach ($errors->get($nombre) as $mensajes)
             {{-- Con comodines (alergenos.*) get() devuelve listas dentro de la lista --}}
             @foreach ((array) $mensajes as $mensaje)

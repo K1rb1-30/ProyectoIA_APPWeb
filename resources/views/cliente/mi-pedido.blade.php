@@ -38,27 +38,24 @@
 
     {{-- Aviso al volver de Stripe sin pagar (rama 15) --}}
     @if (session('estado'))
-        <div role="status" class="mt-space-md px-4 py-3 rounded bg-amber-50 text-amber-900 text-body-md">
-            {{ session('estado') }}
-        </div>
+        <x-aviso role="status" class="mt-space-md">{{ session('estado') }}</x-aviso>
     @endif
 
     {{-- Errores al enviar (por ejemplo, un plato que se ha agotado mientras tanto) --}}
     @if ($errors->any())
-        <div role="alert" class="mt-space-md px-4 py-3 rounded bg-error-container text-on-error-container text-body-md">
+        <x-aviso tipo="error" role="alert" class="mt-space-md">
             <ul>
                 @foreach ($errors->all() as $mensaje)
                     <li>{{ $mensaje }}</li>
                 @endforeach
             </ul>
-        </div>
+        </x-aviso>
     @endif
 
     {{-- Platos que estaban en el carrito pero ya no están disponibles --}}
-    <div x-show="quitados > 0" x-cloak role="status"
-         class="mt-space-md px-4 py-3 rounded bg-amber-50 text-amber-900 text-body-md">
+    <x-aviso x-show="quitados > 0" x-cloak role="status" class="mt-space-md">
         Hemos quitado de tu pedido algún plato que ya no está disponible.
-    </div>
+    </x-aviso>
 
     {{-- Carrito vacío --}}
     <div x-show="articulos() === 0" class="py-space-xl">
@@ -118,7 +115,7 @@
         {{-- Total, en grande --}}
         <div class="mt-space-md flex items-baseline justify-between gap-space-md">
             <span class="text-headline-sm">Total</span>
-            <span class="font-mono text-[32px] leading-none font-semibold tracking-tight" x-text="euros(totalCentimos())"></span>
+            <span class="font-mono text-[34px] leading-none font-semibold tracking-tight" x-text="euros(totalCentimos())"></span>
         </div>
         <p class="mt-1 text-right text-label-md font-normal text-secondary">
             IVA incluido · <span x-text="articulos()"></span> uds.{{ $aceptaTarjeta ? ' · Se paga ahora con tarjeta.' : '' }}
@@ -133,7 +130,7 @@
 
             <div class="sticky bottom-[72px] mt-space-lg">
                 <button type="submit" x-bind:disabled="enviando"
-                        class="pulsable w-full flex items-center justify-between gap-space-md min-h-[56px] px-5 rounded bg-primary-container text-on-primary shadow-nivel-2 hover:bg-primary disabled:opacity-60">
+                        class="pulsable w-full flex items-center justify-between gap-space-md min-h-[56px] px-5 rounded bg-primary-container text-on-primary shadow-boton shadow-nivel-2 hover:bg-primary disabled:opacity-60">
                     <span class="text-label-lg font-bold" x-text="enviando ? 'Abriendo el pago…' : 'Pagar y enviar a cocina'">Pagar y enviar a cocina</span>
                     <span class="font-mono text-label-lg" x-text="euros(totalCentimos())"></span>
                 </button>

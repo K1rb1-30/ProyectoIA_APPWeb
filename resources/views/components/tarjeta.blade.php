@@ -7,6 +7,6 @@
     agrupar de verdad (un formulario, un resumen). Para listas de cosas
     parecidas (platos, pedidos) mejor filas separadas por líneas.
 --}}
-<div {{ $attributes->merge(['class' => 'bg-surface-container-lowest rounded border border-outline-variant shadow-nivel-1 p-space-md sm:p-space-lg']) }}>
+<div {{ $attributes->merge(['class' => 'bg-surface-container-lowest rounded border border-outline-variant p-space-md sm:p-space-xl']) }}>
     {{ $slot }}
 </div>

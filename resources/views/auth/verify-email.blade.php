@@ -1,11 +1,11 @@
 {{-- Aviso de que hay que verificar el correo, con botón para reenviar el enlace --}}
 <x-guest-layout>
-    <div class="mb-10 space-y-2">
-        <h1 class="text-headline-lg">Verifica tu correo</h1>
-        <p class="text-body-lg text-secondary">
+    <x-slot name="cabecera">
+        <h1 class="text-titulo">Verifica tu correo</h1>
+        <p class="text-secondary">
             {{ __('Thanks for signing up! Before getting started, could you verify your email address by clicking on the link we just emailed to you? If you didn\'t receive the email, we will gladly send you another.') }}
         </p>
-    </div>
+    </x-slot>
 
     @if (session('status') == 'verification-link-sent')
         <x-auth-session-status class="mb-4" :status="__('A new verification link has been sent to the email address you provided during registration.')" />

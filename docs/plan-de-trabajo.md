@@ -411,6 +411,22 @@ La rama 5 necesita la 3 y la 4. Mientras tanto, la persona B puede cerrar la 1 c
 
 **Tests:** `ConfiguracionAsistidaTest` (5).
 
+### 30. `feature/rediseno-v2` 🟠
+- **Quién:** Gabriel · **Estado:** hecha, sin PR todavía (04/12/2026).
+- Versión 2 de «Comanda impresa» según el lienzo «MesaYa · Rediseño según la teoría de diseño UI»: las 8 pantallas del lienzo (inicio, registro, carta y cuenta del cliente, mesas del camarero, cocina, panel y carta del admin) y el resto de pantallas con las mismas reglas.
+
+**Decisiones (04/12/2026)**
+1. **Escala de Fibonacci** (13 · 21 · 34 · 55 · 89 px) con variables CSS en `resources/css/app.css`: en el móvil baja un escalón. Los nombres antiguos (`headline-lg`, `body-md`...) se mantienen y apuntan a la escala nueva, para no romper vistas.
+2. **Colores semánticos** `exito`, `aviso` e `info` con su fondo claro, y sombras nuevas (`shadow-boton`, `shadow-seleccion*`, `shadow-ticket`). Todo en `tailwind.config.js`.
+3. **Sin iconos decorativos**: volver y eliminar se escriben con palabras. Componente nuevo `x-aviso` (franja con punto).
+4. Explicación completa en `docs/design/DesignFrontend/DESIGN.md`.
+
+**Tests:** los mismos 383; solo se ha cambiado `ComponentesDisenoTest` (el rojo del alérgeno crítico ahora es el `text-error` del tema).
+
+**Lo que sale en el lienzo pero no existe en la app (para otra rama):**
+- `feature/buscador-carta`: buscador de platos en la carta del admin.
+- `feature/por-cobrar-mesas`: importe «Por cobrar» en cada mesa ocupada de la pantalla de mesas del camarero (el controlador todavía no lo calcula).
+
 ---
 
 ## 3. Decisiones pendientes

@@ -1,11 +1,11 @@
 {{-- Laravel pide confirmar la contraseña antes de entrar en zonas sensibles --}}
 <x-guest-layout>
-    <div class="mb-10 space-y-2">
-        <h1 class="text-headline-lg">Confirma tu contraseña</h1>
-        <p class="text-body-lg text-secondary">
+    <x-slot name="cabecera">
+        <h1 class="text-titulo">Confirma tu contraseña</h1>
+        <p class="text-secondary">
             {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
         </p>
-    </div>
+    </x-slot>
 
     <form method="POST" action="{{ route('password.confirm') }}" class="space-y-4">
         @csrf

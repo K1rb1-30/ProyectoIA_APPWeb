@@ -132,7 +132,7 @@
             @endforeach
 
             <a href="{{ route('cliente.carta', $rutaMesa) }}"
-               class="pulsable flex items-center justify-center min-h-[56px] rounded bg-primary-container text-on-primary text-label-lg font-bold hover:bg-primary">
+               class="pulsable flex items-center justify-center min-h-[56px] rounded bg-primary-container text-on-primary shadow-boton text-label-lg font-bold hover:bg-primary">
                 Pedir algo más
             </a>
         </div>

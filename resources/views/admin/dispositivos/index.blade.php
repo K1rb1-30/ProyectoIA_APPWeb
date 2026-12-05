@@ -38,7 +38,7 @@
     @if ($codigoNuevo)
         <section aria-label="Código para emparejar" class="mb-space-xl p-space-lg sm:p-8 bg-surface-container-lowest border border-outline-variant">
             <p class="text-label-lg text-secondary">Código para «{{ $codigoNuevo['nombre'] }}»</p>
-            <p class="mt-2 font-mono text-[clamp(2.5rem,7vw,4rem)] leading-none font-semibold tracking-[0.08em]">{{ $codigoNuevo['codigo'] }}</p>
+            <p class="mt-2 font-mono text-display leading-none font-semibold tracking-[0.08em]">{{ $codigoNuevo['codigo'] }}</p>
             <p class="mt-space-md text-body-md text-on-surface-variant">
                 En el dispositivo, abre <span class="font-mono">{{ route('dispositivo') }}</span> y escribe este código.
                 Vale hasta las <span class="font-mono">{{ $codigoNuevo['caduca'] }}</span> y solo sirve una vez.
@@ -121,7 +121,7 @@
                                 <div class="flex-1 min-w-0">
                                     <p class="text-label-lg">{{ $dispositivo->nombre }}</p>
                                     {{-- Estado con punto + palabra --}}
-                                    <p class="inline-flex items-center gap-2 text-body-md {{ $dispositivo->codigoVigente() ? 'text-amber-800' : 'text-secondary' }}">
+                                    <p class="inline-flex items-center gap-2 text-body-md {{ $dispositivo->codigoVigente() ? 'text-aviso' : 'text-secondary' }}">
                                         <span class="w-2 h-2 rounded-full {{ $dispositivo->codigoVigente() ? 'bg-estado-pendiente' : 'border-2 border-outline' }}" aria-hidden="true"></span>
                                         {{ $tipos[$dispositivo->tipo]['texto'] }} ·
                                         @if ($dispositivo->codigoVigente())

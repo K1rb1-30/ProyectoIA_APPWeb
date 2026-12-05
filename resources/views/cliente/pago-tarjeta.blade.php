@@ -22,8 +22,8 @@
 
     {{-- Dato principal: lo que pagas tú --}}
     <section class="mt-space-md pb-space-md border-b-2 border-on-surface">
-        <h1 class="text-headline-sm">Tu parte (Persona {{ $parte->persona }} de {{ $totalPersonas }})</h1>
-        <x-precio :centimos="$parte->importe_centimos" class="block mt-2 font-mono text-[52px] leading-none font-semibold tracking-tight" />
+        <h1 class="text-subtitulo">Tu parte (Persona {{ $parte->persona }} de {{ $totalPersonas }})</h1>
+        <x-precio :centimos="$parte->importe_centimos" class="block mt-2 font-mono text-[55px] leading-none font-semibold tracking-tight" />
         <p class="mt-2 text-body-md text-secondary">Mesa {{ $mesa->numero }} · {{ $restaurante->nombre }} · IVA incluido</p>
     </section>
 
@@ -45,7 +45,7 @@
           x-data="{ enviando: false }" x-on:submit="enviando = true" class="mt-space-lg">
         @csrf
         <button type="submit" x-bind:disabled="enviando"
-                class="pulsable w-full flex items-center justify-center min-h-[56px] rounded bg-primary-container text-on-primary text-label-lg font-bold shadow-nivel-2 hover:bg-primary disabled:opacity-60">
+                class="pulsable w-full flex items-center justify-center min-h-[56px] rounded bg-primary-container text-on-primary shadow-boton text-label-lg font-bold shadow-nivel-2 hover:bg-primary disabled:opacity-60">
             <span x-text="enviando ? 'Abriendo Stripe…' : @js('Pagar '.number_format($parte->importe_centimos / 100, 2, ',', '.').' € de forma segura')">
                 Pagar <x-precio :centimos="$parte->importe_centimos" /> de forma segura
             </span>

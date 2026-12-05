@@ -9,6 +9,6 @@
 --}}
 @props(['critico' => false])
 
-<span {{ $attributes->merge(['class' => 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm border text-label-sm whitespace-nowrap '.($critico ? 'border-red-200 bg-red-50 text-red-700' : 'border-outline-variant text-on-surface-variant')]) }}>
+<span {{ $attributes->merge(['class' => 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm border text-label-sm whitespace-nowrap '.($critico ? 'border-error/30 bg-error-container text-error' : 'border-outline-variant text-on-surface-variant')]) }}>
     {{ $slot }}
 </span>

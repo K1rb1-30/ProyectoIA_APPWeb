@@ -16,6 +16,11 @@
     Rediseño «Comanda impresa» (rama 23): la mesa va pequeña en letra de ticket
     y el nombre del restaurante, en grande, como la cabecera de una carta
     impresa. La pestaña activa se marca con una raya naranja arriba.
+
+    Rediseño v2: el nombre del restaurante va pequeño arriba a la izquierda y
+    la mesa, en un recuadro con su número en letra de ticket a la derecha.
+    Cada pantalla pone su propio título (h1) debajo. La barra de abajo es solo
+    texto: la pestaña activa en negrita con una raya de tinta encima.
 --}}
 @props(['restaurante' => null, 'mesa' => null, 'seccion' => 'carta', 'titulo' => null, 'enlaceCarta' => '#', 'enlacePedido' => '#'])
 
@@ -26,9 +31,9 @@
     $rutaMesa = request()->route('slug') ? ['slug' => request()->route('slug'), 'numero' => request()->route('numero')] : null;
 
     $pestanas = [
-        ['clave' => 'carta', 'texto' => 'Carta', 'icono' => 'restaurant_menu', 'enlace' => $rutaMesa ? route('cliente.carta', $rutaMesa) : $enlaceCarta],
-        ['clave' => 'pedido', 'texto' => 'Mi pedido', 'icono' => 'receipt_long', 'enlace' => $rutaMesa ? route('cliente.pedido', $rutaMesa) : $enlacePedido],
-        ['clave' => 'cuenta', 'texto' => 'Cuenta', 'icono' => 'payments', 'enlace' => $rutaMesa ? route('cliente.cuenta', $rutaMesa) : '#'],
+        ['clave' => 'carta', 'texto' => 'Carta', 'enlace' => $rutaMesa ? route('cliente.carta', $rutaMesa) : $enlaceCarta],
+        ['clave' => 'pedido', 'texto' => 'Mi pedido', 'enlace' => $rutaMesa ? route('cliente.pedido', $rutaMesa) : $enlacePedido],
+        ['clave' => 'cuenta', 'texto' => 'Cuenta', 'enlace' => $rutaMesa ? route('cliente.cuenta', $rutaMesa) : '#'],
     ];
 @endphp
 
@@ -45,21 +50,20 @@
             </div>
         @endif
 
-        <header class="px-5 pt-6 pb-2">
+        <header class="flex items-center justify-between gap-space-md px-5 pt-6 pb-2">
+            <p class="text-leyenda text-secondary truncate">{{ $restaurante ?? config('app.name', 'MesaYa') }}</p>
             @if ($mesa)
-                <p class="font-mono text-label-md font-normal uppercase tracking-wide text-secondary">Mesa {{ $mesa }}</p>
+                {{-- Recuadro de la mesa, como el número que se escribe en una comanda --}}
+                <p class="flex flex-col items-center min-w-[64px] px-2.5 py-1.5 rounded border-[1.5px] border-on-surface bg-surface-container-lowest">
+                    <span class="sr-only">Mesa {{ $mesa }}</span>
+                    <span class="text-leyenda text-secondary" aria-hidden="true">MESA</span>
+                    <span class="font-mono text-[21px] font-semibold leading-none" aria-hidden="true">{{ str_pad($mesa, 2, '0', STR_PAD_LEFT) }}</span>
+                </p>
             @endif
-            {{-- En la carta el nombre es el título de la pantalla (grande); en las demás
-                 pantallas, que ya tienen su propio título, va más pequeño --}}
-            <p @class([
-                'mt-1 font-extrabold tracking-tight',
-                'text-[32px] leading-none tracking-[-0.04em]' => $seccion === 'carta',
-                'text-headline-sm' => $seccion !== 'carta',
-            ])>{{ $restaurante ?? config('app.name', 'MesaYa') }}</p>
         </header>
 
         {{-- pb-40 deja hueco para la barra fija y la navegación inferior --}}
-        <main class="flex-1 px-5 pt-space-md pb-40">
+        <main class="flex-1 px-5 pt-space-sm pb-40">
             {{ $slot }}
         </main>
 
@@ -76,12 +80,11 @@
                         @php $activa = $pestana['clave'] === $seccion; @endphp
                         <a href="{{ $pestana['enlace'] }}"
                            @class([
-                               'flex flex-col items-center justify-center gap-0.5 min-h-[60px] -mt-px border-t-[3px] text-label-sm transition-colors',
-                               'border-primary-container text-on-surface' => $activa,
-                               'border-transparent text-secondary hover:text-on-surface' => ! $activa,
+                               'flex items-center justify-center min-h-[56px] text-cuerpo transition-colors',
+                               'font-bold text-on-surface shadow-seleccion-arriba' => $activa,
+                               'text-secondary hover:text-on-surface' => ! $activa,
                            ])
                            @if ($activa) aria-current="page" @endif>
-                            <x-icono :nombre="$pestana['icono']" />
                             {{ $pestana['texto'] }}
                         </a>
                     @endforeach

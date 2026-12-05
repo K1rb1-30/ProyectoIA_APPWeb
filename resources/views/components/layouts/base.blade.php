@@ -21,7 +21,7 @@
         {{-- CSS (Tailwind + fuentes en local) y JS (Alpine) compilados por Vite --}}
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body {{ $attributes->merge(['class' => 'font-sans antialiased bg-background text-on-surface text-body-md']) }}>
+    <body {{ $attributes->merge(['class' => 'font-sans antialiased bg-background text-on-surface text-cuerpo']) }}>
         {{ $slot }}
     </body>
 </html>

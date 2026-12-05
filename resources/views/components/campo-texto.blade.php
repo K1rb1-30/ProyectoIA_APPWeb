@@ -37,7 +37,7 @@
 <div @if ($esContrasena) x-data="{ visible: false }" @endif>
     @if ($etiqueta)
         <div class="flex items-center justify-between mb-1.5">
-            <label for="{{ $id }}" class="block text-label-md text-on-surface">{{ $etiqueta }}</label>
+            <label for="{{ $id }}" class="block text-leyenda text-on-surface">{{ $etiqueta }}</label>
             {{ $accion ?? '' }}
         </div>
     @endif
@@ -56,7 +56,7 @@
             @if ($esContrasena) x-bind:type="visible ? 'text' : 'password'" @endif
             {{ $attributes->class([
                 // Borde de 1,5 px; al enfocar, borde y anillo naranjas (sin halo difuminado).
-                'block w-full min-h-[48px] py-3 rounded border-[1.5px] bg-surface-container-lowest text-on-surface text-body-lg transition-colors placeholder:text-secondary/70 focus:border-primary-container focus:ring-1 focus:ring-primary-container',
+                'block w-full min-h-[48px] py-3 rounded border-[1.5px] bg-surface-container-lowest text-on-surface text-cuerpo transition-colors placeholder:text-secondary/70 focus:border-primary-container focus:ring-1 focus:ring-primary-container',
                 'pl-11' => $icono,
                 'pl-4' => ! $icono,
                 'pr-11' => $esContrasena,
@@ -76,7 +76,7 @@
     </div>
 
     @if ($errores)
-        <ul class="mt-1.5 space-y-1 text-body-md text-error">
+        <ul class="mt-1.5 space-y-1 text-leyenda text-error">
             @foreach ((array) $errores as $mensaje)
                 <li>{{ $mensaje }}</li>
             @endforeach

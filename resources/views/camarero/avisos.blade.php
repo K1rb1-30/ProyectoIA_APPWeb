@@ -9,14 +9,13 @@
 --}}
 <x-layouts.camarero titulo="Avisos" seccion="avisos">
     {{-- Sin conexión: el polling ha fallado --}}
-    <div x-show="sinConexion" x-cloak role="alert"
-         class="mb-space-sm flex items-center gap-2 rounded bg-error-container text-on-error-container px-3 py-2 text-label-md">
-        <x-icono nombre="wifi_off" /> Sin conexión. Reintentando…
-    </div>
+    <x-aviso tipo="error" x-show="sinConexion" x-cloak role="alert" class="mb-space-sm">
+        Sin conexión. Reintentando…
+    </x-aviso>
 
     {{-- Respuesta del servidor al pulsar «Servido» --}}
     <div x-show="mensaje" x-cloak role="status" x-text="mensaje"
-         class="mb-space-sm rounded bg-surface-container px-3 py-2 text-label-md"></div>
+         class="mb-space-sm rounded bg-exito-fondo px-4 py-3"></div>
 
     <h2 class="pb-2 mb-space-md border-b-2 border-on-surface text-headline-sm">Listos para servir</h2>
 

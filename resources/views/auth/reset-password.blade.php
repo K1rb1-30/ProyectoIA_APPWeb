@@ -1,9 +1,9 @@
 {{-- Elegir una contraseña nueva. Se llega aquí desde el enlace del correo de recuperación --}}
 <x-guest-layout>
-    <div class="mb-10 space-y-2">
-        <h1 class="text-headline-lg">Elige una contraseña nueva</h1>
-        <p class="text-body-lg text-secondary">Escríbela dos veces para confirmar que no hay errores.</p>
-    </div>
+    <x-slot name="cabecera">
+        <h1 class="text-titulo">Elige una contraseña nueva</h1>
+        <p class="text-secondary">Escríbela dos veces para confirmar que no hay errores.</p>
+    </x-slot>
 
     <form method="POST" action="{{ route('password.store') }}" class="space-y-4">
         @csrf

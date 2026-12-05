@@ -87,7 +87,7 @@
 
     <div class="mt-space-xl space-y-space-sm">
         <a href="{{ route('cliente.carta', $rutaMesa) }}"
-           class="pulsable w-full flex items-center justify-center min-h-[56px] rounded bg-primary-container text-on-primary text-label-lg font-bold hover:bg-primary">
+           class="pulsable w-full flex items-center justify-center min-h-[56px] rounded bg-primary-container text-on-primary shadow-boton text-label-lg font-bold hover:bg-primary">
             Pedir cafés o postres
         </a>
         <a href="{{ route('cliente.cuenta', $rutaMesa) }}"

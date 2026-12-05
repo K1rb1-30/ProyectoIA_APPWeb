@@ -15,6 +15,8 @@
 
     Rediseño «Comanda impresa»: el logo es solo texto («MesaYa.» con el punto
     naranja) y la cabecera no lleva fondo ni sombra: se integra en la página.
+    Rediseño v2: cabecera más alta (89 px, de la escala de Fibonacci), logo a
+    34 px y pie en tinta (oscuro), que cierra la página como el final de un ticket.
 --}}
 @props(['titulo' => null])
 
@@ -34,13 +36,13 @@
 <x-layouts.base :titulo="$titulo">
     <div class="min-h-screen flex flex-col overflow-x-hidden">
         <header class="sticky top-0 z-30 bg-background/95 backdrop-blur border-b border-outline-variant">
-            <div class="max-w-6xl mx-auto flex items-center gap-space-lg px-4 sm:px-8 h-16">
-                <a href="{{ route('inicio') }}" class="text-headline-md font-extrabold tracking-tight">MesaYa<span class="text-primary-container">.</span></a>
+            <div class="max-w-[1240px] mx-auto flex items-center gap-8 px-6 min-h-[72px] md:min-h-[89px]">
+                <a href="{{ route('inicio') }}" class="text-subtitulo">MesaYa<span class="text-primary-container">.</span></a>
 
                 {{-- Rama 29: desde lg (con 5 anclas, en md se partían en dos líneas) --}}
-                <nav class="hidden lg:flex items-center gap-space-lg flex-1 whitespace-nowrap" aria-label="Secciones">
+                <nav class="hidden lg:flex items-center gap-8 flex-1 whitespace-nowrap" aria-label="Secciones">
                     @foreach ($anclas as $ancla)
-                        <a href="{{ route('inicio') }}#{{ $ancla['ancla'] }}" class="text-label-lg text-on-surface-variant hover:text-on-surface">{{ $ancla['texto'] }}</a>
+                        <a href="{{ route('inicio') }}#{{ $ancla['ancla'] }}" class="font-medium hover:text-primary">{{ $ancla['texto'] }}</a>
                     @endforeach
                 </nav>
 
@@ -52,11 +54,11 @@
             {{ $slot }}
         </main>
 
-        <footer class="border-t border-outline-variant">
-            <div class="max-w-6xl mx-auto flex flex-wrap items-center gap-x-space-lg gap-y-2 px-4 sm:px-8 py-space-lg text-body-md text-secondary">
-                <span class="flex-1 min-w-[220px]">© {{ date('Y') }} MesaYa · Práctica de DAW (M0617 – Vibe Coding I)</span>
-                <a href="{{ route('legal.privacidad') }}" class="inline-flex items-center min-h-[44px] hover:text-on-surface">Privacidad</a>
-                <a href="{{ route('legal.cookies') }}" class="inline-flex items-center min-h-[44px] hover:text-on-surface">Cookies</a>
+        <footer class="bg-inverse-surface text-neutro-400">
+            <div class="max-w-[1240px] mx-auto flex flex-wrap items-center gap-x-8 gap-y-2 px-6 py-8 text-leyenda font-normal">
+                <span class="flex-1 min-w-[220px]">MesaYa<span class="text-inverse-primary">.</span> · © {{ date('Y') }} · práctica de DAW (M0617 – Vibe Coding I)</span>
+                <a href="{{ route('legal.privacidad') }}" class="inline-flex items-center min-h-[44px] text-neutro-300 underline underline-offset-4 hover:text-surface">Privacidad</a>
+                <a href="{{ route('legal.cookies') }}" class="inline-flex items-center min-h-[44px] text-neutro-300 underline underline-offset-4 hover:text-surface">Cookies</a>
             </div>
         </footer>
     </div>

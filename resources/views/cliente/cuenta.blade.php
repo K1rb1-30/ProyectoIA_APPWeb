@@ -22,6 +22,11 @@
 
     Rama 26: si el restaurante no ha conectado su cuenta de Stripe en
     «Integraciones», no se ofrece «Tarjeta»: solo efectivo, y se explica.
+
+    Rediseño v2 (pantalla «Dividir la cuenta» del lienzo): el total en letra
+    de ticket a 55 px; cada parte con su estado (punto + palabra); «A partes
+    iguales / Por platos» como pestañas con raya de tinta debajo; el contador
+    de personas compacto (− número +), y el único botón naranja es «Dividir».
 --}}
 @php
     $rutaMesa = ['slug' => $restaurante->slug, 'numero' => $mesa->numero];
@@ -47,16 +52,13 @@
 <x-layouts.cliente :restaurante="$restaurante->nombre" :mesa="$mesa->numero" seccion="cuenta"
                    :titulo="'Cuenta · '.$restaurante->nombre">
 
-    <h1 class="text-headline-lg mb-space-md">Pedir la cuenta</h1>
+    <h1 class="text-titulo mb-space-lg">La cuenta</h1>
 
-    @if (session('estado'))
-        <div role="status" class="mb-space-md px-4 py-3 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant text-body-md">
-            {{ session('estado') }}
-        </div>
-    @endif
+    <x-mensajes-sesion />
 
     @if ($errors->any())
-        <div role="alert" class="mb-space-md px-4 py-3 rounded bg-error-container text-on-error-container text-body-md">
+        <div role="alert" class="flex gap-3 mb-space-lg px-4 py-3 rounded bg-error-container text-on-surface-variant">
+            <span class="w-2.5 h-2.5 mt-2 shrink-0 rounded-full bg-error" aria-hidden="true"></span>
             <ul>
                 @foreach ($errors->all() as $mensaje)
                     <li>{{ $mensaje }}</li>
@@ -67,18 +69,20 @@
 
     @if ($lineas->isEmpty())
         <div class="py-space-lg">
-            <p class="text-headline-sm">Todavía no hay nada que pagar en esta mesa.</p>
-            <a href="{{ route('cliente.carta', $rutaMesa) }}" class="mt-space-md inline-flex items-center min-h-[48px] px-5 rounded border-[1.5px] border-on-surface text-label-lg font-bold">Ver la carta</a>
+            <p class="font-bold">Todavía no hay nada que pagar en esta mesa.</p>
+            <a href="{{ route('cliente.carta', $rutaMesa) }}" class="mt-space-md inline-flex items-center min-h-[48px] px-5 rounded border-[1.5px] border-on-surface font-bold">Ver la carta</a>
         </div>
     @else
         {{-- Total de la mesa --}}
-        <section class="mb-space-lg pb-space-md border-b-2 border-on-surface" aria-label="Total de la mesa">
-            <x-precio :centimos="$totalCentimos" class="block font-mono text-[52px] leading-none font-semibold tracking-tight" />
-            <p class="mt-2 text-body-md text-secondary">Total mesa {{ $mesa->numero }} · IVA incluido · {{ $lineas->sum('cantidad') }} artículos</p>
+        <section class="flex flex-col gap-1.5 mb-space-lg" aria-label="Total de la mesa">
+            <span class="text-leyenda text-secondary">Total de la mesa <span class="font-mono">{{ $mesa->numero }}</span></span>
+            <x-precio :centimos="$totalCentimos" class="block font-mono text-[55px] leading-none font-semibold tracking-[-0.03em]" />
+            <span class="text-secondary">IVA incluido · <span class="font-mono text-on-surface">{{ $lineas->sum('cantidad') }}</span> artículos</span>
         </section>
 
         @if ($hayPedidosNuevos)
-            <div role="status" class="mb-space-md px-4 py-3 rounded bg-amber-50 text-amber-900 text-body-md">
+            <div role="status" class="flex gap-3 mb-space-lg px-4 py-3 rounded bg-aviso-fondo text-on-surface-variant">
+                <span class="w-2.5 h-2.5 mt-2 shrink-0 rounded-full bg-aviso" aria-hidden="true"></span>
                 <span>
                     @if ($soloLoNuevo)
                         Habéis pedido algo después de dividir la cuenta. Como ya hay pagos, dividid abajo solo lo nuevo.
@@ -91,44 +95,45 @@
 
         {{-- Partes ya creadas --}}
         @if ($cuenta)
-            <h2 class="text-headline-sm">Lo que paga cada persona</h2>
+            <h2 class="font-bold">Lo que paga cada persona</h2>
             @unless ($aceptaTarjeta)
-                <p class="mt-1 text-body-md text-on-surface-variant">Este restaurante solo acepta pagos en <strong class="text-on-surface">efectivo</strong>: elige «Efectivo» y el camarero vendrá a cobrar.</p>
+                <p class="mt-1 text-on-surface-variant">Este restaurante solo acepta pagos en <strong class="text-on-surface">efectivo</strong>: elige «Efectivo» y el camarero vendrá a cobrar.</p>
             @endunless
-            <ul class="mb-space-xl">
+            <ul class="mt-3 mb-space-xl border-t-2 border-on-surface">
                 @foreach ($cuenta->partes as $parte)
                     <li class="flex flex-wrap items-center gap-x-space-md gap-y-3 py-4 border-b border-outline-variant">
-                        <span class="flex-1">
-                            <span class="block text-label-lg">{{ $parte->nombre() }}</span>
+                        {{-- Nombre y, debajo, su estado con punto + palabra --}}
+                        <span class="flex-1 flex flex-col gap-0.5">
+                            <span class="font-semibold">{{ $parte->nombre() }}</span>
                             @if ($parte->estado === 'pagado')
-                                <span class="block text-label-md text-tertiary">{{ $parte->textoEstado() }}</span>
+                                <span class="inline-flex items-center gap-1.5 text-leyenda text-exito"><span class="w-2 h-2 rounded-full bg-exito" aria-hidden="true"></span>{{ $parte->textoEstado() }}</span>
                             @elseif ($parte->estado === 'pendiente_efectivo')
-                                <span class="block text-label-md text-amber-800">Efectivo: el camarero vendrá a cobrar</span>
+                                <span class="inline-flex items-center gap-1.5 text-leyenda text-aviso"><span class="w-2 h-2 rounded-full bg-aviso" aria-hidden="true"></span>Efectivo: el camarero vendrá a cobrar</span>
                             @else
-                                <span class="block text-label-md font-normal text-secondary">Pendiente de pago</span>
+                                <span class="inline-flex items-center gap-1.5 text-leyenda text-aviso"><span class="w-2 h-2 rounded-full bg-aviso" aria-hidden="true"></span>Pendiente de pago</span>
                             @endif
                         </span>
-                        <x-precio :centimos="$parte->importe_centimos" @class(['font-mono text-headline-sm', 'line-through text-secondary font-normal' => $parte->estado === 'pagado']) />
+                        <x-precio :centimos="$parte->importe_centimos" @class(['font-mono font-semibold', 'line-through text-secondary !font-normal' => $parte->estado === 'pagado']) />
                         {{-- Solo se puede elegir cómo pagar una parte pendiente. --}}
                         @if ($parte->estado === 'pendiente')
                             <div @class(['w-full grid gap-2', 'grid-cols-2' => $aceptaTarjeta])>
                                 @if ($aceptaTarjeta)
                                     <a href="{{ route('cliente.pago.tarjeta', $rutaMesa + ['parte' => $parte->id]) }}"
-                                       class="pulsable flex items-center justify-center min-h-[48px] rounded bg-on-surface text-surface-container-lowest text-label-lg font-bold">
+                                       class="pulsable flex items-center justify-center min-h-[48px] rounded bg-on-surface text-surface-container-lowest font-bold">
                                         Tarjeta
                                     </a>
                                 @endif
                                 {{-- Formulario POST porque cambia el estado (pendiente → pendiente_efectivo) --}}
                                 <form method="POST" action="{{ route('cliente.pago.efectivo.elegir', $rutaMesa + ['parte' => $parte->id]) }}">
                                     @csrf
-                                    <button type="submit" class="pulsable w-full min-h-[48px] rounded border-[1.5px] border-on-surface text-label-lg font-bold">
+                                    <button type="submit" class="pulsable w-full min-h-[48px] rounded border-[1.5px] border-on-surface font-bold">
                                         Efectivo
                                     </button>
                                 </form>
                             </div>
                         @elseif ($parte->estado === 'pendiente_efectivo')
                             <a href="{{ route('cliente.pago.efectivo', $rutaMesa + ['parte' => $parte->id]) }}"
-                               class="inline-flex items-center min-h-[44px] text-label-md underline underline-offset-2">Ver el aviso de pago en efectivo</a>
+                               class="inline-flex items-center min-h-[44px] text-leyenda underline underline-offset-2">Ver el aviso de pago en efectivo</a>
                         @endif
                     </li>
                 @endforeach
@@ -200,19 +205,18 @@
             @csrf
             <input type="hidden" name="modo" :value="modo">
 
-            <h2 class="text-headline-sm mb-space-sm">{{ $soloLoNuevo ? 'Dividir lo pedido después' : ($cuenta ? 'Volver a dividir' : '¿Cómo pagáis?') }}</h2>
+            <h2 class="font-bold mb-space-sm">{{ $soloLoNuevo ? 'Dividir lo pedido después' : ($cuenta ? 'Volver a dividir' : '¿Cómo pagáis?') }}</h2>
 
-            {{-- Selector de modo --}}
-            {{-- Dos botones pegados con borde de tinta: el elegido va relleno --}}
-            <div class="grid grid-cols-2 mb-space-md rounded border-[1.5px] border-on-surface overflow-hidden" role="tablist">
+            {{-- Selector de modo: pestañas; la elegida en negrita con raya de tinta debajo --}}
+            <div class="flex gap-space-lg mb-space-md border-b border-outline-variant" role="tablist" aria-label="Cómo dividir">
                 <button type="button" role="tab" x-on:click="modo = 'iguales'" :aria-selected="modo === 'iguales'"
-                        :class="modo === 'iguales' ? 'bg-on-surface text-surface-container-lowest' : 'text-on-surface'"
-                        class="min-h-[48px] text-label-lg">
+                        :class="modo === 'iguales' ? 'font-bold text-on-surface shadow-seleccion' : 'text-secondary'"
+                        class="min-h-[44px]">
                     A partes iguales
                 </button>
                 <button type="button" role="tab" x-on:click="modo = 'platos'" :aria-selected="modo === 'platos'"
-                        :class="modo === 'platos' ? 'bg-on-surface text-surface-container-lowest' : 'text-on-surface'"
-                        class="min-h-[48px] text-label-lg">
+                        :class="modo === 'platos' ? 'font-bold text-on-surface shadow-seleccion' : 'text-secondary'"
+                        class="min-h-[44px]">
                     Por platos
                 </button>
             </div>
@@ -220,17 +224,14 @@
             {{-- Número de personas (sirve para los dos modos) --}}
             <div class="mb-space-md flex items-center justify-between gap-space-md">
                 <div>
-                    <p class="text-label-lg">Número de personas</p>
-                    <p class="text-body-md text-secondary" x-show="modo === 'iguales'">Divide <span x-text="euros(total)"></span> a partes iguales</p>
-                    <p class="text-body-md text-secondary" x-show="modo === 'platos'" x-cloak>Elige quién paga cada plato</p>
+                    <p class="font-bold">Personas</p>
+                    <p class="text-leyenda font-normal text-secondary" x-show="modo === 'iguales'">Divide <span class="font-mono" x-text="euros(total)"></span> a partes iguales</p>
+                    <p class="text-leyenda font-normal text-secondary" x-show="modo === 'platos'" x-cloak>Elige quién paga cada plato</p>
                 </div>
-                <div class="inline-flex items-center shrink-0 rounded border-[1.5px] border-on-surface">
-                    <button type="button" x-on:click="restar()" aria-label="Una persona menos" class="w-12 h-12 text-headline-sm">−</button>
-                    <span class="w-16 text-center">
-                        <span class="block font-mono text-headline-sm tabular-nums" x-text="personas"></span>
-                        <span class="block text-label-sm font-normal text-secondary">personas</span>
-                    </span>
-                    <button type="button" x-on:click="sumar()" aria-label="Una persona más" class="w-12 h-12 bg-on-surface text-surface-container-lowest text-headline-sm">+</button>
+                <div class="inline-flex items-center shrink-0 rounded border-[1.5px] border-on-surface overflow-hidden">
+                    <button type="button" x-on:click="restar()" aria-label="Una persona menos" class="w-11 h-11 text-[21px]">−</button>
+                    <span class="w-9 text-center font-mono text-[21px] font-semibold tabular-nums" x-text="personas"></span>
+                    <button type="button" x-on:click="sumar()" aria-label="Una persona más" class="w-11 h-11 bg-on-surface text-surface-container-lowest text-[21px]">+</button>
                 </div>
                 <input type="hidden" name="personas" :value="personas">
             </div>
@@ -238,10 +239,15 @@
             {{-- A partes iguales: vista previa del reparto --}}
             <div x-show="modo === 'iguales'">
                 {{-- Vista previa del reparto, en letra de ticket --}}
-                <div class="mb-space-md px-4 py-3 bg-surface-container-lowest text-body-md">
-                    <span class="block text-label-md font-normal text-secondary">Reparto (el céntimo que sobra va a la persona 1)</span>
-                    <span class="block font-mono" x-text="partesIguales().map(c => euros(c)).join(' + ') + ' = ' + euros(total)"></span>
-                </div>
+                <ul class="mb-space-sm border-t-2 border-on-surface">
+                    <template x-for="(centimos, indice) in partesIguales()" :key="indice">
+                        <li class="flex justify-between items-center py-3 border-b border-outline-variant">
+                            <span class="font-semibold" x-text="'Persona ' + (indice + 1)"></span>
+                            <span class="font-mono font-semibold" x-text="euros(centimos)"></span>
+                        </li>
+                    </template>
+                </ul>
+                <p class="mb-space-md text-leyenda font-normal text-secondary">Si no sale exacto, el céntimo que sobra va en la primera parte.</p>
             </div>
 
             {{-- Por platos: cada línea con un selector de persona. Las líneas de
@@ -252,11 +258,11 @@
                     <div class="py-3 border-b border-outline-variant">
                         <div class="flex items-center justify-between gap-space-md">
                             <span class="min-w-0">
-                                <span class="block text-label-lg">{{ $linea->cantidad }}× {{ $linea->plato?->nombre ?? 'Plato' }}</span>
-                                <x-precio :centimos="$linea->subtotalCentimos()" class="font-mono text-body-md text-secondary" />
+                                <span class="block font-semibold"><span class="font-mono">{{ $linea->cantidad }}×</span> {{ $linea->plato?->nombre ?? 'Plato' }}</span>
+                                <x-precio :centimos="$linea->subtotalCentimos()" class="font-mono text-secondary" />
                                 @if ($linea->cantidad > 1)
                                     <button type="button" x-on:click="separadas[{{ $linea->id }}] = ! separadas[{{ $linea->id }}]"
-                                            class="block min-h-[44px] text-label-md underline underline-offset-2"
+                                            class="block min-h-[44px] text-leyenda underline underline-offset-2"
                                             x-text="separadas[{{ $linea->id }}] ? 'Juntar' : 'Separar las {{ $linea->cantidad }} unidades'"></button>
                                 @endif
                             </span>
@@ -266,7 +272,7 @@
                                 {{-- name solo en modo platos y sin separar: si no, no se envía --}}
                                 <select :name="modo === 'platos' && ! separadas[{{ $linea->id }}] ? 'asignaciones[{{ $linea->id }}][0]' : null"
                                         x-model.number="asignaciones[{{ $linea->id }}]"
-                                        class="min-h-[44px] pl-3 pr-9 rounded border-[1.5px] border-secondary-fixed-dim text-label-md focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+                                        class="min-h-[44px] pl-3 pr-9 rounded border-[1.5px] border-secondary-fixed-dim bg-surface-container-lowest text-[16px] focus:border-primary-container focus:ring-1 focus:ring-primary-container">
                                     {{-- 0 = plato compartido entre todos (rama 14) --}}
                                     <option value="0" :selected="asignaciones[{{ $linea->id }}] === 0">Todos (compartido)</option>
                                     <template x-for="numero in personas" :key="numero">
@@ -281,7 +287,7 @@
                             <div x-show="separadas[{{ $linea->id }}]" x-cloak class="mt-2 pl-space-md border-l-2 border-outline-variant">
                                 @for ($unidad = 0; $unidad < $linea->cantidad; $unidad++)
                                     <div class="flex items-center justify-between gap-space-md py-1">
-                                        <span class="text-body-md">
+                                        <span>
                                             {{ $linea->plato?->nombre ?? 'Plato' }} {{ $unidad + 1 }} de {{ $linea->cantidad }}
                                             · <x-precio :centimos="$linea->precio_centimos" class="font-mono" />
                                         </span>
@@ -289,7 +295,7 @@
                                             <span class="sr-only">Quién paga la unidad {{ $unidad + 1 }} de {{ $linea->plato?->nombre }}</span>
                                             <select :name="modo === 'platos' && separadas[{{ $linea->id }}] ? 'asignaciones[{{ $linea->id }}][{{ $unidad }}]' : null"
                                                     x-model.number="unidades[{{ $linea->id }}][{{ $unidad }}]"
-                                                    class="min-h-[44px] pl-3 pr-9 rounded border-[1.5px] border-secondary-fixed-dim text-label-md focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+                                                    class="min-h-[44px] pl-3 pr-9 rounded border-[1.5px] border-secondary-fixed-dim bg-surface-container-lowest text-[16px] focus:border-primary-container focus:ring-1 focus:ring-primary-container">
                                                 <option value="0" :selected="unidades[{{ $linea->id }}][{{ $unidad }}] === 0">Todos (compartido)</option>
                                                 <template x-for="numero in personas" :key="numero">
                                                     <option :value="numero" x-text="'Persona ' + numero" :selected="unidades[{{ $linea->id }}][{{ $unidad }}] == numero"></option>
@@ -304,15 +310,15 @@
                 @endforeach
 
                 {{-- Vista previa: cuánto paga cada persona --}}
-                <div class="mt-space-md px-4 py-3 bg-surface-container-lowest text-body-md">
+                <ul class="mt-space-md border-t-2 border-on-surface">
                     <template x-for="[persona, centimos] in Object.entries(partesPorPlatos())" :key="persona">
-                        <p class="flex justify-between"><span x-text="'Persona ' + persona"></span><span class="font-mono" x-text="euros(centimos)"></span></p>
+                        <li class="flex justify-between py-3 border-b border-outline-variant"><span class="font-semibold" x-text="'Persona ' + persona"></span><span class="font-mono font-semibold" x-text="euros(centimos)"></span></li>
                     </template>
-                </div>
+                </ul>
             </div>
 
             <button type="submit" x-bind:disabled="enviando"
-                    class="pulsable w-full flex items-center justify-center min-h-[56px] rounded bg-primary-container text-on-primary text-label-lg font-bold shadow-nivel-2 hover:bg-primary disabled:opacity-60">
+                    class="pulsable w-full flex items-center justify-center min-h-[56px] rounded bg-primary-container text-on-primary shadow-boton font-bold hover:bg-primary disabled:opacity-60">
                 <span x-text="enviando ? 'Dividiendo…' : @js($soloLoNuevo ? 'Dividir lo nuevo' : ($cuenta ? 'Volver a dividir la cuenta' : 'Dividir la cuenta'))"></span>
             </button>
         </form>

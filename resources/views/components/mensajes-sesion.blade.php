@@ -3,17 +3,20 @@
     - "estado": algo ha salido bien (verde).
     - "aviso":  algo no se ha podido hacer (ámbar).
     Uso: <x-mensajes-sesion />  (ya está puesto en el layout de admin)
+
+    Rediseño v2: franja con el fondo claro de su color y un punto delante
+    (punto + palabra, sin iconos), como los avisos de la hoja de diseño.
 --}}
 @if (session('estado'))
-    <div role="status" class="flex items-center gap-2 mb-space-md px-4 py-3 rounded bg-tertiary-fixed/40 text-on-tertiary-fixed-variant text-body-md">
-        <x-icono nombre="check_circle" class="text-xl" />
-        {{ session('estado') }}
-    </div>
+    <p role="status" class="flex items-center gap-3 mb-space-lg px-4 py-3 rounded bg-exito-fondo text-on-surface-variant text-cuerpo">
+        <span class="w-2.5 h-2.5 shrink-0 rounded-full bg-exito" aria-hidden="true"></span>
+        <span>{{ session('estado') }}</span>
+    </p>
 @endif
 
 @if (session('aviso'))
-    <div role="alert" class="flex items-center gap-2 mb-space-md px-4 py-3 rounded bg-amber-50 text-amber-900 text-body-md">
-        <x-icono nombre="warning" class="text-xl" />
-        {{ session('aviso') }}
-    </div>
+    <p role="alert" class="flex items-center gap-3 mb-space-lg px-4 py-3 rounded bg-aviso-fondo text-on-surface-variant text-cuerpo">
+        <span class="w-2.5 h-2.5 shrink-0 rounded-full bg-aviso" aria-hidden="true"></span>
+        <span>{{ session('aviso') }}</span>
+    </p>
 @endif

@@ -14,6 +14,31 @@
 @tailwind utilities;
 
 /*
+ * Rediseño v2: escala tipográfica de Fibonacci (13 · 21 · 34 · 55 · 89).
+ * Cada tamaño es la suma de los dos anteriores (unas 1,6 veces el anterior),
+ * así nunca hay dos tamaños casi iguales.
+ * En móvil se baja un escalón y el cuerpo queda en 16 px, la mínima legible
+ * en pantalla pequeña. A partir de 768 px (el punto "md" de Tailwind) se usa
+ * la escala completa. Las clases text-display, text-titulo, text-subtitulo
+ * y text-cuerpo de tailwind.config.js leen estas variables.
+ */
+:root {
+    --texto-display: 55px;
+    --texto-titulo: 34px;
+    --texto-subtitulo: 21px;
+    --texto-cuerpo: 16px;
+}
+
+@media (min-width: 768px) {
+    :root {
+        --texto-display: 89px;
+        --texto-titulo: 55px;
+        --texto-subtitulo: 34px;
+        --texto-cuerpo: 21px;
+    }
+}
+
+/*
  * Alpine quita el atributo x-cloak cuando arranca. Hasta entonces, lo que
  * lo lleva queda oculto: así no parpadean avisos ni los botones del carrito.
  */

@@ -25,7 +25,7 @@
             Descargar QR en PDF
         </a>
         <a href="{{ route('admin.mesas.crear') }}"
-           class="pulsable inline-flex items-center justify-center min-h-[48px] px-6 rounded bg-primary-container text-on-primary text-label-lg font-bold hover:bg-primary">
+           class="pulsable inline-flex items-center justify-center min-h-[48px] px-6 rounded bg-primary-container text-on-primary shadow-boton text-label-lg font-bold hover:bg-primary">
             Añadir mesa
         </a>
     </x-slot>
@@ -40,7 +40,7 @@
             <article class="flex flex-col gap-space-md p-space-lg bg-surface-container-lowest">
                 <div class="flex items-start justify-between gap-2">
                     {{-- Se ve solo el número en grande; el lector de pantalla lee «Mesa 11» --}}
-                    <h2 class="font-mono text-[40px] leading-none font-semibold">
+                    <h2 class="font-mono text-[34px] leading-none font-semibold">
                         <span class="sr-only">Mesa {{ $mesa->numero }}</span>
                         <span aria-hidden="true">{{ $mesa->numero }}</span>
                     </h2>
@@ -81,7 +81,7 @@
         {{-- Celda para añadir otra mesa --}}
         <a href="{{ route('admin.mesas.crear') }}"
            class="flex flex-col items-start justify-end gap-1 min-h-[280px] p-space-lg bg-background hover:bg-surface-container-low transition-colors">
-            <span class="font-mono text-[40px] leading-none text-secondary" aria-hidden="true">+</span>
+            <span class="font-mono text-[34px] leading-none text-secondary" aria-hidden="true">+</span>
             <span class="text-headline-sm">Añadir nueva mesa</span>
             <span class="text-body-md text-secondary">Se le genera su código QR automáticamente.</span>
         </a>
