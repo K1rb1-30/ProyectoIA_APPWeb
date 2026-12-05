@@ -105,7 +105,7 @@ Salen de revisar todo lo hecho con la aplicación en marcha. No estaban en el pl
 | Revisión de seguridad (secretos, aislamiento entre restaurantes, roles) | Iván | ✅ [#59](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/59): resultado en `06-proves.md`, apartado 5 |
 | `CHANGELOG.md` v1.0 y etiqueta `v1.0` | Iván | ✅ Entrada en la [#59](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/59) y etiqueta `v1.0` publicada |
 | Documentación técnica en `docs/arquitectura/` (MkDocs), `feature/documentacion-arquitectura` | Gabriel | ✅ [#62](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/62); publicada en [GitHub Pages](https://k1rb1-30.github.io/ProyectoIA_APPWeb/) |
-| Actualizar las dependencias con avisos de `composer audit` y `npm audit` (ver `06-proves.md`, apartado 5) | | ⬜ |
+| Actualizar las dependencias con avisos de `composer audit` y `npm audit` (ver `06-proves.md`, apartado 5), `feature/actualizar-dependencias` | Gabriel | 🔍 [#66](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/66) |
 | Ensayo de la demo (flujo de la mesa 5) | | ⬜ |
 
 ### Reparto propuesto
