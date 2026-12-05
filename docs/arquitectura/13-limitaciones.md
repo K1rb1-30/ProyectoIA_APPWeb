@@ -29,7 +29,6 @@
 | El QR **no se descarga como `.pdf` con un clic** | Se imprime desde una página y se elige «Guardar como PDF» en el navegador (decisión 10) |
 | No se puede borrar un plato que ya está en algún pedido | MySQL lo impide para no romper los pedidos antiguos. Se puede marcar como no disponible |
 | El JavaScript **no tiene tests automáticos** | El carrito, el *polling* y los botones de cocina se prueban a mano en el navegador ([Tests](10-tests.md#qué-no-cubren)) |
-| Algunos comentarios del código se han quedado atrás | Por ejemplo, la cabecera de `AislamientoRestaurantesTest` aún dice que no hay tablas de negocio |
 
 ## Funcionalidades que no se han hecho
 

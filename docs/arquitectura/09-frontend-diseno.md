@@ -8,7 +8,7 @@
 | Pieza | Qué hace | Dónde está |
 |---|---|---|
 | **Blade** | El lenguaje de plantillas de Laravel: HTML con huecos para los datos (`{{ $plato->nombre }}`) | [`resources/views/`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/tree/main/resources/views) |
-| **Tailwind CSS 3** | Estilos escritos como clases en el propio HTML (`text-headline-lg`, `bg-surface`) | [`tailwind.config.js`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/tailwind.config.js) y [`resources/css/app.css`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/resources/css/app.css) |
+| **Tailwind CSS 3** | Estilos escritos como clases en el propio HTML (`text-titulo`, `bg-surface`) | [`tailwind.config.js`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/tailwind.config.js) y [`resources/css/app.css`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/resources/css/app.css) |
 | **Alpine.js** | JavaScript pequeño que se escribe en atributos del HTML (`x-data`, `x-show`, `@click`) | [`resources/js/`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/tree/main/resources/js) |
 | **Chart.js** | Los gráficos de la pantalla de estadísticas | [`resources/js/estadisticas.js`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/resources/js/estadisticas.js) |
 | **Vite** | Junta y comprime el CSS y el JavaScript para el navegador | [`vite.config.js`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/vite.config.js) |
@@ -79,11 +79,12 @@ Por dentro hace esto:
 | `x-badge-alergeno` | La etiqueta de un alérgeno |
 | `x-qr-mesa` | El código QR de una mesa |
 | `x-mensajes-sesion` | Los avisos de «guardado», «error»... |
+| `x-aviso` | Una franja de error, aviso o éxito |
 | `x-selector-vista`, `x-selector-restaurante` | «Ver como» y el cambio de restaurante del equipo |
 
 ## Tailwind: los colores, una sola vez
 
-Tailwind trae clases para todo (`p-4` es «relleno de 16 px»). El proyecto añade las suyas en [`tailwind.config.js`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/tailwind.config.js#L27-L165): colores, tipografías, tamaños de letra, radios, espaciados y sombras.
+Tailwind trae clases para todo (`p-4` es «relleno de 16 px»). El proyecto añade las suyas en [`tailwind.config.js`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/tailwind.config.js#L27-L193): colores, tipografías, tamaños de letra, radios, espaciados y sombras.
 
 Las vistas usan **nombres**, nunca colores sueltos: `bg-primary-container` y no `#C2410C`. Así, cambiar un color es cambiar una línea del archivo de configuración. Fue lo que permitió el rediseño de noviembre: los nombres de los colores se mantuvieron y solo cambiaron sus valores.
 
@@ -117,6 +118,8 @@ Las normas completas están en [`DESIGN.md`](https://github.com/K1rb1-30/Proyect
 | Cifras de ticket en letra de máquina (`font-mono`) | Precios destacados, totales, número de mesa, horas |
 | Zonas táctiles de 48 px de alto como mínimo | Botones y campos |
 | Sin degradados, brillos ni iconos decorativos | |
+
+La **versión 2** (diciembre de 2026, [PR #64](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/64)) añade una escala de tamaños de Fibonacci (13 · 21 · 34 · 55 · 89 px), colores de éxito, aviso e información, y los avisos como franja con punto. La historia completa, con el antes y el después, está en [Diseño visual](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/docs/03-disseny.md#diseno-visual).
 
 ### Las fuentes, en local
 

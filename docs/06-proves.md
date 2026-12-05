@@ -2,7 +2,7 @@
 
 Cómo se prueba la aplicación y dónde está cada uno de los 6 *golden tests* que pide `CLAUDE.md`.
 
-**Estado a 30/11/2026:** 381 tests, todos en verde (ramas 1 a 29 y las PR de la revisión, #40 a #45). Están los seis golden tests.
+**Estado a 05/12/2026:** 383 tests (1682 comprobaciones), todos en verde (ramas 1 a 30, hasta la PR #64). Están los seis golden tests.
 
 ---
 
@@ -95,7 +95,7 @@ El golden test nº 6 también se repite en cada funcionalidad, porque cada panta
 | `IntegracionStripeTest` | 17 | Rama 26: claves de Stripe del restaurante cifradas, nunca `_live_`, la secreta no sale en la página, aislamiento, cada mesa cobra con las claves de su restaurante, sin Stripe solo efectivo y seeder de demo solo con clave de test |
 | `PruebaGratuitaTest` | 14 | Rama 27: días de prueba desde `config`, se puede usar la app durante la prueba, aviso de los últimos días, paso a activa o a bloqueada al acabar, una sola prueba por restaurante y sin prueba con 0 días |
 | `PrimerosPasosTest` | 8 | Rama 28: la guía se abre sola solo al admin nuevo y en el panel, marcarla como vista solo afecta al usuario logueado, no la ven camarero ni cocina y se vuelve a abrir desde el menú |
-| `ConfiguracionAsistidaTest` | 5 | Rama 29: precio de `config`, la solicitud solo se crea con el pago confirmado, aislamiento y aviso al equipo |
+| `ConfiguracionAsistidaTest` | 7 | Rama 29: precio de `config`, la solicitud solo se crea con el pago confirmado, aislamiento y aviso al equipo |
 | `ExampleTest` (Feature y Unit) | 2 | Los de ejemplo de Laravel |
 
 ---
@@ -137,5 +137,16 @@ Repaso de todo el código antes de la entrega. Resultado: **un solo problema**, 
 | Abusos | `throttle` en las rutas públicas | ✅ Login, alta, pedido, cuenta, pagos, emparejar y PIN, con límite de intentos |
 | Stripe | Tests de `PagoStripeTest`, `IntegracionStripeTest` y `StripeWebhookTest` | ✅ Se rechazan las claves `live`; el webhook comprueba la firma |
 | Dependencias | `composer audit` y `npm audit --omit=dev` | ⚠️→✅ Había **5 avisos** en `symfony/http-kernel`, `symfony/mailer` y `symfony/routing` (los trae Laravel). Se actualizaron a las correcciones de la serie 8.1 (`composer.lock`, sin paquetes nuevos). npm, sin avisos |
+
+### Nueva pasada el 05/12/2026: avisos nuevos, ya corregidos
+
+Se han vuelto a ejecutar las dos auditorías. Desde el 30/11 se han publicado avisos nuevos:
+
+| Comando | Resultado |
+|---|---|
+| `composer audit` | ⚠️ **14 avisos** en `laravel/framework` (instalada la 13.42.0): 1 de gravedad alta, 12 media y 1 baja. Las versiones corregidas son 13.43.0 o posteriores; la del aviso alto, 13.44.1 |
+| `npm audit --omit=dev` | ⚠️ **1 aviso** de gravedad alta en `ws` |
+
+**Corregido el mismo día** en `feature/actualizar-dependencias`: `laravel/framework` de la 13.42.0 a la 13.45.0 y `ws` de la 8.22.2 a la 8.23.1 (solo cambian `composer.lock` y `package-lock.json`, sin paquetes nuevos). Las dos auditorías salen sin avisos, los 383 tests están en verde y `npm run build` funciona.
 
 **En producción** (si algún día se despliega): `APP_DEBUG=false` (en `config/app.php` ya es `false` si no se pone), `SESSION_SECURE_COOKIE=true` con HTTPS y volver a pasar `composer audit` antes de cada despliegue.

@@ -15,13 +15,10 @@ use Tests\TestCase;
 /**
  * Golden test nº 6: el restaurante A no ve datos del restaurante B.
  *
- * Todavía no existe ninguna tabla de negocio (platos y mesas llegan en las
- * ramas 3 y 4). Para probar el trait ya, creamos una tabla TEMPORAL de MySQL
- * con un modelo que solo existe en este test. Las tablas temporales se borran
- * solas y, a diferencia de las normales, no cierran la transacción que usa
- * RefreshDatabase para deshacer los cambios de cada test.
- *
- * Cuando existan Plato y Mesa, añadiremos aquí comprobaciones con ellos.
+ * El trait se prueba con una tabla TEMPORAL de MySQL y un modelo que solo
+ * existe en este test, así no depende de ningún modelo de la aplicación. Las
+ * tablas temporales se borran solas y, a diferencia de las normales, no cierran
+ * la transacción que usa RefreshDatabase para deshacer los cambios de cada test.
  */
 class AislamientoRestaurantesTest extends TestCase
 {

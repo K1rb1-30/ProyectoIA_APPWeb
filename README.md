@@ -45,6 +45,10 @@ Un SaaS que lleva el recorrido de una comanda a pantallas. El cliente no instala
 
 ## 📸 Capturas
 
+### Portada
+
+![Página de inicio de MesaYa con el título «La mesa pide. La cocina se entera. La cuenta cuadra.»](docs/capturas/inicio.png)
+
 ### Cliente, sin registro
 
 | <img src="docs/capturas/cliente-carta.png" width="250" alt="Carta del restaurante en el móvil del cliente"> | <img src="docs/capturas/cliente-pedido.png" width="250" alt="Pedido del cliente antes de pagar"> | <img src="docs/capturas/cliente-cuenta.png" width="250" alt="División de la cuenta entre tres personas"> |
@@ -55,9 +59,9 @@ Un SaaS que lleva el recorrido de una comanda a pantallas. El cliente no instala
 
 <div align="center">
 
-| <img src="docs/capturas/camarero-mesas.png" width="250" alt="Mesas ocupadas y libres en el móvil"> | <img src="docs/capturas/camarero-comanda.png" width="250" alt="Nueva comanda con platos y notas"> |
-|:---:|:---:|
-| Mesas | Nueva comanda |
+| <img src="docs/capturas/camarero-mesas.png" width="250" alt="Mesas ocupadas y libres en el móvil"> | <img src="docs/capturas/camarero-comanda.png" width="250" alt="Nueva comanda con platos y notas"> | <img src="docs/capturas/camarero-detalle-mesa.png" width="250" alt="Cuenta de una mesa con lo que falta por cobrar"> |
+|:---:|:---:|:---:|
+| Mesas | Nueva comanda | Cuenta y cobro |
 
 </div>
 
@@ -67,22 +71,30 @@ Un SaaS que lleva el recorrido de una comanda a pantallas. El cliente no instala
 
 ### Administración
 
-| ![Carta con precios, alérgenos y disponibilidad](docs/capturas/admin-carta.png) | ![Ventas del día y gráfico de ventas por día](docs/capturas/admin-estadisticas.png) |
+| ![Panel con las ventas del día, la carta y las mesas](docs/capturas/admin-panel.png) | ![Carta con precios, alérgenos y disponibilidad](docs/capturas/admin-carta.png) |
 |:---:|:---:|
-| Carta | Estadísticas |
+| Panel | Carta |
 
 <details>
-<summary><b>Ver más: acceso, mesas con QR y dispositivos</b></summary>
+<summary><b>Ver más: el resto de pantallas</b></summary>
 
 <br>
 
-| ![Cuadrícula de mesas con su código QR](docs/capturas/admin-mesas-qr.png) | ![Lista de dispositivos emparejados](docs/capturas/admin-dispositivos.png) |
+| ![Ventas del día y gráfico de ventas por día](docs/capturas/admin-estadisticas.png) | ![Cuadrícula de mesas con su código QR](docs/capturas/admin-mesas-qr.png) |
 |:---:|:---:|
-| Mesas y QR | Dispositivos del bar |
-| ![Pantalla de acceso con correo y contraseña](docs/capturas/login.png) | |
-| Acceso del personal | |
+| Estadísticas | Mesas y QR |
+| ![Lista del personal del restaurante](docs/capturas/admin-personal.png) | ![Lista de dispositivos emparejados](docs/capturas/admin-dispositivos.png) |
+| Personal | Dispositivos del bar |
+| ![Alta de un restaurante en tres pasos](docs/capturas/registro.png) | ![Suscripción en periodo de prueba](docs/capturas/admin-suscripcion.png) |
+| Alta de un restaurante | Suscripción |
+| ![Integraciones, sin cuenta de Stripe conectada](docs/capturas/admin-integraciones.png) | ![Primera página de la guía de primeros pasos](docs/capturas/admin-primeros-pasos.png) |
+| Integraciones | Primeros pasos |
+| ![Servicio de configuración asistida](docs/capturas/admin-configuracion-asistida.png) | ![Pantalla de acceso con correo y contraseña](docs/capturas/login.png) |
+| Configuración asistida | Acceso del personal |
 
 </details>
+
+Todas las pantallas, explicadas por rol, están en el [manual de usuario](docs/05-manual-usuari.md).
 
 <p align="right"><a href="#inicio">Volver arriba ↑</a></p>
 
@@ -140,6 +152,7 @@ flowchart TD
 - Carta: categorías, platos con foto, precio y disponibilidad, y los **14 alérgenos** de declaración obligatoria.
 - Mesas con su QR fijo y página para imprimirlos o guardarlos en PDF.
 - Personal y dispositivos del bar (emparejar y desvincular).
+- Integraciones (su cuenta de Stripe de prueba), suscripción y configuración asistida.
 - Estadísticas: ventas por día, platos más pedidos y tarjeta frente a efectivo.
 
 ### Camarero
@@ -202,7 +215,7 @@ flowchart TD
 | **Fuentes en local** | La demo no depende del wifi para cargarlas y no se envían datos del cliente a terceros |
 | **Diseño «Comanda impresa»** | Tinta sobre papel y un solo color de acento, para que cada pantalla tenga una jerarquía clara |
 
-Más detalle en el [diseño técnico](docs/03-disseny.md) y en el [sistema de diseño](docs/design/DesignFrontend/DESIGN.md).
+Más detalle en el [diseño técnico](docs/03-disseny.md). Cómo se ha diseñado la web, con el antes y el después, en [Diseño visual](docs/03-disseny.md#diseno-visual).
 
 ### Problemas que tuvimos que resolver
 
@@ -406,7 +419,7 @@ La guía completa, con Stripe, el webhook y los problemas frecuentes, está en [
 php artisan test
 ```
 
-Se ejecutan contra la base de datos `proyectoIA_test`, así que no tocan tus datos, y no necesitan claves de Stripe.
+Son **383 tests**. Se ejecutan contra la base de datos `proyectoIA_test`, así que no tocan tus datos, y no necesitan claves de Stripe.
 
 **Los 6 *golden tests*:**
 
@@ -427,19 +440,20 @@ En [`docs/06-proves.md`](docs/06-proves.md) está en qué archivo vive cada uno.
 
 ## 🚦 Estado del proyecto
 
-A 01/12/2026. Presentación con demo en vivo la semana del 7/12/2026.
+A 05/12/2026. Presentación con demo en vivo la semana del 7/12/2026.
 
 | Versión | Qué incluye | Estado |
 |---|---|---|
 | **v0.1** (MVP) | Login y roles, multi-restaurante, carta y alérgenos, mesas y QR, comandas, cocina y avisos | ✅ Publicada (etiqueta `v0.1`) |
-| **v1.0** | Carta por QR, autopedido, dividir la cuenta, tarjeta y efectivo, cierre de mesa, estadísticas y la parte SaaS | 🟡 Funciones en `main` y [CHANGELOG](CHANGELOG.md) escrito; falta la etiqueta |
+| **v1.0** | Carta por QR, autopedido, dividir la cuenta, tarjeta y efectivo, cierre de mesa, estadísticas y la parte SaaS | ✅ Publicada (etiqueta `v1.0`) |
+| **v1.1** | Rediseño visual v2, documentación técnica y documentación al día ([CHANGELOG](CHANGELOG.md)) | 🟡 Sin etiqueta todavía |
 
 **Pendiente**
 
 - [x] Manual de usuario ([`docs/05-manual-usuari.md`](docs/05-manual-usuari.md))
 - [x] Revisión de seguridad ([`docs/06-proves.md`](docs/06-proves.md), apartado 5)
 - [x] Ensayo de la demo
-- [ ] Etiqueta `v1.0`
+- [x] Etiqueta `v1.0`
 
 **Limitaciones conocidas**
 
@@ -480,10 +494,11 @@ docs/                documentación
 | [Documentación técnica](https://k1rb1-30.github.io/ProyectoIA_APPWeb/) ([fuentes](docs/arquitectura/README.md)) | Cómo está hecha MesaYa y por qué, explicado sin necesidad de saber Laravel |
 | [Instalación](docs/04-installacio.md) | Instalación en local y problemas frecuentes |
 | [Manual de usuario](docs/05-manual-usuari.md) | Cómo se usa MesaYa, explicado para cada rol |
-| [Pruebas](docs/06-proves.md) | Golden tests y pruebas manuales |
+| [Pruebas](docs/06-proves.md) | Golden tests, pruebas manuales y revisión de seguridad |
 | [Plan de trabajo](docs/plan-de-trabajo.md) | Ramas, reparto y decisiones |
 | [Registro de IA](docs/registre-ia.md) | Cómo se ha usado la IA |
-| [Sistema de diseño](docs/design/DesignFrontend/DESIGN.md) | Colores, tipografía y componentes |
+| [Diseño visual](docs/03-disseny.md#diseno-visual) | Por qué la web se ve así, su historia y sus componentes |
+| [Sistema de diseño](docs/design/DesignFrontend/DESIGN.md) | Las normas que mandan: colores, tipografía y componentes |
 | [CHANGELOG](CHANGELOG.md) | Cambios por versión |
 
 <p align="right"><a href="#inicio">Volver arriba ↑</a></p>

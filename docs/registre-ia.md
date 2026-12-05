@@ -565,10 +565,18 @@ Se rellena en cada sesión de trabajo, no al final. Mínimo 15 entradas.
 - **Resultado:** `inicio.blade.php`: el botón «Da de alta tu restaurante» arriba y, debajo, «Ver una carta de ejemplo» y «Cómo funciona» juntos en una fila. `layouts/admin.blade.php`: en escritorio el menú lateral queda fijo con `sticky top-0 h-screen` (y scroll propio solo si la pantalla es muy baja). Comprobado en el navegador a 1440×900 · ¿funcionó?: PENDIENTE DE REVISAR
 - **Enlace:** PENDIENTE
 
+### Entrada 69
+- **Fecha y autor:** 05/12/2026 – Gabriel
+- **Herramienta:** Claude Code
+- **Objetivo:** Dejar toda la documentación al día para la presentación, con las capturas rehechas tras el rediseño v2
+- **Prompt:** "Vamos a empezar una rama nueva: feature/revision-documentacion [...] Dejar toda la documentación del repo al día, completa y coherente con lo que hay en main de verdad [...] En esta rama NO se cambia código de la app" (con la lista de documentos, las normas de las capturas y la sección «Diseño visual»); después, "si OK hazlo, pero lo ultimo de datos de accezso en un repo publico no lo toques dejalo asi tal cual para que lo pueda ver el profe"
+- **Resultado:** Capturas nuevas, GIF e imágenes de primeros pasos; sección «Diseño visual» en `03-disseny.md`; README, propuesta, requisitos, instalación, manual, pruebas, CHANGELOG (v1.1), plan, documentación técnica y `CLAUDE.md` al día; borrado `AGENTS.md`; comentarios desactualizados corregidos. 383 tests en verde. Quedan sin corregir los avisos de `composer audit` y `npm audit` · ¿funcionó?: PENDIENTE DE REVISAR
+- **Enlace:** [#65](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/65)
+
 ### Entrada 70
 - **Fecha y autor:** 05/12/2026 – Gabriel
 - **Herramienta:** Claude Code
 - **Objetivo:** Actualizar las dependencias con avisos de `composer audit` y `npm audit --omit=dev`
 - **Prompt:** "composer audit da 14 avisos en laravel/framework [...] y npm audit --omit=dev da 1 aviso alto en ws. Crea una rama feature/actualizar-dependencias desde main, actualiza solo lo necesario [...], pasa los tests y el build y vuelve a pasar las dos auditorías"
-- **Resultado:** Rama `feature/actualizar-dependencias`: `laravel/framework` de 13.42.0 a 13.45.0 (`composer update laravel/framework`) y `ws` de 8.22.2 a 8.23.1 (`npm update ws`). Solo cambian `composer.lock` y `package-lock.json`, sin paquetes nuevos. Las dos auditorías sin avisos y `npm run build` correcto. 383 tests en verde (el usuario copió su `.env` al worktree, que no lo traía). La entrada 69, `06-proves.md` apartado 5 y la fila del plan están en `feature/revision-documentacion`, que aún no está en `main` · ¿funcionó?: PENDIENTE DE REVISAR
+- **Resultado:** Rama `feature/actualizar-dependencias`: `laravel/framework` de 13.42.0 a 13.45.0 (`composer update laravel/framework`) y `ws` de 8.22.2 a 8.23.1 (`npm update ws`). Solo cambian `composer.lock` y `package-lock.json`, sin paquetes nuevos. Las dos auditorías sin avisos y `npm run build` correcto. 383 tests en verde (el usuario copió su `.env` al worktree, que no lo traía). Con la PR #65 ya en `main`, actualizados `06-proves.md` (apartado 5) y el plan · ¿funcionó?: PENDIENTE DE REVISAR
 - **Enlace:** PENDIENTE

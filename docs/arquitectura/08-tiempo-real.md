@@ -31,7 +31,7 @@ sequenceDiagram
 
 | Pantalla | Pregunta | Dirección JSON | Servidor | Navegador |
 |---|---|---|---|---|
-| **Cocina** | Pedidos sin servir | `/cocina/pedidos/datos` | [`Cocina\PedidoController`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/app/Http/Controllers/Cocina/PedidoController.php#L75-L97) | [`cocina/pedidos.blade.php`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/resources/views/cocina/pedidos.blade.php#L54-L105) |
+| **Cocina** | Pedidos sin servir | `/cocina/pedidos/datos` | [`Cocina\PedidoController`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/app/Http/Controllers/Cocina/PedidoController.php#L75-L97) | [`cocina/pedidos.blade.php`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/resources/views/cocina/pedidos.blade.php#L70-L121) |
 | **Camarero** | Pedidos en `listo` | `/camarero/avisos/datos` | [`AvisoController`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/app/Http/Controllers/Camarero/AvisoController.php#L33-L38) | [`avisos-camarero.js`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/resources/js/avisos-camarero.js#L24-L66) |
 | **Cliente** | Estado de **sus** pedidos | `/r/{restaurante}/mesa/{numero}/estado/datos` | [`AutopedidoController`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/app/Http/Controllers/Cliente/AutopedidoController.php#L227-L237) | [`cliente/estado-pedido.blade.php`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/resources/views/cliente/estado-pedido.blade.php#L50-L62) |
 
@@ -43,7 +43,7 @@ Detalles de cada una:
 
 ## El código, paso a paso
 
-El de la cocina ([`cocina/pedidos.blade.php`, líneas 63-105](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/resources/views/cocina/pedidos.blade.php#L63-L105)), resumido:
+El de la cocina ([`cocina/pedidos.blade.php`, líneas 79-121](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/resources/views/cocina/pedidos.blade.php#L79-L121)), resumido:
 
 ```js
 init() {

@@ -13,14 +13,11 @@
     - slot "barraFija" (opcional): barra pegada encima de la navegación,
       pensada para el botón del carrito.
 
-    Rediseño «Comanda impresa» (rama 23): la mesa va pequeña en letra de ticket
-    y el nombre del restaurante, en grande, como la cabecera de una carta
-    impresa. La pestaña activa se marca con una raya naranja arriba.
-
-    Rediseño v2: el nombre del restaurante va pequeño arriba a la izquierda y
-    la mesa, en un recuadro con su número en letra de ticket a la derecha.
-    Cada pantalla pone su propio título (h1) debajo. La barra de abajo es solo
-    texto: la pestaña activa en negrita con una raya de tinta encima.
+    Diseño «Comanda impresa» (ramas 23 y 30): el nombre del restaurante va
+    pequeño arriba a la izquierda y la mesa, en un recuadro con su número en
+    letra de ticket a la derecha. Cada pantalla pone su propio título (h1).
+    La barra de abajo es solo texto: la pestaña activa en negrita con una raya
+    de tinta encima.
 --}}
 @props(['restaurante' => null, 'mesa' => null, 'seccion' => 'carta', 'titulo' => null, 'enlaceCarta' => '#', 'enlacePedido' => '#'])
 
@@ -38,7 +35,7 @@
 @endphp
 
 <x-layouts.base :titulo="$titulo ?? $restaurante">
-    {{-- 720 px es el ancho máximo de lectura que marca DESIGN.md.
+    {{-- 720 px es el ancho máximo de lectura.
          $attributes pasa aquí los atributos extra, como el x-data del carrito:
          así el contenido y la barra fija de abajo comparten el mismo carrito. --}}
     <div {{ $attributes->merge(['class' => 'min-h-screen max-w-[720px] mx-auto flex flex-col bg-background']) }}>

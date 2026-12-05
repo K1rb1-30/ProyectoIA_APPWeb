@@ -2,7 +2,7 @@
 
 Requisitos funcionales (RF) y no funcionales (RNF) de la aplicación. Salen de la propuesta (`01-proposta.md`) y de las reglas de `CLAUDE.md`.
 
-**Estado** (30/11/2026): ✅ hecho y en `main` · ⏳ pendiente (se indica la rama del plan que lo hará).
+**Estado** (05/12/2026): ✅ hecho y en `main` · ⏳ pendiente (se indica la rama del plan que lo hará).
 
 **Prioridad:** 🟢 MVP (v0.1) · 🔵 entrega final (v1.0) · 🟣 extra (solo si sobra tiempo).
 
@@ -18,8 +18,8 @@ Requisitos funcionales (RF) y no funcionales (RNF) de la aplicación. Salen de l
 | RF2 | Hay dos roles con cuenta: `admin` y `camarero` (la cocina entra como dispositivo). Cada uno solo entra en sus pantallas. Las cuentas de desarrollador (equipo y profesor, admins con la marca `puede_cambiar_restaurante`) pueden entrar en todas. | Todos | 🟢 | ✅ PR #8, #11 |
 | RF3 | Después del login, cada rol va a su pantalla: admin → panel, camarero → mesas, cocina → pedidos. | Todos | 🟢 | ✅ PR #8 |
 | RF4 | Multi-restaurante: cada usuario pertenece a un restaurante y **solo ve y modifica los datos de su restaurante**. | Todos | 🟢 | ✅ PR #8 |
-| RF5 | Los desarrolladores pueden cambiar de vista («Ver como») a camarero, cocina o cliente sin cerrar sesión. El admin de un restaurante no. | Desarrollador | — | ✅ PR #11, #13 |
-| RF35 | *(Añadido en la rama 18, no estaba en la propuesta.)* El admin crea, edita y borra las cuentas de su personal (nombre, correo, rol y contraseña) en `/admin/personal`. El correo es único en toda la aplicación; al editar, la contraseña vacía no se cambia, y al cambiarla se cierran las sesiones abiertas de esa persona. El admin no puede borrarse ni quitarse su rol, y el restaurante nunca se queda sin admin. Nadie puede borrar su propia cuenta desde `/perfil`. Las cuentas del equipo y del profesor (las que cambian de restaurante) no salen en Personal ni cuentan como admin del restaurante. Al borrar un empleado, sus pedidos se conservan sin quién los tomó. | Admin | 🔵 | ✅ PR #30 |
+| RF5 | Los desarrolladores pueden cambiar de restaurante y de vista («Ver como») a camarero, cocina o cliente sin cerrar sesión. El admin de un restaurante no. | Desarrollador | — | ✅ PR #11, #13, #39 |
+| RF35 | *(Añadido en la rama 18, no estaba en la propuesta.)* El admin crea, edita y borra las cuentas de su personal en `/admin/personal`: administradores (nombre, correo y contraseña) y camareros (nombre y PIN, ver RF37). El correo es único en toda la aplicación; al editar, la contraseña o el PIN vacíos no cambian, y al cambiarlos se cierran las sesiones abiertas de esa persona. El admin no puede borrarse ni quitarse su rol, y el restaurante nunca se queda sin admin. Nadie puede borrar su propia cuenta desde `/perfil`. Las cuentas del equipo y del profesor (las que cambian de restaurante) no salen en Personal ni cuentan como admin del restaurante. Al borrar un empleado, sus pedidos se conservan sin quién los tomó. | Admin | 🔵 | ✅ PR #30 |
 | RF36 | *(Añadido después de la v1.0.)* El admin empareja los **dispositivos** del bar en «Dispositivos»: elige cocina o camarero y le sale un código de 6 caracteres que caduca a los 10 minutos y sirve una vez. Se escribe en `/dispositivo` y el dispositivo queda vinculado con una cookie. Las **tablets de cocina** entran directas al tablero, sin cuenta (puede haber varias). En un **dispositivo de camarero**, cada camarero toca su nombre y escribe su **PIN de 4 cifras** (5 fallos y hay que esperar un minuto). Al desvincular un dispositivo deja de entrar. | Admin, Camarero, Cocina | 🔵 | ✅ PR #43, #44 |
 | RF37 | *(Añadido después de la v1.0.)* Los camareros no tienen correo ni contraseña: el admin los crea en Personal con su nombre y su PIN. Todos ven todas las mesas; cada pedido guarda quién lo tomó y cada pago, **quién lo cobró** («cobró Ana» en Cobros y en el detalle de la mesa). | Admin, Camarero | 🔵 | ✅ PR #44, #45 |
 
@@ -56,7 +56,7 @@ Requisitos funcionales (RF) y no funcionales (RNF) de la aplicación. Salen de l
 | RF17 | Al escanear el QR, el cliente ve la carta de ese restaurante con alérgenos y precios. **Los platos agotados no aparecen.** | Cliente | 🔵 | ✅ PR #13 |
 | RF18 | El cliente añade platos a un carrito, escribe notas y envía el pedido a cocina. No se puede pedir un plato agotado. **Desde la rama 15, el pedido se paga con tarjeta al hacerlo** y no llega a cocina hasta que Stripe confirma el pago; lo pagado sale en la cuenta como ya pagado. Para pagar en efectivo, el cliente llama al camarero. | Cliente | 🔵 | ✅ PR #16, #28 |
 | RF19 | El cliente sigue el estado de sus pedidos en directo (polling cada 5 s). Solo ve los pedidos que ha hecho desde su móvil. | Cliente | 🔵 | ✅ PR #16 |
-| RF20 | El cliente pide la cuenta y la divide **a partes iguales** (el céntimo que sobra va a la primera parte) o **por platos**. Por platos, una línea con varias unidades (2× Café) se puede separar para que cada unidad la pague una persona distinta. La suma de las partes es siempre exactamente el total. | Cliente | 🔵 | ✅ PR #19 |
+| RF20 | El cliente pide la cuenta y la divide **a partes iguales** (el céntimo que sobra va a la primera parte) o **por platos**. Por platos, cada plato va a una persona o a **«Todos»** (se reparte a partes iguales), y una línea con varias unidades (2× Café) se puede separar para que cada unidad la pague una persona distinta. La suma de las partes es siempre exactamente el total. | Cliente | 🔵 | ✅ PR #19, #24, #42 |
 | RF21 | Cada persona paga su parte con tarjeta (Stripe en **modo test**). | Cliente | 🔵 | ✅ PR #21 |
 | RF22 | Cada persona puede elegir pagar en efectivo; la parte queda `pendiente_efectivo` hasta que el camarero confirma el cobro. | Cliente, camarero | 🔵 | ✅ PR #22 |
 | RF23 | La mesa solo se cierra (vuelve a `libre`) cuando todas las partes de la cuenta están pagadas. | Camarero | 🔵 | ✅ PR #22 |
@@ -117,6 +117,6 @@ Requisitos funcionales (RF) y no funcionales (RNF) de la aplicación. Salen de l
 | RNF6 | **Todo en castellano:** textos de la web, base de datos, código, commits y documentación. | Traducciones en `lang/es/`; identificadores sin tildes ni ñ. |
 | RNF7 | **Móvil primero** para cliente y camarero; tablet horizontal para cocina; escritorio para admin. Botones de al menos 48 px de alto. | Layouts y componentes según `docs/design/DesignFrontend/DESIGN.md`. |
 | RNF8 | **Tiempo real sencillo:** sin WebSockets. | Polling con JavaScript cada ~5 s. |
-| RNF9 | **La demo no depende de internet** para las fuentes e iconos. | Inter y Material Symbols se sirven en local (paquetes npm). |
+| RNF9 | **La demo no depende de internet** para las fuentes e iconos. | Schibsted Grotesk, IBM Plex Mono y Material Symbols se sirven en local (paquetes npm). |
 | RNF10 | **MySQL siempre**, en local y en producción, con cotejamiento `utf8mb4_unicode_ci`. | Ver `04-installacio.md`. |
 | RNF11 | **Código explicable:** no entra en `main` nada que alguno de los dos no sepa explicar. | Pull requests revisadas por el compañero y comentarios en castellano. |
