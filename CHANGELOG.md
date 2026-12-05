@@ -2,6 +2,19 @@
 
 Cambios de MesaYa por versión.
 
+## [v1.1] – Rediseño v2 y documentación – 05/12/2026 (sin etiqueta todavía)
+
+### Cambiado
+- **Rediseño «Comanda impresa» v2** en toda la web (PR #64): escala de tamaños de Fibonacci (13 · 21 · 34 · 55 · 89 px), colores de éxito, aviso e información, sombra en el botón principal, avisos como franja con punto (componente `x-aviso`), navegación solo con texto, franja «Listo para servir» en el camarero y acceso y alta a dos columnas. Sin cambios en la lógica.
+
+### Documentación
+- Capturas nuevas de todas las pantallas, GIF del recorrido de una comanda e imágenes de primeros pasos con el diseño v2.
+- Sección «Diseño visual» en `docs/03-disseny.md`, con la historia del diseño, el antes y después y los componentes.
+- README, propuesta, requisitos, instalación, manual, pruebas, plan de trabajo y documentación técnica puestos al día.
+
+### Tests
+- 383 tests en verde.
+
 ## [v1.0] – Entrega final – 30/11/2026
 
 ### Añadido
@@ -37,10 +50,11 @@ Cambios de MesaYa por versión.
 - Revisión de seguridad antes de la entrega (`docs/06-proves.md`, apartado 5): componentes de Symfony actualizados a las correcciones de la serie 8.1 por 5 avisos de `composer audit`.
 
 ### Documentación
-- Manual de usuario por roles con capturas (`docs/05-manual-usuari.md`), README con capturas y diagramas, y requisitos, diseño, instalación y pruebas al día.
+- Manual de usuario por roles con capturas (`docs/05-manual-usuari.md`), README con capturas, diagramas y GIF, y requisitos, diseño, instalación y pruebas al día.
+- Documentación técnica en `docs/arquitectura/`, publicada en GitHub Pages con MkDocs Material.
 
 ### Tests
-- 381 tests en verde, entre ellos los 6 golden tests (ver `docs/06-proves.md`).
+- 383 tests en verde, entre ellos los 6 golden tests (ver `docs/06-proves.md`).
 
 ## [v0.1] – MVP – 22/11/2026
 
