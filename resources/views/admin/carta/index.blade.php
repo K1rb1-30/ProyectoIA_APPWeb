@@ -2,14 +2,11 @@
     Lista de platos de la carta (rediseño en la rama 22).
     Variables: $platos, $categorias, $categoriaElegida, $totalPlatos, $totalAgotados.
 
-    Rediseño «Comanda impresa»: el resumen va como subtítulo; el filtro de
-    categorías son pestañas con una raya naranja (no cápsulas); la tabla no
-    tiene caja ni fondo de cabecera, solo líneas entre filas.
-
-    Rediseño v2 (pantalla «Admin · Carta» del lienzo): la pestaña elegida va
-    en negrita con raya de tinta; la tabla, en una hoja blanca con la línea
-    gruesa bajo la cabecera; los alérgenos como texto; el interruptor verde
-    con la palabra «Disponible» o «Agotado», y el plato agotado tachado.
+    Diseño «Comanda impresa» (ramas 22 y 30): el resumen va como subtítulo; el
+    filtro de categorías son pestañas, la elegida en negrita con raya de tinta;
+    la tabla va en una hoja blanca con la línea gruesa bajo la cabecera; los
+    alérgenos como texto; el interruptor verde con la palabra «Disponible» o
+    «Agotado», y el plato agotado tachado.
 --}}
 <x-layouts.admin titulo="Carta">
     <x-slot name="subtitulo">

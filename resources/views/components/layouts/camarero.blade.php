@@ -15,15 +15,12 @@
     datos sin hacer otra consulta.
     El slot "acciones" (opcional) pone botones a la derecha de la cabecera.
 
-    Rediseño «Comanda impresa»: el título de la pantalla va en grande (es lo
-    primero que se lee) y la pestaña activa se marca con una raya naranja
-    arriba, en vez de un bloque de color.
-
-    Rediseño v2: barra de tinta arriba con el logo y quién está trabajando;
-    debajo, el título de la pantalla con la línea gruesa de tinta. La barra de
-    abajo es solo texto: la pestaña activa va en negrita con una raya de tinta
-    encima (shadow-seleccion-arriba). Los contadores son cifras en un
-    cuadradito: verde en «Avisos» (platos listos) y ámbar en «Cobros».
+    Diseño «Comanda impresa» (ramas 20 y 30): barra de tinta arriba con el
+    logo y quién está trabajando; debajo, el título de la pantalla en grande
+    con la línea gruesa de tinta. La barra de abajo es solo texto: la pestaña
+    activa va en negrita con una raya de tinta encima (shadow-seleccion-arriba).
+    Los contadores son cifras en un cuadradito: verde en «Avisos» (platos
+    listos) y ámbar en «Cobros».
 --}}
 @props(['titulo' => 'Mesas', 'seccion' => 'mesas'])
 

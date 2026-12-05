@@ -175,7 +175,7 @@ php artisan migrate --seed
 php artisan storage:link
 ```
 
-- `migrate --seed` crea las tablas y carga los datos de prueba: 4 restaurantes con la suscripción activa y un quinto, «Bar Recién Llegado», en prueba gratuita a 2 días de acabar (sin carta ni mesas); sus admins y camareros (con PIN), los 14 alérgenos, una carta de ejemplo, mesas y **ventas de ejemplo de los últimos 30 días** para las estadísticas (`VentasDemoSeeder`, no se ejecuta en producción). Si ya tenías la base de datos, cárgalas con `php artisan db:seed --class=VentasDemoSeeder`; si el restaurante ya tiene pagos de días anteriores, no añade nada.
+- `migrate --seed` crea las tablas y carga los datos de prueba: 4 restaurantes con la suscripción activa y un quinto, «Bar Recién Llegado», en prueba gratuita a 2 días de acabar (sin carta ni mesas); sus admins y camareros (con PIN), los 14 alérgenos, una carta de ejemplo, mesas y **ventas de ejemplo de los últimos 30 días** para las estadísticas (`VentasDemoSeeder`) y **un servicio a medias** (`PedidosEnCursoSeeder`: pedidos en cocina, avisos de plato listo, pedidos pagados al pedir, cuentas a medio pagar y una mesa lista para cerrar). Los dos seeders de ejemplo no se ejecutan en producción. Si ya tenías la base de datos, cárgalas con `php artisan db:seed --class=VentasDemoSeeder`; si el restaurante ya tiene pagos de días anteriores, no añade nada.
 - `storage:link` enlaza `public/storage` con `storage/app/public`, para que se vean las **fotos de los platos**. Solo hay que hacerlo una vez.
 
 ### Cuentas y dispositivos en local
@@ -241,6 +241,7 @@ Más detalles en `06-proves.md`.
 | «Gestionar en Stripe»: *«Ahora mismo no se puede abrir el portal de Stripe»* | El portal de clientes no está activado en Stripe | Actívalo en el panel de Stripe (modo de prueba): *Configuración → Facturación → Portal de clientes* |
 | Un restaurante de prueba sale como *«Restaurante no disponible»* | Su suscripción no está activa (por ejemplo, la has cancelado probando el webhook) | `php artisan migrate:fresh --seed` (⚠️ borra los datos) o reactívala pagando desde «Suscripción» |
 | `stripe listen` muestra `400` en cada aviso | `STRIPE_WEBHOOK_SECRET` no está o no es el que da `stripe listen` | Copia el `whsec_...` que saca `stripe listen` en el `.env` y ejecuta `php artisan config:clear` |
+| La web sale con el aspecto antiguo o descolocada después de un `git pull` | `public/build` es de una compilación anterior y Vite no está arrancado | Arranca `composer run dev` o vuelve a compilar con `npm run build` |
 | `npm run build` falla con *«Unable to resolve @fontsource...»* | `node_modules` es anterior a las fuentes locales (rama 19) | `npm install` |
 
 ---

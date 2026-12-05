@@ -113,7 +113,7 @@ El admin normal de un restaurante no puede hacer ninguna de las dos cosas: si en
 
 ## Cómo se comprueba
 
-Hay un **golden test** dedicado, [`AislamientoRestaurantesTest`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/tests/Feature/AislamientoRestaurantesTest.php#L43), y otros tests repartidos por cada pantalla. Algunos:
+Hay un **golden test** dedicado, [`AislamientoRestaurantesTest`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/tests/Feature/AislamientoRestaurantesTest.php#L40), y otros tests repartidos por cada pantalla. Algunos:
 
 | Test | Qué demuestra |
 |---|---|

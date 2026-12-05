@@ -564,3 +564,11 @@ Se rellena en cada sesión de trabajo, no al final. Mínimo 15 entradas.
 - **Prompt:** "En la landing los botones de ver una carta de ejemplo y como funciona haz que esten en la misma linea [...] ponlas debajo del boton principal, la barra lateral de la dashboard haz que siempre este fija a tamaño de la pantalla [...]" (con dos capturas)
 - **Resultado:** `inicio.blade.php`: el botón «Da de alta tu restaurante» arriba y, debajo, «Ver una carta de ejemplo» y «Cómo funciona» juntos en una fila. `layouts/admin.blade.php`: en escritorio el menú lateral queda fijo con `sticky top-0 h-screen` (y scroll propio solo si la pantalla es muy baja). Comprobado en el navegador a 1440×900 · ¿funcionó?: PENDIENTE DE REVISAR
 - **Enlace:** PENDIENTE
+
+### Entrada 69
+- **Fecha y autor:** 05/12/2026 – Gabriel
+- **Herramienta:** Claude Code
+- **Objetivo:** Dejar toda la documentación al día para la presentación, con las capturas rehechas tras el rediseño v2
+- **Prompt:** "Vamos a empezar una rama nueva: feature/revision-documentacion [...] Dejar toda la documentación del repo al día, completa y coherente con lo que hay en main de verdad [...] En esta rama NO se cambia código de la app" (con la lista de documentos, las normas de las capturas y la sección «Diseño visual»); después, "si OK hazlo, pero lo ultimo de datos de accezso en un repo publico no lo toques dejalo asi tal cual para que lo pueda ver el profe"
+- **Resultado:** Capturas nuevas, GIF e imágenes de primeros pasos; sección «Diseño visual» en `03-disseny.md`; README, propuesta, requisitos, instalación, manual, pruebas, CHANGELOG (v1.1), plan, documentación técnica y `CLAUDE.md` al día; borrado `AGENTS.md`; comentarios desactualizados corregidos. 383 tests en verde. Quedan sin corregir los avisos de `composer audit` y `npm audit` · ¿funcionó?: PENDIENTE DE REVISAR
+- **Enlace:** [#65](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/65)

@@ -113,6 +113,7 @@
 - **Alternativa:** seguir con las maquetas iniciales, hechas con Google Stitch.
 - **Por qué** ([`DESIGN.md`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/docs/design/DesignFrontend/DESIGN.md)): las maquetas tenían rasgos típicos de una web hecha con IA (brillos, pastillas sobre los títulos, iconos en cuadraditos de color, filas de tarjetas iguales) y una jerarquía plana. La idea nueva es que la web se parezca a lo que se usa en un bar de verdad: la comanda y el ticket.
 - **Cómo se hizo sin romper nada:** los nombres de los colores en `tailwind.config.js` se mantuvieron y solo cambiaron sus valores.
+- **Versión 2 (diciembre):** escala de tamaños de Fibonacci y colores con significado fijo. Los nombres de tamaño antiguos también se mantienen y apuntan a la escala nueva.
 - **Más:** [Frontend y diseño](09-frontend-diseno.md).
 
 ## 14. Esta documentación con MkDocs Material

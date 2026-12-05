@@ -56,7 +56,7 @@ Son las reglas que el proyecto se comprometió a comprobar siempre (están en el
 | 3 | Dividir entre 3: la suma de las partes es exactamente el total | [`RepartoCuentaTest`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/tests/Unit/RepartoCuentaTest.php#L20) y, de punta a punta, [`DividirCuentaTest`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/tests/Feature/DividirCuentaTest.php#L71) |
 | 4 | Pagos mixtos: la mesa solo se cierra cuando todo está pagado | [`EfectivoYCierreTest`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/tests/Feature/EfectivoYCierreTest.php#L86) |
 | 5 | Un plato no disponible no aparece en la carta del QR y no se puede pedir | [`CartaPublicaTest`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/tests/Feature/CartaPublicaTest.php#L60) y [`AutopedidoTest`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/tests/Feature/AutopedidoTest.php#L110) |
-| 6 | Aislamiento: el restaurante A no ve datos del B | [`AislamientoRestaurantesTest`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/tests/Feature/AislamientoRestaurantesTest.php#L43), y muchos más repartidos (ver [Multi-restaurante](04-multi-restaurante.md#cómo-se-comprueba)) |
+| 6 | Aislamiento: el restaurante A no ve datos del B | [`AislamientoRestaurantesTest`](https://github.com/K1rb1-30/ProyectoIA_APPWeb/blob/main/tests/Feature/AislamientoRestaurantesTest.php#L40), y muchos más repartidos (ver [Multi-restaurante](04-multi-restaurante.md#cómo-se-comprueba)) |
 
 ## Todos los tests, por tema
 
