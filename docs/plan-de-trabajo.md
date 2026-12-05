@@ -71,7 +71,7 @@ No estaban en la propuesta: salen de probar la aplicación. No confundir con los
 | 22 | `feature/rediseno-admin` | 19 | Gabriel | ✅ | [#35](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/35) |
 | 23 | `feature/rediseno-cliente` | 19 | Gabriel | ✅ | [#36](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/36) |
 | 30 | `feature/rediseno-v2` | 19 a 23 | Gabriel | ✅ | [#64](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/64) |
-| 31 | `feature/revision-documentacion` | 30 | Gabriel | 🟡 | |
+| 31 | `feature/revision-documentacion` | 30 | Gabriel | 🔍 | [#65](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/65) |
 | 24 | `feature/suscripcion-restaurantes` | 11, 18 | Gabriel | ✅ | [#46](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/46) |
 | 24b | `feature/webhook-suscripcion` | 24 | Gabriel | ✅ | [#47](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/47) |
 | 24c | `feature/reactivar-suscripcion-impagada` | 24, 24b | Gabriel | ✅ | [#48](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/48) |
@@ -431,7 +431,7 @@ La rama 5 necesita la 3 y la 4. Mientras tanto, la persona B puede cerrar la 1 c
 - `feature/por-cobrar-mesas`: importe «Por cobrar» en cada mesa ocupada de la pantalla de mesas del camarero (el controlador todavía no lo calcula).
 
 ### 31. `feature/revision-documentacion`
-- **Quién:** Gabriel · **Estado:** en curso (05/12/2026).
+- **Quién:** Gabriel · **Estado:** en revisión, [#65](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/65) (05/12/2026).
 - Documentación al día para la presentación: capturas nuevas, sección «Diseño visual» y revisión de todos los documentos. No cambia código de la aplicación, solo comentarios desactualizados (y las imágenes de primeros pasos).
 
 ---
