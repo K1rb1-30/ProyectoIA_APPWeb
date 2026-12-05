@@ -70,6 +70,8 @@ No estaban en la propuesta: salen de probar la aplicación. No confundir con los
 | 21 | `feature/rediseno-publico` | 19 | Gabriel | ✅ | [#34](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/34) |
 | 22 | `feature/rediseno-admin` | 19 | Gabriel | ✅ | [#35](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/35) |
 | 23 | `feature/rediseno-cliente` | 19 | Gabriel | ✅ | [#36](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/36) |
+| 30 | `feature/rediseno-v2` | 19 a 23 | Gabriel | ✅ | [#64](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/64) |
+| 31 | `feature/revision-documentacion` | 30 | Gabriel | 🟡 | |
 | 24 | `feature/suscripcion-restaurantes` | 11, 18 | Gabriel | ✅ | [#46](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/46) |
 | 24b | `feature/webhook-suscripcion` | 24 | Gabriel | ✅ | [#47](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/47) |
 | 24c | `feature/reactivar-suscripcion-impagada` | 24, 24b | Gabriel | ✅ | [#48](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/48) |
@@ -91,18 +93,19 @@ Salen de revisar todo lo hecho con la aplicación en marcha. No estaban en el pl
 | R4 | `feature/emparejar-dispositivos`: dispositivos y tablets de cocina sin usuario (RF36) | Iván | ✅ | [#43](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/43) |
 | R5 | `feature/acceso-camarero-pin`: camareros con nombre y PIN, y quién cobra (RF37) | Iván | ✅ | [#44](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/44) |
 | R6 | `feature/limpiar-cuentas-y-docs`: quitar cuentas de cocina y correos de camareros, datos de ejemplo y docs | Iván | ✅ | [#45](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/45) |
-| R7 | `feature/documentacion-entrega-v2`: docs al día para la entrega y `CHANGELOG` v1.0 | Iván | 🟡 | |
+| R7 | `feature/documentacion-entrega-v2`: docs al día para la entrega y `CHANGELOG` v1.0 | Iván | ✅ | [#56](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/56) |
 
 ### Semana 4 — hasta el 07/12
 
 | Tarea | Responsable | Estado |
 |---|---|---|
 | `docs/04-installacio.md` | Iván | ✅ [#20](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/20); al día en R7 (el despliegue queda aparcado, P4) |
-| `docs/05-manual-usuari.md` con capturas | Iván | 🟡 `feature/manual-usuario` (capturas de la #54) |
-| `docs/06-proves.md` (los 6 golden tests y cómo ejecutarlos) | Iván | ✅ [#20](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/20); al día en R7 (381 tests) |
-| Revisión de seguridad (secretos, aislamiento entre restaurantes, roles) | Iván | 🟡 `feature/revision-seguridad`: resultado en `06-proves.md`, apartado 5 |
-| `CHANGELOG.md` v1.0 y etiqueta `v1.0` | Iván | 🟡 Entrada con fecha en `feature/revision-seguridad`; la etiqueta, al fusionar todo |
-| Documentación técnica en `docs/arquitectura/` (MkDocs), `feature/documentacion-arquitectura` | Gabriel | 🟡 Hechas las 14 páginas, la configuración, la Action y el enlace en el README. Falta abrir la PR y, en GitHub, activar Pages (*Settings → Pages → Source: GitHub Actions*) |
+| `docs/05-manual-usuari.md` con capturas | Iván | ✅ [#58](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/58); capturas rehechas en la rama 31 |
+| `docs/06-proves.md` (los 6 golden tests y cómo ejecutarlos) | Iván | ✅ [#20](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/20); al día en R7 y en la rama 31 (383 tests) |
+| Revisión de seguridad (secretos, aislamiento entre restaurantes, roles) | Iván | ✅ [#59](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/59): resultado en `06-proves.md`, apartado 5 |
+| `CHANGELOG.md` v1.0 y etiqueta `v1.0` | Iván | ✅ Entrada en la [#59](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/59) y etiqueta `v1.0` publicada |
+| Documentación técnica en `docs/arquitectura/` (MkDocs), `feature/documentacion-arquitectura` | Gabriel | ✅ [#62](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/62); publicada en [GitHub Pages](https://k1rb1-30.github.io/ProyectoIA_APPWeb/) |
+| Actualizar las dependencias con avisos de `composer audit` y `npm audit` (ver `06-proves.md`, apartado 5) | | ⬜ |
 | Ensayo de la demo (flujo de la mesa 5) | | ⬜ |
 
 ### Reparto propuesto
@@ -409,10 +412,10 @@ La rama 5 necesita la 3 y la 4. Mientras tanto, la persona B puede cerrar la 1 c
 5. Portada: sección `#configuracion-asistida` en franja oscura (modelos: `#panel` y «Cómo funciona»), con comparación en filas «Lo preparas tú / Lo preparamos nosotros», 3 pasos y un «parte de trabajo» decorativo. El menú de anclas de la cabecera pasa de `md` a `lg` (con 5 anclas se partían en dos líneas).
 6. «Suscripción» enseña el estado del servicio o un enlace discreto para contratarlo; la primera página de primeros pasos avisa de que el equipo le contactará; la página de privacidad explica para qué se usan el teléfono y el horario.
 
-**Tests:** `ConfiguracionAsistidaTest` (5).
+**Tests:** `ConfiguracionAsistidaTest` (7).
 
 ### 30. `feature/rediseno-v2` 🟠
-- **Quién:** Gabriel · **Estado:** hecha, sin PR todavía (04/12/2026).
+- **Quién:** Gabriel · **Estado:** ✅ en `main` ([#64](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/64), 05/12/2026).
 - Versión 2 de «Comanda impresa» según el lienzo «MesaYa · Rediseño según la teoría de diseño UI»: las 8 pantallas del lienzo (inicio, registro, carta y cuenta del cliente, mesas del camarero, cocina, panel y carta del admin) y el resto de pantallas con las mismas reglas.
 
 **Decisiones (04/12/2026)**
@@ -427,6 +430,10 @@ La rama 5 necesita la 3 y la 4. Mientras tanto, la persona B puede cerrar la 1 c
 - `feature/buscador-carta`: buscador de platos en la carta del admin.
 - `feature/por-cobrar-mesas`: importe «Por cobrar» en cada mesa ocupada de la pantalla de mesas del camarero (el controlador todavía no lo calcula).
 
+### 31. `feature/revision-documentacion`
+- **Quién:** Gabriel · **Estado:** en curso (05/12/2026).
+- Documentación al día para la presentación: capturas nuevas, sección «Diseño visual» y revisión de todos los documentos. No cambia código de la aplicación, solo comentarios desactualizados (y las imágenes de primeros pasos).
+
 ---
 
 ## 3. Decisiones pendientes
@@ -438,7 +445,7 @@ La rama 5 necesita la 3 y la 4. Mientras tanto, la persona B puede cerrar la 1 c
 | PDF de los QR | `barryvdh/laravel-dompdf` (sirve también para el ticket PDF de los extras) **o** una página imprimible con "Guardar como PDF" del navegador | **Página imprimible** (16/11/2026), en `/mesas/imprimir`. Motivos: no añade ninguna librería, reutiliza Blade y Tailwind (con `print:`) y es más fácil de explicar. Inconveniente: no se descarga un `.pdf` con un clic; se elige "Guardar como PDF" en el diálogo de imprimir. Si se hace el ticket PDF de los extras, se vuelve a decidir. |
 | Stripe | `stripe/stripe-php` | **`stripe/stripe-php` ^23** (23/11/2026), con Stripe Checkout en modo test y sin webhooks: el pago se confirma consultando la sesión al volver a la URL de éxito. Motivos: es el SDK oficial, evita escribir a mano las llamadas HTTP y la página de la tarjeta la pone Stripe (los datos de la tarjeta no pasan por nuestro servidor). Todo el uso está en `App\Servicios\PasarelaStripe`, que en los tests se simula. **Rama 24:** también la suscripción mensual de los restaurantes (`mode: subscription`) y el portal de cliente, con el mismo paquete y sin Cashier. Para lo que pasa después del alta (impagos, cancelaciones), **un webhook** con firma (rama 24b). |
 | Gráficos | Chart.js por npm (ya está en el stack) | **`chart.js` ^4** por npm (23/11/2026), empaquetado con Vite y sin CDN, en una entrada aparte (`resources/js/estadisticas.js`) que solo carga la pantalla de estadísticas. Se registran solo las piezas que se usan (barras y circular). Además, la zona horaria de la app pasa a `Europe/Madrid` (`APP_TIMEZONE`), para que las ventas «de hoy» y por día cuenten los días como en el restaurante. |
-| Fuentes e iconos | Google Fonts **o** archivos servidos en local | **En local** (16/11/2026), con los paquetes npm `@fontsource-variable/inter` y `@material-symbols/font-400`. Motivos: la demo no depende del wifi y la carta pública no envía la IP del cliente a Google. Vite las empaqueta en `npm run build`. |
+| Fuentes e iconos | Google Fonts **o** archivos servidos en local | **En local** (16/11/2026), con los paquetes npm `@fontsource-variable/inter` y `@material-symbols/font-400`. Motivos: la demo no depende del wifi y la carta pública no envía la IP del cliente a Google. Vite las empaqueta en `npm run build`. En la rama 19, Inter se sustituyó por Schibsted Grotesk e IBM Plex Mono, también en local. |
 | Documentación técnica | Markdown publicado en GitHub Pages con MkDocs Material | **MkDocs Material** (30/11/2026): páginas en `docs/arquitectura/`, que se leen también en GitHub, y publicación con GitHub Actions al fusionar en `main`. Con `mkdocs-callouts` para que los avisos de GitHub (`> [!NOTE]`) salgan como recuadros. Versiones fijadas en `requirements-docs.txt`; no forman parte de la aplicación. Ojo: Material deja de tener soporte el 5/05/2027 (su sucesor es Zensical). |
 
 ---
