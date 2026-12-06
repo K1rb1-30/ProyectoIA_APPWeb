@@ -71,7 +71,7 @@ No estaban en la propuesta: salen de probar la aplicación. No confundir con los
 | 22 | `feature/rediseno-admin` | 19 | Gabriel | ✅ | [#35](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/35) |
 | 23 | `feature/rediseno-cliente` | 19 | Gabriel | ✅ | [#36](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/36) |
 | 30 | `feature/rediseno-v2` | 19 a 23 | Gabriel | ✅ | [#64](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/64) |
-| 31 | `feature/revision-documentacion` | 30 | Gabriel | 🔍 | [#65](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/65) |
+| 31 | `feature/revision-documentacion` | 30 | Gabriel | ✅ | [#65](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/65) |
 | 24 | `feature/suscripcion-restaurantes` | 11, 18 | Gabriel | ✅ | [#46](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/46) |
 | 24b | `feature/webhook-suscripcion` | 24 | Gabriel | ✅ | [#47](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/47) |
 | 24c | `feature/reactivar-suscripcion-impagada` | 24, 24b | Gabriel | ✅ | [#48](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/48) |
@@ -105,7 +105,7 @@ Salen de revisar todo lo hecho con la aplicación en marcha. No estaban en el pl
 | Revisión de seguridad (secretos, aislamiento entre restaurantes, roles) | Iván | ✅ [#59](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/59): resultado en `06-proves.md`, apartado 5 |
 | `CHANGELOG.md` v1.0 y etiqueta `v1.0` | Iván | ✅ Entrada en la [#59](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/59) y etiqueta `v1.0` publicada |
 | Documentación técnica en `docs/arquitectura/` (MkDocs), `feature/documentacion-arquitectura` | Gabriel | ✅ [#62](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/62); publicada en [GitHub Pages](https://k1rb1-30.github.io/ProyectoIA_APPWeb/) |
-| Actualizar las dependencias con avisos de `composer audit` y `npm audit` (ver `06-proves.md`, apartado 5), `feature/actualizar-dependencias` | Gabriel | 🔍 [#66](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/66) |
+| Actualizar las dependencias con avisos de `composer audit` y `npm audit` (ver `06-proves.md`, apartado 5), `feature/actualizar-dependencias` | Gabriel | ✅ [#66](https://github.com/K1rb1-30/ProyectoIA_APPWeb/pull/66) |
 | Ensayo de la demo (flujo de la mesa 5) | | ⬜ |
 
 ### Reparto propuesto
